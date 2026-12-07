@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Panduan Universal — Setup Firebase untuk Sebarang WebApp BZAcademy</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    body { font-family: 'Plus Jakarta Sans', sans-serif; }
+    code, pre { font-family: 'JetBrains Mono', monospace; }
+    .highlight-mark {
+      background-color: #fef08a; /* yellow-200 */
+      color: #854d0e; /* yellow-900 */
+      padding: 0.15rem 0.45rem;
+      border-radius: 0.375rem;
+      font-weight: 700;
+      border: 1px solid #fde047;
+      display: inline-block;
+    }
+    .highlight-rose {
+      background-color: #ffe4e6; /* rose-100 */
+      color: #9f1239; /* rose-800 */
+      padding: 0.2rem 0.5rem;
+      border-radius: 0.375rem;
+      font-weight: 700;
+      border: 1px solid #fecdd3;
+    }
+    .cta-arrow {
+      display: inline-flex; align-items: center; gap: .5rem;
+      font-weight: 900; color: #dc2626; font-size: 1.05rem;
+      animation: nudge 1s ease-in-out infinite;
+      white-space: nowrap;
+    }
+    .cta-arrow .arrow { font-size: 2rem; line-height: 1; }
+    .cta-down { animation: nudgeDown 1s ease-in-out infinite; display:flex; margin-bottom:.5rem; }
+    @keyframes nudge { 0%,100% { transform: translateX(0); } 50% { transform: translateX(10px); } }
+    @keyframes nudgeDown { 0%,100% { transform: translateY(0); } 50% { transform: translateY(6px); } }
+    .link-glow { box-shadow: 0 0 0 4px rgba(250,204,21,.55), 0 8px 20px rgba(0,0,0,.15) !important; }
+  </style>
+</head>
+<body class="bg-slate-100/70 text-slate-900 min-h-screen antialiased selection:bg-amber-200 selection:text-amber-950 text-base">
+
+  <!-- TOP HEADER -->
+  <header class="border-b border-slate-200 bg-white/95 backdrop-blur sticky top-0 z-50 shadow-sm">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-4 flex items-center justify-between">
+      <div class="flex items-center gap-3.5">
+        <div class="h-16 w-16 rounded-2xl bg-gradient-to-tr from-amber-500 via-orange-500 to-rose-500 grid place-items-center text-white font-black text-2xl shadow-md shadow-orange-500/20">
+          🔥
+        </div>
+        <div>
+          <h1 class="font-extrabold text-lg sm:text-xl tracking-tight text-slate-900 flex items-center gap-2">
+            Panduan Lengkap Integrasi Firebase
+            <span class="text-xs uppercase font-black bg-amber-100 text-amber-800 px-2.5 py-0.5 rounded-full border border-amber-300">BZAcademy Standard</span>
+          </h1>
+          <p class="text-xs sm:text-sm text-slate-500 font-medium">Kemahiran Rasmi <code>bz-connect-fb</code> &bull; Sesuai untuk sebarang sistem WebApp</p>
+        </div>
+      </div>
+      <div class="hidden sm:flex items-center gap-2">
+        <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-emerald-50 text-emerald-800 border border-emerald-300 font-bold text-xs sm:text-sm shadow-sm">
+          <span class="h-2.5 w-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
+          Kalis Ralat (Zero-Pending)
+        </span>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO SECTION WITH PROJECT ID AUTO-GENERATOR -->
+  <section class="max-w-6xl mx-auto px-4 sm:px-6 pt-8 pb-4">
+    <div class="rounded-3xl bg-white border border-slate-200 p-6 sm:p-10 relative overflow-hidden shadow-lg shadow-slate-200/60">
+      <div class="absolute -right-20 -top-20 w-80 h-80 bg-orange-100/60 rounded-full blur-3xl pointer-events-none"></div>
+      <div class="absolute -left-20 -bottom-20 w-80 h-80 bg-sky-100/60 rounded-full blur-3xl pointer-events-none"></div>
+
+      <div class="relative z-10 max-w-3xl">
+        <span class="inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-amber-900 bg-amber-100 px-3.5 py-1 rounded-full border border-amber-300 mb-3.5 shadow-sm">
+          <i data-lucide="compass" class="w-4 h-4 text-amber-700"></i> Panduan Langkah Demi Langkah (Mudah &amp; Jelas)
+        </span>
+        <h2 class="text-2xl sm:text-4xl font-extrabold text-slate-900 tracking-tight leading-snug">
+          Aliran Lengkap Sambungan Firebase <br class="hidden sm:inline" />
+          <span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-600 via-orange-600 to-rose-600">
+            Dari Sifar Hingga Siap Beroperasi
+          </span>
+        </h2>
+        <p class="mt-3.5 text-sm sm:text-base text-slate-600 leading-relaxed font-normal">
+          Panduan universal ini membantu anda menyiapkan sambungan Firebase tanpa pening kepala. Semua tindakan penting telah <strong>dibesarkan dan diwarnakan kuning</strong> supaya anda boleh ikut dengan pantas.
+        </p>
+
+        <!-- DYNAMIC PROJECT ID BAR (LARGE & PROMINENT) -->
+        <div class="mt-6 p-5 sm:p-6 rounded-2xl bg-amber-50/90 border-2 border-amber-300 shadow-sm">
+          <label class="block font-black text-amber-950 mb-1.5 flex items-center gap-2 text-sm sm:text-base">
+            <i data-lucide="zap" class="w-5 h-5 text-amber-600 fill-amber-500"></i>
+            Penjana Pautan Pintar Projek Anda:
+          </label>
+          <div class="flex flex-col sm:flex-row gap-2.5 mt-2.5">
+            <input 
+              type="text" 
+              id="projectIdInput" 
+              placeholder="Masukkan Project ID anda (contoh: ownuse-c894f atau nama-projek)"
+              value="ownuse-c894f"
+              oninput="updateLinks()"
+              class="flex-1 px-4 py-3 rounded-xl bg-white border-2 border-amber-300 text-slate-900 font-mono text-sm sm:text-base font-bold focus:outline-none focus:ring-2 focus:ring-amber-500 shadow-sm"
+            />
+            <button 
+              type="button" 
+              onclick="updateLinks()" 
+              class="px-5 py-3 rounded-xl bg-amber-600 hover:bg-amber-700 font-black text-white text-sm transition-all shadow-md hover:shadow-lg flex items-center justify-center gap-2 shrink-0">
+              <i data-lucide="refresh-cw" class="w-4 h-4"></i> Kemas Kini Pautan
+            </button>
+          </div>
+          <p class="mt-2.5 text-xs sm:text-sm text-amber-900 font-medium">
+            💡 <strong>Taip nama Project ID anda di atas</strong>, semua pautan terus (Authentication, Firestore, Rules) di bawah akan automatik mengikut nama projek anda!
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WORKFLOW STEPS -->
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 py-6 pb-24">
+    <div class="space-y-8">
+
+      <!-- STEP 1 -->
+      <div class="p-6 sm:p-8 rounded-3xl bg-white border-2 border-slate-200 shadow-sm hover:border-slate-300 transition-all">
+        <div class="flex flex-col sm:flex-row sm:items-start gap-4 sm:gap-5">
+          <div class="h-16 w-16 rounded-2xl bg-amber-100 text-amber-900 border-2 border-amber-300 flex items-center justify-center font-black text-3xl shrink-0 shadow-sm">
+            1
+          </div>
+          <div class="flex-1">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 class="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">
+                Buka Firebase Console &amp; Cipta Projek Baharu
+              </h3>
+              <span class="text-sm px-4 py-1.5 rounded-full bg-slate-100 text-slate-800 font-bold border border-slate-300">Langkah 1</span>
+            </div>
+            <p class="mt-2 text-sm sm:text-base text-slate-600 leading-relaxed">
+              Buka pelayar web dan layari konsol rasmi Google Firebase menggunakan akaun Google/Gmail pilihan anda.
+            </p>
+
+            <div class="mt-5 p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-4">
+              
+              <!-- BIG LINK BUTTON -->
+              <div class="flex flex-wrap items-center gap-3"><span class="cta-arrow"><span class="arrow">&#128073;</span> KLIK SINI</span><a 
+                  href="https://console.firebase.google.com" 
+                  target="_blank" 
+                  class="link-glow inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-black text-sm sm:text-base shadow-sm hover:shadow transition-all font-mono">
+                  <i data-lucide="external-link" class="w-4 h-4"></i>
+                  https://console.firebase.google.com
+                </a>
+              </div>
+
+              <!-- HIGHLIGHTED ACTIONS -->
+              <ul class="space-y-3 text-sm sm:text-base text-slate-800">
+                <li class="flex items-start gap-2.5">
+                  <span class="text-amber-600 font-bold text-lg leading-none mt-0.5">•</span>
+                  <span>
+                    Klik butang <mark class="highlight-mark text-sm sm:text-base">"Add project"</mark> atau <mark class="highlight-mark text-sm sm:text-base">"Create a project"</mark>.
+                  </span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="text-amber-600 font-bold text-lg leading-none mt-0.5">•</span>
+                  <span>
+                    Masukkan nama projek: <mark class="highlight-mark font-mono text-sm sm:text-base">[nama-projek]</mark> (contohnya <code class="font-bold text-slate-900 font-mono">ownuse</code>).
+                  </span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="text-slate-400 font-bold text-lg leading-none mt-0.5">•</span>
+                  <span class="text-slate-600">
+                    Pada pilihan <em>Google Analytics</em>, anda boleh <strong class="text-slate-900 font-bold">Disable</strong> untuk menjimatkan masa setup.
+                  </span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="text-slate-400 font-bold text-lg leading-none mt-0.5">•</span>
+                  <span>
+                    Klik butang biru <strong class="text-slate-900 font-bold">Create project</strong> dan tunggu beberapa saat sehingga paparan selesai.
+                  </span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 2 -->
+      <div class="p-6 sm:p-8 rounded-3xl bg-white border-2 border-slate-200 shadow-sm hover:border-slate-300 transition-all">
+        <div class="flex flex-col sm:flex-row sm:items-start gap-4 sm:gap-5">
+          <div class="h-16 w-16 rounded-2xl bg-orange-100 text-orange-900 border-2 border-orange-300 flex items-center justify-center font-black text-3xl shrink-0 shadow-sm">
+            2
+          </div>
+          <div class="flex-1">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 class="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">
+                Daftar Web App &amp; Salin Kod <code class="text-amber-800 font-mono text-base bg-amber-50 px-2 py-0.5 rounded-md border border-amber-300">firebaseConfig</code>
+              </h3>
+              <span class="text-sm px-4 py-1.5 rounded-full bg-orange-100 text-orange-900 font-bold border border-orange-300">Kunci API</span>
+            </div>
+            <p class="mt-2 text-sm sm:text-base text-slate-600 leading-relaxed">
+              Daftarkan aplikasi web anda untuk mendapatkan 6 kunci sambungan klien.
+            </p>
+
+            <div class="mt-5 p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-4">
+              <ol class="space-y-3 text-sm sm:text-base text-slate-800">
+                <li class="flex items-start gap-3">
+                  <span class="h-6 w-6 rounded-full bg-amber-200 text-amber-900 font-black text-xs flex items-center justify-center shrink-0 mt-0.5">1</span>
+                  <span>
+                    Di papan pemuka utama projek, <mark class="highlight-mark text-sm sm:text-base">klik ikon Web ( &lt;/&gt; )</mark>.
+                  </span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span class="h-6 w-6 rounded-full bg-amber-200 text-amber-900 font-black text-xs flex items-center justify-center shrink-0 mt-0.5">2</span>
+                  <span>
+                    <mark class="highlight-mark text-sm sm:text-base">Masukkan nama web app (contoh: [nama-projek]-web)</mark>. <span class="text-slate-500 text-sm">(Biarkan kotak Firebase Hosting tidak bertanda).</span>
+                  </span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span class="h-6 w-6 rounded-full bg-amber-200 text-amber-900 font-black text-xs flex items-center justify-center shrink-0 mt-0.5">3</span>
+                  <span>
+                    Klik butang biru <mark class="highlight-mark text-sm sm:text-base">Register app</mark>.
+                  </span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span class="h-6 w-6 rounded-full bg-amber-200 text-amber-900 font-black text-xs flex items-center justify-center shrink-0 mt-0.5">4</span>
+                  <span>
+                    Salin keseluruhan blok kod <strong class="text-amber-800 font-mono font-bold">firebaseConfig</strong> yang dipaparkan:
+                  </span>
+                </li>
+              </ol>
+
+              <div class="p-4 rounded-xl bg-slate-900 border border-slate-800 font-mono text-xs sm:text-sm text-amber-300 overflow-x-auto shadow-inner">
+<pre>const firebaseConfig = {
+  apiKey: "AIzaSy...",
+  authDomain: "projek-anda.firebaseapp.com",
+  projectId: "projek-anda",
+  storageBucket: "projek-anda.firebasestorage.app",
+  messagingSenderId: "1234567890",
+  appId: "1:1234567890:web:abcdef..."
+};</pre>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 3 -->
+      <div class="p-6 sm:p-8 rounded-3xl bg-white border-2 border-slate-200 shadow-sm hover:border-slate-300 transition-all">
+        <div class="flex flex-col sm:flex-row sm:items-start gap-4 sm:gap-5">
+          <div class="h-16 w-16 rounded-2xl bg-sky-100 text-sky-900 border-2 border-sky-300 flex items-center justify-center font-black text-3xl shrink-0 shadow-sm">
+            3
+          </div>
+          <div class="flex-1">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 class="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">
+                Simpan Konfigurasi ke Fail <code class="text-sky-800 font-mono text-base bg-sky-50 px-2 py-0.5 rounded-md border border-sky-300">app/.env</code>
+              </h3>
+              <span class="text-sm px-4 py-1.5 rounded-full bg-sky-100 text-sky-900 font-bold border border-sky-300">Pencegah Pending</span>
+            </div>
+            <p class="mt-2 text-sm sm:text-base text-slate-600 leading-relaxed">
+              Jika fail <code class="text-sky-800 font-mono font-bold">.env</code> tiada atau kunci API kosong, sistem akan tersekat pada skrin <em>"Memuatkan..."</em> tanpa henti (*infinite pending*).
+            </p>
+
+            <div class="mt-5 p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-4">
+              <span class="text-slate-800 font-bold text-sm sm:text-base">Kandungan fail <strong>outputPRD/[nama-projek]/app/.env</strong>:</span>
+              <div class="p-4 rounded-xl bg-slate-900 border border-slate-800 font-mono text-xs sm:text-sm text-sky-300 overflow-x-auto shadow-inner">
+<pre>VITE_FIREBASE_API_KEY=AIzaSy...
+VITE_FIREBASE_AUTH_DOMAIN=projek-anda.firebaseapp.com
+VITE_FIREBASE_PROJECT_ID=projek-anda
+VITE_FIREBASE_STORAGE_BUCKET=projek-anda.firebasestorage.app
+VITE_FIREBASE_MESSAGING_SENDER_ID=1234567890
+VITE_FIREBASE_APP_ID=1:1234567890:web:abcdef...</pre>
+              </div>
+
+              <div class="p-3.5 rounded-xl bg-amber-100/80 border border-amber-300 text-amber-950 text-xs sm:text-sm flex items-center gap-2.5 font-semibold">
+                <i data-lucide="zap" class="w-5 h-5 text-amber-700 shrink-0"></i>
+                <span><strong>Jalan Pintas Antigravity:</strong> Anda hanya perlu tampal kod Langkah 2 tadi di dalam chat, ejen <code>bz-connect-fb</code> akan terus bina fail <code>.env</code> secara automatik!</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 4: AUTHENTICATION (SUPER HIGHLIGHTED & BIGGER TEXT) -->
+      <div class="p-6 sm:p-8 rounded-3xl bg-rose-50/80 border-3 border-rose-400 shadow-md transition-all ring-4 ring-rose-100" id="step-auth">
+        <div class="flex flex-col sm:flex-row sm:items-start gap-4 sm:gap-5">
+          <div class="h-16 w-16 rounded-2xl bg-rose-200 text-rose-950 border-2 border-rose-400 flex items-center justify-center font-black text-3xl shrink-0 shadow-sm">
+            4
+          </div>
+          <div class="flex-1">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 class="text-2xl sm:text-4xl font-black text-slate-900 tracking-tight">
+                Hidupkan Firebase Authentication (Email/Password)
+              </h3>
+              <span class="text-sm px-4 py-1.5 rounded-full bg-rose-200 text-rose-950 font-black border border-rose-300">Wajib untuk Login</span>
+            </div>
+            
+            <p class="mt-2 text-sm sm:text-base text-slate-700 leading-relaxed font-medium">
+              Jika langkah ini tidak diaktifkan, pendaftaran akaun akan ditolak serta-merta dengan mesej merah:
+            </p>
+            <div class="mt-2">
+              <span class="inline-block font-mono text-sm sm:text-base px-3.5 py-1.5 rounded-xl bg-rose-100 text-rose-900 border-2 border-rose-300 font-extrabold shadow-sm">
+                Firebase: Error (auth/configuration-not-found)
+              </span>
+            </div>
+
+            <!-- PROMINENT DIRECT LINK CARD -->
+            <div class="mt-6 p-6 rounded-2xl bg-white border-2 border-rose-300 shadow-md space-y-5">
+              
+              <div class="p-4 sm:p-5 rounded-xl bg-gradient-to-r from-rose-100 via-rose-50 to-amber-50 border-2 border-rose-300">
+                <p class="font-extrabold text-rose-950 text-base sm:text-lg flex items-center gap-2 mb-2">
+                  <i data-lucide="external-link" class="w-5 h-5 text-rose-600"></i>
+                  Pautan Terus ke Bahagian Authentication Projek Anda:
+                </p>
+                <div class="cta-arrow cta-down"><span class="arrow">&#128071;</span> KLIK PAUTAN DI BAWAH</div><a 
+                  id="authDirectLink" 
+                  href="https://console.firebase.google.com/project/ownuse-c894f/authentication" 
+                  target="_blank" 
+                  class="link-glow inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-mono text-sm sm:text-base font-bold shadow-md hover:shadow-lg transition-all break-all">
+                  <span>https://console.firebase.google.com/project/<strong class="project-id-text underline">ownuse-c894f</strong>/authentication</span>
+                  <i data-lucide="arrow-up-right" class="w-4 h-4 shrink-0"></i>
+                </a>
+              </div>
+
+              <!-- HIGH VISIBILITY 4 STEPS -->
+              <div class="space-y-3.5">
+                <p class="font-black text-slate-900 text-base sm:text-lg">
+                  Langkah demi langkah di skrin Authentication:
+                </p>
+
+                <div class="space-y-3 text-sm sm:text-base text-slate-800">
+                  <div class="p-3.5 rounded-xl bg-rose-50/50 border border-rose-200 flex items-start gap-3">
+                    <span class="h-7 w-7 rounded-full bg-rose-600 text-white font-black text-sm flex items-center justify-center shrink-0 mt-0.5">1</span>
+                    <div class="flex-1">
+                      <span>Klik link terus di atas ➔ anda akan nampak butang biru besar bertulis:</span>
+                      <div class="mt-1">
+                        <mark class="highlight-mark text-base sm:text-lg">Klik butang "Get started" itu</mark>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="p-3.5 rounded-xl bg-rose-50/50 border border-rose-200 flex items-start gap-3">
+                    <span class="h-7 w-7 rounded-full bg-rose-600 text-white font-black text-sm flex items-center justify-center shrink-0 mt-0.5">2</span>
+                    <div class="flex-1">
+                      <span>Firebase akan paparkan senarai <em>Sign-in providers</em>:</span>
+                      <div class="mt-1">
+                        <mark class="highlight-mark text-base sm:text-lg">Klik pada baris pertama: Email/Password</mark>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="p-3.5 rounded-xl bg-rose-50/50 border border-rose-200 flex items-start gap-3">
+                    <span class="h-7 w-7 rounded-full bg-rose-600 text-white font-black text-sm flex items-center justify-center shrink-0 mt-0.5">3</span>
+                    <div class="flex-1">
+                      <mark class="highlight-mark text-base sm:text-lg">Hidupkan togol suis pertama Enable (sehingga jadi warna biru)</mark>
+                    </div>
+                  </div>
+
+                  <div class="p-3.5 rounded-xl bg-rose-50/50 border border-rose-200 flex items-start gap-3">
+                    <span class="h-7 w-7 rounded-full bg-rose-600 text-white font-black text-sm flex items-center justify-center shrink-0 mt-0.5">4</span>
+                    <div class="flex-1">
+                      <mark class="highlight-mark text-base sm:text-lg">Klik butang biru Save di bawah kanan</mark>
+                      <span class="text-slate-600 font-semibold block mt-1">Status akan bertukar menjadi bertanda hijau: <strong class="text-emerald-700 font-bold">Enabled ✓</strong></span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 5: FIRESTORE & RULES (SUPER HIGHLIGHTED) -->
+      <div class="p-6 sm:p-8 rounded-3xl bg-white border-2 border-slate-200 shadow-sm hover:border-slate-300 transition-all">
+        <div class="flex flex-col sm:flex-row sm:items-start gap-4 sm:gap-5">
+          <div class="h-16 w-16 rounded-2xl bg-indigo-100 text-indigo-900 border-2 border-indigo-300 flex items-center justify-center font-black text-3xl shrink-0 shadow-sm">
+            5
+          </div>
+          <div class="flex-1">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 class="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">
+                Cipta Database Cloud Firestore &amp; Terbitkan Security Rules
+              </h3>
+              <span class="text-sm px-4 py-1.5 rounded-full bg-indigo-100 text-indigo-900 font-bold border border-indigo-300">Database NoSQL</span>
+            </div>
+            <p class="mt-2 text-sm sm:text-base text-slate-600 leading-relaxed">
+              Mewujudkan database untuk simpan data profil pengguna, rekod transaksi, dan data perniagaan.
+            </p>
+
+            <div class="mt-5 p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-4">
+              
+              <!-- DIRECT LINK TO FIRESTORE -->
+              <div class="p-4 rounded-xl bg-white border-2 border-indigo-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-sm">
+                <div>
+                  <span class="font-extrabold text-slate-900 text-sm sm:text-base flex items-center gap-2">
+                    <i data-lucide="database" class="w-5 h-5 text-indigo-600"></i> Pautan Terus ke Firestore Database:
+                  </span>
+                </div>
+                <span class="cta-arrow"><span class="arrow">&#128073;</span> KLIK SINI</span><a 
+                  id="firestoreDirectLink" 
+                  href="https://console.firebase.google.com/project/ownuse-c894f/firestore" 
+                  target="_blank" 
+                  class="link-glow inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-mono text-xs sm:text-sm font-bold shadow-sm transition-all shrink-0">
+                  <span>Buka Firestore Console</span>
+                  <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                </a>
+              </div>
+
+              <!-- 5.1 CREATE DB (HIGHLIGHTED) -->
+              <div class="p-4 rounded-xl bg-white border border-slate-200 space-y-2">
+                <p class="font-extrabold text-slate-900 text-base">5.1 Cipta Database:</p>
+                <ul class="space-y-2 text-sm sm:text-base text-slate-800 ml-1">
+                  <li class="flex items-start gap-2">
+                    <span class="text-indigo-600 font-bold">•</span>
+                    <span>
+                      Klik link terus di atas ➔ <mark class="highlight-mark text-sm sm:text-base">Tekan butang "Create database"</mark>.
+                    </span>
+                  </li>
+                  <li class="flex items-start gap-2">
+                    <span class="text-indigo-600 font-bold">•</span>
+                    <span>
+                      Pilih lokasi terdekat (contoh: <code class="font-bold text-slate-900 font-mono bg-slate-100 px-1 py-0.5 rounded">asia-southeast2</code>).
+                    </span>
+                  </li>
+                  <li class="flex items-start gap-2">
+                    <span class="text-indigo-600 font-bold">•</span>
+                    <span>
+                      Pilih mod <strong class="text-slate-900 font-bold">Production mode</strong> ➔ Klik butang <strong class="text-slate-900 font-bold">Enable</strong>.
+                    </span>
+                  </li>
+                </ul>
+              </div>
+
+              <!-- 5.2 RULES (HIGHLIGHTED) -->
+              <div class="p-4 rounded-xl bg-white border border-slate-200 space-y-2.5">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <p class="font-extrabold text-slate-900 text-base">5.2 Terbitkan Security Rules (Wajib Cegah permission-denied):</p>
+                  <span class="cta-arrow"><span class="arrow">&#128073;</span> KLIK SINI</span><a 
+                    id="rulesDirectLink" 
+                    href="https://console.firebase.google.com/project/ownuse-c894f/firestore/rules" 
+                    target="_blank" 
+                    class="font-mono text-xs sm:text-sm text-indigo-700 hover:text-indigo-900 underline font-extrabold flex items-center gap-1">
+                    Buka Tab Rules Editor <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+                  </a>
+                </div>
+                <ul class="space-y-2 text-sm sm:text-base text-slate-800 ml-1">
+                  <li class="flex items-start gap-2">
+                    <span class="text-indigo-600 font-bold">•</span>
+                    <span>Padam semua kod asal di dalam kotak editor Rules tersebut.</span>
+                  </li>
+                  <li class="flex items-start gap-2">
+                    <span class="text-indigo-600 font-bold">•</span>
+                    <span>
+                      <mark class="highlight-mark text-sm sm:text-base">Salin fail outputPRD/[nama-projek]/firestore.rules dan tampal sepenuhnya</mark>.
+                    </span>
+                  </li>
+                  <li class="flex items-start gap-2">
+                    <span class="text-indigo-600 font-bold">•</span>
+                    <span>
+                      <mark class="highlight-mark text-sm sm:text-base">Klik butang biru Publish</mark>.
+                    </span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 6 -->
+      <div class="p-6 sm:p-8 rounded-3xl bg-white border-2 border-slate-200 shadow-sm hover:border-slate-300 transition-all">
+        <div class="flex flex-col sm:flex-row sm:items-start gap-4 sm:gap-5">
+          <div class="h-16 w-16 rounded-2xl bg-emerald-100 text-emerald-900 border-2 border-emerald-300 flex items-center justify-center font-black text-3xl shrink-0 shadow-sm">
+            6
+          </div>
+          <div class="flex-1">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 class="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">
+                Jalankan WebApp &amp; Daftar Akaun Pemilik Pertama
+              </h3>
+              <span class="text-sm px-4 py-1.5 rounded-full bg-emerald-100 text-emerald-900 font-bold border border-emerald-300">Ujian Langsung</span>
+            </div>
+            <p class="mt-2 text-sm sm:text-base text-slate-600 leading-relaxed">
+              Lancarkan server pembangunan tempatan dan daftarkan akaun pertama anda.
+            </p>
+
+            <div class="mt-5 p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-4">
+              <div class="p-4 rounded-xl bg-slate-900 border border-slate-800 font-mono text-xs sm:text-sm text-emerald-400 shadow-inner">
+                cd outputPRD/[nama-projek]/app<br>
+                npm run dev
+              </div>
+
+              <ol class="space-y-2.5 text-sm sm:text-base text-slate-800">
+                <li class="flex items-start gap-2.5">
+                  <span class="text-emerald-700 font-bold">1.</span>
+                  <span>Buka pelayar web ke alamat: <span class="cta-arrow"><span class="arrow">&#128073;</span> KLIK SINI</span> <a href="http://localhost:5173" class="link-glow text-emerald-800 bg-emerald-100 px-2 py-0.5 rounded-lg underline font-black" target="_blank">http://localhost:5173</a>.</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="text-emerald-700 font-bold">2.</span>
+                  <span>Klik pada pautan <mark class="highlight-mark text-sm sm:text-base">"Daftar akaun"</mark>.</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="text-emerald-700 font-bold">3.</span>
+                  <span>Masukkan Nama Penuh, Emel rasmi, dan Kata Laluan anda.</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="text-emerald-700 font-bold">4.</span>
+                  <span>Klik butang biru <mark class="highlight-mark text-sm sm:text-base">+ Daftar</mark>.</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="text-emerald-700 font-bold">5.</span>
+                  <span><strong class="text-slate-900">Piawaian BZAcademy:</strong> Pendaftar pertama secara automatik dijadikan <mark class="highlight-mark text-sm sm:text-base">Pemilik / Owner (Super Admin)</mark> dengan lencana biru di atas kanan skrin!</span>
+                </li>
+              </ol>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 7 -->
+      <div class="p-6 sm:p-8 rounded-3xl bg-white border-2 border-slate-200 shadow-sm hover:border-slate-300 transition-all">
+        <div class="flex flex-col sm:flex-row sm:items-start gap-4 sm:gap-5">
+          <div class="h-16 w-16 rounded-2xl bg-purple-100 text-purple-900 border-2 border-purple-300 flex items-center justify-center font-black text-3xl shrink-0 shadow-sm">
+            7
+          </div>
+          <div class="flex-1">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 class="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">
+                Muat Data Demo (1-Klik) &amp; Pengurusan Pengguna
+              </h3>
+              <span class="text-sm px-4 py-1.5 rounded-full bg-purple-100 text-purple-900 font-bold border border-purple-300">Data Sampel</span>
+            </div>
+            <p class="mt-2 text-sm sm:text-base text-slate-600 leading-relaxed">
+              Isi pangkalan data kosong dengan data contoh yang realistik supaya anda boleh terus mencuba sistem.
+            </p>
+
+            <div class="mt-5 grid grid-cols-1 md:grid-cols-2 gap-4 text-sm sm:text-base">
+              <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-2.5">
+                <span class="font-extrabold text-amber-900 flex items-center gap-2">
+                  <i data-lucide="sparkles" class="w-5 h-5 text-amber-600"></i> Butang Muat Data Demo
+                </span>
+                <p class="text-slate-600 leading-relaxed text-sm">
+                  Pergi ke menu <mark class="highlight-mark text-xs sm:text-sm">Tetapan ➔ Tab Data</mark>, atau klik butang di halaman utama untuk mengisi rekod contoh secara automatik.
+                </p>
+              </div>
+
+              <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-2.5">
+                <span class="font-extrabold text-sky-900 flex items-center gap-2">
+                  <i data-lucide="users" class="w-5 h-5 text-sky-600"></i> Akaun Staf vs Portal Pelanggan
+                </span>
+                <p class="text-slate-600 leading-relaxed text-sm">
+                  Pemilik boleh menambah staf di <strong class="text-slate-900">Tetapan ➔ Tab Staf</strong>, manakala pelanggan awam menggunakan pautan khas (seperti <code class="text-sky-800 font-bold">/portal</code>) tanpa perlu log masuk.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- TROUBLESHOOTING CHEAT SHEET -->
+    <div class="mt-12 rounded-3xl bg-white border-2 border-slate-200 p-6 sm:p-8 shadow-sm">
+      <h3 class="text-lg sm:text-xl font-black text-slate-900 flex items-center gap-2 mb-4">
+        <i data-lucide="shield-alert" class="w-6 h-6 text-amber-600"></i>
+        Jadual Kilat Penyelesaian Masalah (Universal Troubleshooting Cheat Sheet)
+      </h3>
+
+      <div class="overflow-x-auto">
+        <table class="w-full text-left text-sm sm:text-base border-collapse">
+          <thead>
+            <tr class="border-b-2 border-slate-200 bg-slate-50 text-slate-800">
+              <th class="py-3.5 px-4 font-black rounded-l-xl">Simptom / Kod Ralat</th>
+              <th class="py-3.5 px-4 font-black">Punca Sebenar</th>
+              <th class="py-3.5 px-4 font-black rounded-r-xl">Tindakan Pantas</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-100 text-slate-800">
+            <tr>
+              <td class="py-4 px-4 font-mono text-rose-600 font-bold text-sm">Skrin "Memuatkan..." berputar tanpa henti (Pending)</td>
+              <td class="py-4 px-4">Fail <code class="text-amber-800 font-bold">.env</code> tiada atau nilai pembolehubah kosong.</td>
+              <td class="py-4 px-4 text-slate-600">Bina fail <code class="text-slate-900 font-bold">.env</code> dan masukkan kunci API dari Firebase Console.</td>
+            </tr>
+            <tr>
+              <td class="py-4 px-4 font-mono text-rose-600 font-bold text-sm">auth/configuration-not-found</td>
+              <td class="py-4 px-4">Authentication belum dihidupkan dalam Firebase Console.</td>
+              <td class="py-4 px-4 text-slate-600">Buka tab Auth ➔ klik <strong>Get started</strong> ➔ Hidupkan Email/Password ➔ <strong>Save</strong>.</td>
+            </tr>
+            <tr>
+              <td class="py-4 px-4 font-mono text-rose-600 font-bold text-sm">permission-denied (Firestore)</td>
+              <td class="py-4 px-4">Peraturan Firestore terkunci atau belum diterbitkan.</td>
+              <td class="py-4 px-4 text-slate-600">Salin kod <code class="text-slate-900 font-bold">firestore.rules</code> ke tab <strong>Rules</strong> di Firestore ➔ <strong>Publish</strong>.</td>
+            </tr>
+            <tr>
+              <td class="py-4 px-4 font-mono text-rose-600 font-bold text-sm">Permintaan Network disekat (Pending)</td>
+              <td class="py-4 px-4">Pelayar web (Brave / Adblocker) menyekat API Google Identity.</td>
+              <td class="py-4 px-4 text-slate-600">Matikan Brave Shield atau adblocker untuk alamat <code class="text-slate-900 font-bold">localhost:5173</code>.</td>
+            </tr>
+            <tr>
+              <td class="py-4 px-4 font-mono text-rose-600 font-bold text-sm">auth/unauthorized-domain</td>
+              <td class="py-4 px-4">Domain Cloudflare Pages belum didaftarkan di Firebase.</td>
+              <td class="py-4 px-4 text-slate-600">Pergi ke Auth ➔ Settings ➔ Authorized Domains ➔ Tambah domain projek (cth: <code class="text-slate-900 font-bold">*.pages.dev</code>).</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="border-t border-slate-200 py-6 text-center text-xs sm:text-sm text-slate-500 bg-white">
+    <p>Dihasilkan secara rasmi untuk kemahiran <strong><code>bz-connect-fb</code></strong> &bull; Ekosistem BZAcademy</p>
+  </footer>
+
+  <script>
+    lucide.createIcons();
+
+    function updateLinks() {
+      const input = document.getElementById('projectIdInput');
+      const val = (input && input.value.trim()) || 'ownuse-c894f';
+
+      // Update text spans
+      document.querySelectorAll('.project-id-text').forEach(el => {
+        el.textContent = val;
+      });
+
+      // Update links
+      const authLink = document.getElementById('authDirectLink');
+      if (authLink) {
+        authLink.href = `https://console.firebase.google.com/project/${encodeURIComponent(val)}/authentication`;
+      }
+
+      const firestoreLink = document.getElementById('firestoreDirectLink');
+      if (firestoreLink) {
+        firestoreLink.href = `https://console.firebase.google.com/project/${encodeURIComponent(val)}/firestore`;
+      }
+
+      const rulesLink = document.getElementById('rulesDirectLink');
+      if (rulesLink) {
+        rulesLink.href = `https://console.firebase.google.com/project/${encodeURIComponent(val)}/firestore/rules`;
+      }
+    }
+
+    // Run on load
+    updateLinks();
+  </script>
+</body>
+</html>

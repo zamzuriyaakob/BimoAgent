@@ -1,0 +1,14 @@
+{
+  "name": "bz-bimo-005-audit",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Runner audit projek BZ-Bimo. Audit skrip berjalan tanpa dependency; PGlite optional untuk pengesahan sintaks PostgreSQL sebenar.",
+  "scripts": {
+    "audit": "node scripts/audit-project.mjs",
+    "test": "node tests/run-tests.mjs"
+  },
+  "optionalDependencies": {
+    "@electric-sql/pglite": "^0.3.11"
+  }
+}

@@ -1,0 +1,53 @@
+# Deploy - Cloudflare Pages + Firebase
+
+---
+
+## 1. Prasyarat
+
+- `wrangler whoami` - akaun Cloudflare aktif.
+- Akaun Firebase dengan projek aktif.
+- `firebase login` sudah dibuat (sekali sahaja).
+
+## 2. Ensure env lengkap
+
+Bandingkan `.env.example` dengan `.env`:
+
+```powershell
+# .env ada nilai sebenar; .env.example ada placeholder
+if (-not (Test-Path .env)) { Copy-Item .env.example .env }
+```
+
+Isi `VITE_FIREBASE_API_KEY`, `VITE_FIREBASE_AUTH_DOMAIN`, `VITE_FIREBASE_PROJECT_ID`, `VITE_FIREBASE_STORAGE_BUCKET`, `VITE_FIREBASE_MESSAGING_SENDER_ID`, `VITE_FIREBASE_APP_ID`.
+
+## 3. Deploy rules Firebase
+
+```powershell
+firebase deploy --only firestore:rules
+firebase deploy --only storage
+```
+
+## 4. Build
+
+```powershell
+npm install
+npm run build
+```
+
+## 5. Deploy Pages
+
+```powershell
+npx wrangler pages deploy dist --project-name=<nama-projects>
+```
+
+First time akan tanya nama Pages project - guna slug projek.
+
+## 6. Verify
+
+- Buka URL `https://<project>.pages.dev`.
+- Test login dengan akaun sebenar (rules akan halak data sendiri).
+- Semak console browser - 0 error.
+
+## Catatan
+
+- Pages preview deploy: `npx wrangler pages deploy dist --branch=preview` untuk semak sebelum production.
+- Tiap kali rules berubah, deploy rules dulu - frontend tak kompil rules.
