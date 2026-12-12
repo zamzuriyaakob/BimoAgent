@@ -3,7 +3,7 @@
 **Tarikh Audit Asal (v1):** 17 November 2026 (12 Kemahiran `bz-minion*`)  
 **Tarikh Re-Audit (v2):** 18 November 2026 (13 Kemahiran `bz-bimo*` + Portable Agents + Suite Regresi)  
 **Tarikh Penstrukturan Semula (v3):** 26 November 2026 (**3 Fasa Utama, 16 Kemahiran & 16 Ejen**: Fasa 1 `bz-bimo-manage-agent`, Fasa 2 Pipeline `001`–`006` + Sokongan/Evolusi termasuk `bz-bimo-continue`, Fasa 3 `bz-bimo-documenter`)  
-**Skop Terkini:** Direktori `C:\Users\User\DigitalProduct\BZAcademy\P6\skills\` (16 Kemahiran, `skills/agents/`, `skills/docs/agentbimo.md`, `skills/docs/*/README.md`, `skills/README.md`, `sync-*.ps1`) & `~/.minimax/agents/`  
+**Skop Terkini:** Direktori `skills/` (16 Kemahiran, `skills/agents/`, `skills/docs/agentbimo.md`, `skills/docs/*/README.md`, `skills/README.md`, `sync-*.ps1`) & `~/.minimax/agents/`  
 **Tujuan:** Menjadi **rekod induk & memori arkitektur (*Family Registry*)** bagi `bz-bimo-manage-agent`, memetakan aliran kerja 3 Fasa (16 Ejen), menyemak rekod remediasi Fasa 0–8 serta pengasingan tugas Hibrid `bz-bimo-documenter`.
 
 ---
@@ -108,7 +108,7 @@ Hasil pemeriksaan mendalam ke atas kemahiran baharu **`bz-bimo-addmodule`**, tem
 ### 🔴 Kategori 1: Pepijat Logik dalam Skrip `bz-bimo-addmodule` (`scope-scan.mjs` & `scope-check.mjs`)
 
 #### ❌ Kekangan Baharu 1: Pepijat Pengesanan `bindingMode` PostgreSQL & *Dead Code* dalam `scope-scan.mjs`
-* **Lokasi:** [scope-scan.mjs](file:///C:/Users/User/DigitalProduct/BZAcademy/P6/skills/bz-bimo-addmodule/scripts/scope-scan.mjs#L116-L118) & [scope-scan.mjs](file:///C:/Users/User/DigitalProduct/BZAcademy/P6/skills/bz-bimo-addmodule/scripts/scope-scan.mjs#L191-L193)
+* **Lokasi:** [scope-scan.mjs](bz-bimo-addmodule/scripts/scope-scan.mjs#L116-L118) & [scope-scan.mjs](bz-bimo-addmodule/scripts/scope-scan.mjs#L191-L193)
 * **Bukti Masalah:**
   1. Pada baris 117, apabila `schema.sql` dikesan sebagai PostgreSQL, skrip menetapkan:
      ```js
@@ -125,27 +125,27 @@ Hasil pemeriksaan mendalam ke atas kemahiran baharu **`bz-bimo-addmodule`**, tem
   * Kesan `bindingMode` sebenar daripada `wrangler.jsonc` (jika ada `"hyperdrive"` ➔ `'hyperdrive'`, jika tiada ➔ `'direct'`), kemudian bandingkan dengan `stackChoice.dbBinding` pada baris 191 supaya percanggahan antara `Stack-Choice.md` dan `wrangler.jsonc` benar-benar dapat ditangkap.
 
 #### ❌ Kekangan Baharu 2: Pepijat Pengesanan Payment Gateway CHIP dalam `scope-scan.mjs` & Ketiadaan Medan `Payment` dalam Templat `Stack-Choice.md`
-* **Lokasi:** [scope-scan.mjs](file:///C:/Users/User/DigitalProduct/BZAcademy/P6/skills/bz-bimo-addmodule/scripts/scope-scan.mjs#L85) & [scope-scan.mjs](file:///C:/Users/User/DigitalProduct/BZAcademy/P6/skills/bz-bimo-addmodule/scripts/scope-scan.mjs#L148-L150) vs [bz-bimo-chipasia/SKILL.md](file:///C:/Users/User/DigitalProduct/BZAcademy/P6/skills/bz-bimo-chipasia/SKILL.md#L48-L62)
+* **Lokasi:** [scope-scan.mjs](bz-bimo-addmodule/scripts/scope-scan.mjs#L85) & [scope-scan.mjs](bz-bimo-addmodule/scripts/scope-scan.mjs#L148-L150) vs [bz-bimo-chipasia/SKILL.md](bz-bimo-chipasia/SKILL.md#L48-L62)
 * **Bukti Masalah:**
   1. Pada baris 148 `scope-scan.mjs`, regex pengesanan CHIP ditulis:
      ```js
      if (/chip\.com|chipasia|crossborder|merchant_id/i.test(allText))
      ```
      Sedangkan `bz-bimo-chipasia` menggunakan domain rasmi **`gate.chip-in.asia`** / **`portal.chip-in.asia`**, pembolehubah **`CHIP_SECRET_KEY`**, **`CHIP_PUBLIC_KEY`**, **`CHIP_BRAND_ID`**, dan endpoint **`/api/webhooks/chip`** (bukan `chip.com` atau `merchant_id`)! Projek sebenar yang menggunakan CHIP Collect tidak akan dikesan oleh regex tersebut dan akan dilabel sebagai `payment: "tiada"`.
-  2. Pada baris 85 `scope-scan.mjs` (serta `review-checklist.md` baris 34), skrip cuba membaca `pickLine('Payment')` daripada `Stack-Choice.md`, tetapi templat `Stack-Choice.md` di dalam [bz-bimo-dispatch/SKILL.md](file:///C:/Users/User/DigitalProduct/BZAcademy/P6/skills/bz-bimo-dispatch/SKILL.md#L98-L105) **tidak mempunyai medan `- Payment:` atau `- Bayaran:`**.
+  2. Pada baris 85 `scope-scan.mjs` (serta `review-checklist.md` baris 34), skrip cuba membaca `pickLine('Payment')` daripada `Stack-Choice.md`, tetapi templat `Stack-Choice.md` di dalam [bz-bimo-dispatch/SKILL.md](bz-bimo-dispatch/SKILL.md#L98-L105) **tidak mempunyai medan `- Payment:` atau `- Bayaran:`**.
 * **Cadangan Pembaikan:**
   * Kemas kini regex CHIP dalam `scope-scan.mjs` kepada `/chip-in\.asia|CHIP_SECRET_KEY|CHIP_BRAND_ID|\/webhooks\/chip|chipasia/i` serta baca `stackChoice.payment` jika ada.
   * Tambah baris `- Payment: [CHIP Collect / manual / tiada]` ke dalam templat `Stack-Choice.md` di `bz-bimo-dispatch/SKILL.md`.
 
 #### ❌ Kekangan Baharu 3: Pepijat Semakan Hosting & Kiraan `DALAM_SKOP` Sentiasa `0` dalam `scope-check.mjs`
-* **Lokasi:** [scope-check.mjs](file:///C:/Users/User/DigitalProduct/BZAcademy/P6/skills/bz-bimo-addmodule/scripts/scope-check.mjs#L66-L75) & [scope-check.mjs](file:///C:/Users/User/DigitalProduct/BZAcademy/P6/skills/bz-bimo-addmodule/scripts/scope-check.mjs#L195-L228)
+* **Lokasi:** [scope-check.mjs](bz-bimo-addmodule/scripts/scope-check.mjs#L66-L75) & [scope-check.mjs](bz-bimo-addmodule/scripts/scope-check.mjs#L195-L228)
 * **Bukti Masalah:**
   1. **Salah tolak hos bukan-Cloudflare & salah lepas Workers ➔ Pages (Baris 69):**
      ```js
      const sameFamily = (req.includes('cloudflare') && base.includes('cloudflare'));
      ```
      * Jika projek asal menggunakan `Google Apps Script` atau `Firebase Hosting` dan pengguna menghantar `requestedHosting: "Google Apps Script"` (sama dengan hos asal!), `sameFamily` bernilai `false` dan skrip melaporkannya sebagai **`LUAR_SKOP`**!
-     * Sebaliknya, jika projek asal ialah `Cloudflare Workers` dan pengguna meminta tukar ke `Cloudflare Pages`, `sameFamily` bernilai `true` (`DALAM_SKOP`), sedangkan [scope-guard.md](file:///C:/Users/User/DigitalProduct/BZAcademy/P6/skills/bz-bimo-addmodule/references/scope-guard.md#L24) menetapkan `Cloudflare Workers -> Cloudflare Pages (frontend sahaja)` sebagai **`LUAR_SKOP`**!
+     * Sebaliknya, jika projek asal ialah `Cloudflare Workers` dan pengguna meminta tukar ke `Cloudflare Pages`, `sameFamily` bernilai `true` (`DALAM_SKOP`), sedangkan [scope-guard.md](bz-bimo-addmodule/references/scope-guard.md#L24) menetapkan `Cloudflare Workers -> Cloudflare Pages (frontend sahaja)` sebagai **`LUAR_SKOP`**!
   2. **Kiraan `DALAM_SKOP` sentiasa `0` (Baris 196 & 225):**
      * Sepanjang `scope-check.mjs`, fungsi `add()` hanya dipanggil dengan status `'LUAR_SKOP'` atau `'PERLU_TINDAKAN'` — tiada satu pun panggilan `add('DALAM_SKOP', ...)`. Akibatnya, output JSON `counts.DALAM_SKOP` dan cetakan terminal `DALAM_SKOP : 0` sentiasa `0` walaupun semua lapisan patuh skop!
 * **Cadangan Pembaikan:**
@@ -163,15 +163,15 @@ Hasil pemeriksaan mendalam ke atas kemahiran baharu **`bz-bimo-addmodule`**, tem
      `SKILL_DIR = SKILLS_ROOT\<nama-skill>\` dan `Read your authoritative instructions FULLY: SKILL_DIR\SKILL.md`.
      Namun nama ejen (`bz-start`, `bz-step1`, `bz-gas`, `bz-fb`, `bz-cf`, `bz-post`, `bz-switcher`, `bz-addmodule`) **tidak sama** dengan nama folder skill (`bz-bimo-start`, `bz-bimo-step1`, `bz-bimo-gas`, `bz-bimo-fb`, `bz-bimo-cf`, `bz-bimo-post`, `bz-postgres-switcher`, `bz-bimo-addmodule`)! Dalam `bz-fb/agent.md`, `bz-cf/agent.md`, `bz-gas/agent.md`, dan `bz-post/agent.md`, nama folder `bz-bimo-*` tidak dinyatakan pada baris `SKILL_DIR`, menyebabkan risiko ejen mencari `skills/bz-fb/SKILL.md` yang tidak wujud.
   2. **Drift Kontrak Fasa 4 dalam `bz-post/agent.md` & `bz-dispatch/agent.md`:**
-     * [skills/agents/bz-post/agent.md](file:///C:/Users/User/DigitalProduct/BZAcademy/P6/skills/agents/bz-post/agent.md#L45-L63) masih menggunakan teks sebelum Fasa 4: ia **tidak menyebut `app/worker/wrangler.local.jsonc`**, tidak menyebut semakan `dbBinding` (`hyperdrive` vs `direct`), masih mewajibkan `binding hyperdrive` secara mutlak (baris 56), dan belum mempunyai pemisahan **Mod A / Mod B** pada Langkah 1 (masih menyuruh soal 3–5 soalan tanpa syarat).
-     * [skills/agents/bz-dispatch/agent.md](file:///C:/Users/User/DigitalProduct/BZAcademy/P6/skills/agents/bz-dispatch/agent.md#L41-L47) pula tidak menyebut **Langkah 3B** (soalan `dbBinding` / DB switcher untuk PostgreSQL) dan **Langkah 8** (serahan `Stack-Choice.md` dalam 2 bentuk).
+     * [skills/agents/bz-post/agent.md](agents/bz-post/agent.md#L45-L63) masih menggunakan teks sebelum Fasa 4: ia **tidak menyebut `app/worker/wrangler.local.jsonc`**, tidak menyebut semakan `dbBinding` (`hyperdrive` vs `direct`), masih mewajibkan `binding hyperdrive` secara mutlak (baris 56), dan belum mempunyai pemisahan **Mod A / Mod B** pada Langkah 1 (masih menyuruh soal 3–5 soalan tanpa syarat).
+     * [skills/agents/bz-dispatch/agent.md](agents/bz-dispatch/agent.md#L41-L47) pula tidak menyebut **Langkah 3B** (soalan `dbBinding` / DB switcher untuk PostgreSQL) dan **Langkah 8** (serahan `Stack-Choice.md` dalam 2 bentuk).
      * Begitu juga `bz-gas/agent.md`, `bz-fb/agent.md`, dan `bz-cf/agent.md` (baris 45–46) yang masih menyuruh soal 3–5 soalan pada Langkah 1 sebelum membaca `AppFeatures.md` pada Langkah 2.
 * **Cadangan Pembaikan:**
   * Gantikan `<nama-skill>` pada baris 24 dan 38 dalam setiap `skills/agents/bz-*/agent.md` dengan nama folder skill yang tepat (cth: `SKILL_DIR = SKILLS_ROOT\bz-bimo-post\`).
   * Kemas kini `bz-post/agent.md`, `bz-dispatch/agent.md`, `bz-gas/agent.md`, `bz-fb/agent.md`, dan `bz-cf/agent.md` supaya 100% selari dengan `SKILL.md` terkini.
 
 #### ❌ Kekangan Baharu 5: Ketidakselarasan Nilai `Perlu DB switcher` (`ya / tidak` vs `true / false`)
-* **Lokasi:** [bz-bimo-dispatch/SKILL.md](file:///C:/Users/User/DigitalProduct/BZAcademy/P6/skills/bz-bimo-dispatch/SKILL.md#L59-L102) vs [review-checklist.md](file:///C:/Users/User/DigitalProduct/BZAcademy/P6/skills/bz-bimo-addmodule/references/review-checklist.md#L31)
+* **Lokasi:** [bz-bimo-dispatch/SKILL.md](bz-bimo-dispatch/SKILL.md#L59-L102) vs [review-checklist.md](bz-bimo-addmodule/references/review-checklist.md#L31)
 * **Bukti Masalah:**
   * Dalam `bz-bimo-dispatch/SKILL.md`, jadual Langkah 3B (baris 59–60) menetapkan nilai `false` / `true`, tetapi baris 91 dan templat `Stack-Choice.md` (baris 102) menulis `- Perlu DB switcher: [ya / tidak]`. Manakala `bz-bimo-post/SKILL.md` (baris 27) dan `review-checklist.md` (baris 31) mengharapkan `true` / `false`.
 * **Cadangan Pembaikan:**
@@ -183,23 +183,23 @@ Hasil pemeriksaan mendalam ke atas kemahiran baharu **`bz-bimo-addmodule`**, tem
 
 #### ❌ Kekangan Baharu 6: Jadual & Kiraan dalam `skills/README.md`, `Lets-START.md`, dan `MULA-PELAJAR.md` Masih Tertinggal pada Angka `12`
 * **Bukti Masalah:**
-  1. Dalam [skills/README.md](file:///C:/Users/User/DigitalProduct/BZAcademy/P6/skills/README.md):
+  1. Dalam [skills/README.md](README.md):
      * **Jadual Ringkas Direktori Kemahiran (baris 33–46):** Hanya menyenaraikan **12 skill** — `bz-bimo-addmodule` **tiada** dalam jadual utama ini!
      * **Jadual Dokumentasi Kemahiran (baris 56–69):** Hanya menyenaraikan **12 skill** — pautan `[docs/bz-bimo-addmodule/README.md](./docs/bz-bimo-addmodule/README.md)` **tiada**!
      * **Baris 89, 334, 342:** Masih tertulis `"semua 12 skill"`, `"12 fail agent.md"`, dan `"12 folder skill"` (sepatutnya **13**).
-  2. Dalam [skills/Lets-START.md](file:///C:/Users/User/DigitalProduct/BZAcademy/P6/skills/Lets-START.md):
+  2. Dalam [skills/Lets-START.md](Lets-START.md):
      * Jadual *"Apa yang anda dapat"* (baris 10–19) dan *"Aliran perniagaan"* (baris 93–102) tidak menyertakan **Step 5 (`bz-bimo-addmodule`)**, manakala baris 259 menyebut *"13 kemahiran · 4 fasa"*.
      * Baris 71 masih menulis `Expected result: 12 SALIN, 12 EJEN, 1 PENUNUK` (sepatutnya **13 `SALIN`, 13 `EJEN`**).
-  3. Dalam [skills/MULA-PELAJAR.md](file:///C:/Users/User/DigitalProduct/BZAcademy/P6/skills/MULA-PELAJAR.md):
+  3. Dalam [skills/MULA-PELAJAR.md](MULA-PELAJAR.md):
      * Baris 62, 63, dan 65 masih menulis `× 12 — ejen MCode di-install`, `× 12 — skill di-install`, dan `Expected result: 12 SALIN, 12 EJEN` (sepatutnya **13**).
 
 #### ❌ Kekangan Baharu 7: Baris Berulang (*Duplicate Lines*), Jadual Markdown Patah & Artefak Teks Baharu dalam Fail Fasa 8
 * **Bukti Masalah:**
-  1. **Baris Berulang (*Duplicate Lines*) dalam [bz-bimo-addmodule/SKILL.md](file:///C:/Users/User/DigitalProduct/BZAcademy/P6/skills/bz-bimo-addmodule/SKILL.md):**
+  1. **Baris Berulang (*Duplicate Lines*) dalam [bz-bimo-addmodule/SKILL.md](bz-bimo-addmodule/SKILL.md):**
      * **Baris 81 & 82** tercetak dua kali berturut-turut: `Sebelum tanya soalan, beritahu pengguna **apa yang dibekukan**...`
      * **Baris 201 & 202** tercetak dua kali berturut-turut: `9. **Verification** - check audit yang akan dijalankan...`
   2. **Jadual Markdown Patah (Tiada Baris Pemisah Header `| :--- | :--- |`):**
-     * Dalam [Lets-START.md](file:///C:/Users/User/DigitalProduct/BZAcademy/P6/skills/Lets-START.md#L48-L51) (baris 49–51) dan [MULA-PELAJAR.md](file:///C:/Users/User/DigitalProduct/BZAcademy/P6/skills/MULA-PELAJAR.md#L55-L58) (baris 56–58), blok `- Buat | Jangan buat |` ditulis tanpa sintaks jadual Markdown yang sah.
+     * Dalam [Lets-START.md](Lets-START.md#L48-L51) (baris 49–51) dan [MULA-PELAJAR.md](MULA-PELAJAR.md#L55-L58) (baris 56–58), blok `- Buat | Jangan buat |` ditulis tanpa sintaks jadual Markdown yang sah.
   3. **Artefak Teks Rosak / Perkataan Bercantum dalam Fail Baharu (`bz-bimo-addmodule` & Panduan):**
      * `bz-bimo-addmodule/SKILL.md`: baris 13 (`pengurusan pem gegar, notifikasi, modul penara`), baris 144 (`Aliran & crafted`), baris 216 (`Fasa 6 - Laksakan`), baris 227 (`laps kod yang betul`).
      * `bz-bimo-addmodule/references/scope-guard.md`: baris 37 (`PANGGALAN DATA`), baris 39 (`dialahkan`), baris 72 (`collectioniew`), baris 83 (`Hyperdrive tidak EJ`), baris 84 (`jangan ganzi pengguna` — juga di `bz-bimo-dispatch/SKILL.md:66`), baris 97 (`Butuh_secret store`), baris 106 (`infraestructura baru`), baris 161 (`dokumen gnsti`), baris 176 (`tudinganpointer`), baris 201 (`keputusan itumoji`).
