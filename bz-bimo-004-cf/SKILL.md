@@ -90,20 +90,11 @@ Simpan semua hasil di bawah folder `outputPRD/[nama-projek]/`:
        * Sediakan butang **"Muat Data Demo"** dan paparan kredensial **Akaun Demo** pada skrin Login supaya pelajar boleh terus menguji sistem selepas deploy.
 4. ⚙️ **Fail Persekitaran Rahsia** (`app/.dev.vars.example`)
    * Mengandungi `JWT_SECRET=tukar_kepada_rentetan_rawak_panjang` untuk ujian tempatan Wrangler (`wrangler dev`).
-5. 📖 **`guide.md`** (`outputPRD/[nama-projek]/guide.md`) — **Panduan Manual Langkah Demi Langkah (Mesra Pelajar):**
-   Mesti menjelaskan dengan tepat kerja manual di luar kod merangkumi:
-   * **Langkah 1 — Log Masuk Wrangler CLI:** Jalankan `npx wrangler whoami` dahulu dan pastikan emel itu akaun Cloudflare sasaran; jika belum login atau salah akaun, `npx wrangler logout` kemudian `npx wrangler login` di terminal.
-   * **Langkah 2 — Cipta Database D1 & Kemas Kini `wrangler.toml`:** Jalankan `npx wrangler d1 create [nama-db]`, salin `database_id` yang keluar ke dalam `wrangler.toml`.
-   * **Langkah 3 — Jalankan `schema.sql` ke D1:**
-     * Tempatan: `npx wrangler d1 execute [nama-db] --local --file=../schema.sql`
-     * Produksi: `npx wrangler d1 execute [nama-db] --remote --file=../schema.sql`
-   * **Langkah 4 — Tetapkan `JWT_SECRET` (Auth):**
-     * Tempatan: Salin `.dev.vars.example` ke `.dev.vars` dan isi `JWT_SECRET`.
-     * Produksi: Jalankan `npx wrangler secret put JWT_SECRET`.
-   * **Langkah 5 — Uji Tempatan & Deploy 1-Arahan:**
-     * Tempatan: Jalankan `npm run dev` (frontend) dan `npx wrangler dev` (worker + D1).
-     * Deploy ke Cloudflare: `npm run build && npx wrangler deploy`.
-   * **Langkah 6 — Akaun Demo & Muat Data Demo:** Senaraikan kredensial akaun demo (Admin/Staf/Pengguna) dan cara menekan butang **"Muat Data Demo"** (atau memanggil `/api/seed`) untuk mengisi data ujian.
+5. 📖 **`guide.md`** (`outputPRD/[nama-projek]/guide.md`) — **Panduan Manual Mesra Pelajar. WAJIB baca `references/guide-standard.md` sebelum menjana dan ikut format itu sepenuhnya:**
+   * Setiap kerja terminal ada **command PowerShell siap copy-paste** (nilai slug/laluan/nama DB sudah diisi; nilai milik pengguna sahaja guna `<TAMPAL_...>`).
+   * Setiap step **berlabel** (⌨️ TERMINAL / 🖱️ BROWSER), bernombor ikut urutan, ada *Perlu siap dulu*, *Siap bila*, *Kalau gagal*.
+   * Ada **Peta Perjalanan** dan **Checklist Progress** (`- [ ] **Step N** ... <!-- key: ... -->`). Pengguna melapor "step 1 dan 2 siap" kepada AI, AI menandakan melalui `node skills/bz-bimo-documenter/scripts/guide-progress.mjs tick outputPRD/[nama-projek] 1 2` dan memaparkan step seterusnya.
+   * Stack ini: 8 step (alat & akaun → install → D1 → schema → secret → uji tempatan → deploy → demo).
 
 ---
 

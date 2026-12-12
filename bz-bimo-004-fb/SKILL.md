@@ -89,17 +89,11 @@ Simpan semua hasil di bawah folder `outputPRD/[nama-projek]/`:
        * Sediakan paparan/butang **"Akaun Demo"** pada skrin Login untuk memudahkan ujian mengikut peranan (*Admin, Staf, Pelanggan*).
 4. ⚙️ **Fail Konfigurasi & Persekitaran** (`app/.env.example` & `app/public/_redirects`)
    * **DILARANG keras** meletakkan kunci API sebenar dalam kod; semua mesti melalui `import.meta.env.VITE_*`.
-5. 📖 **`guide.md`** (`outputPRD/[nama-projek]/guide.md`) — **Panduan Manual Langkah Demi Langkah (Mesra Pelajar):**
-   Mesti menjelaskan dengan tepat kerja manual di luar kod merangkumi:
-   * **Langkah 1 — Cipta Projek Firebase & Daftar Web App:** Dapatkan 6 nilai `firebaseConfig` (`apiKey`, `authDomain`, `projectId`, `storageBucket`, `messagingSenderId`, `appId`).
-   * **Langkah 2 — Hidupkan Firebase Authentication:** Aktifkan provider (Email/Password dan/atau Google Sign-In) di *Firebase Console ➔ Authentication ➔ Sign-in method*.
-   * **Langkah 3 — Cipta Firestore Database & Tampal `firestore.rules`:** Aktifkan Firestore dan salin-tampal kandungan `firestore.rules` ke tab *Rules* ➔ klik *Publish*.
-   * **Langkah 4 — Isi `.env` (Untuk Uji di Komputer Tempatan):** Salin `.env.example` kepada `.env`, isi 6 nilai `VITE_FIREBASE_*`, kemudian jalankan `npm install` dan `npm run dev`.
-   * **Langkah 5 — Deploy ke Cloudflare Pages:**
-     * Tetapan *Build command*: `npm run build` dan *Build output directory*: `dist`.
-     * Masukkan kesemua 6 pembolehubah `VITE_FIREBASE_*` di **Cloudflare Pages ➔ Settings ➔ Environment variables** (Production & Preview).
-     * **PENTING (Authorized Domains):** Salin URL Cloudflare Pages (contoh: `nama-projek.pages.dev`) dan masukkan ke **Firebase Console ➔ Authentication ➔ Settings ➔ Authorized domains** supaya login berfungsi di produksi!
-   * **Langkah 6 — Akaun Demo & Muat Data Demo:** Senaraikan kredensial akaun demo (Admin/Staf/Pengguna) atau cara mendaftar akaun pertama serta cara menekan butang **"Muat Data Demo"** untuk mengisi data ujian.
+5. 📖 **`guide.md`** (`outputPRD/[nama-projek]/guide.md`) — **Panduan Manual Mesra Pelajar. WAJIB baca `references/guide-standard.md` sebelum menjana dan ikut format itu sepenuhnya:**
+   * Setiap kerja terminal ada **command PowerShell siap copy-paste** (nilai slug/laluan/nama DB sudah diisi; nilai milik pengguna sahaja guna `<TAMPAL_...>`).
+   * Setiap step **berlabel** (⌨️ TERMINAL / 🖱️ BROWSER), bernombor ikut urutan, ada *Perlu siap dulu*, *Siap bila*, *Kalau gagal*.
+   * Ada **Peta Perjalanan** dan **Checklist Progress** (`- [ ] **Step N** ... <!-- key: ... -->`). Pengguna melapor "step 1 dan 2 siap" kepada AI, AI menandakan melalui `node skills/bz-bimo-documenter/scripts/guide-progress.mjs tick outputPRD/[nama-projek] 1 2` dan memaparkan step seterusnya.
+   * Stack ini: 8 step (alat & akaun → projek Firebase → Auth → Firestore rules → `.env` → deploy Pages → **Authorized Domains** → demo).
 
 ---
 

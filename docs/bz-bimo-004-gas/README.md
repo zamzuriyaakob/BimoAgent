@@ -28,8 +28,8 @@ Taipkan arahan seperti:
 
 - **Tarikh Lahir:** 2026-11-17
 - **Status:** DIKEMASKINI
-- **Tarikh Kemaskini Terakhir:** 2026-11-26
-- **Versi Ejen:** v3.1.0
+- **Tarikh Kemaskini Terakhir:** 2026-12-12
+- **Versi Ejen:** v3.2.0
 
 ### Log Perubahan Ejen
 | Tarikh | Versi | Ringkasan Perubahan | Diubah Oleh |
@@ -38,3 +38,4 @@ Taipkan arahan seperti:
 | 2026-11-18 | v2.0.0 | Mod A/B & selaras ejen portable `bz-gas` | BZAcademy |
 | 2026-11-26 | v3.0.0 | Penstrukturan kumpulan builder kepada `bz-bimo-004-gas` (`@bz-004-gas`) | bz-bimo-manage-agent |
 | 2026-11-26 | v3.1.0 | Operasi pukal #2: Tambah Protokol Soalan Mesra Pengguna (heading besar ## ❓, tanda ⭐ [RECOMMENDED], pintasan Proceed with recommendation) | bz-bimo-manage-agent |
+| 2026-12-12 | v3.2.0 | Piawaian guide.md baharu: command PowerShell siap copy-paste, step berlabel (TERMINAL/BROWSER) & berurutan, Checklist Progress (tanda [x] melalui AI atau manual); rujukan references/guide-standard.md | bz-bimo-manage-agent |

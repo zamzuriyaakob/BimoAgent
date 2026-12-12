@@ -36,10 +36,15 @@ npm run build
 ## 5. Deploy Pages
 
 ```powershell
-npx wrangler pages deploy dist --project-name=<nama-projects>
+npx wrangler pages project create <nama-projek> --production-branch=main
+npx wrangler pages deploy dist --project-name=<nama-projek>
 ```
 
-First time akan tanya nama Pages project - guna slug projek.
+Command `pages project create` hanya sekali; langkau jika projek sudah wujud (`npx wrangler pages project list`). `<nama-projek>` = slug projek (sama seperti dalam `guide.md`).
+
+## 5A. Authorized Domains Firebase (WAJIB, manual)
+
+Agent tak boleh melakukan ini. Minta pengguna: *Firebase Console → Authentication → Settings → Authorized domains → Add domain → `<nama-projek>.pages.dev`*. Tanpa ini login produksi gagal. Tandakan `guide.md` selepas pengguna sahkan: `guide-progress.mjs tick outputPRD/<nama-projek> --key authorized-domains`.
 
 ## 6. Verify
 

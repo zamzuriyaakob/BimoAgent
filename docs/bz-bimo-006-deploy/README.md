@@ -30,7 +30,7 @@ pra-flight (node, wrangler, login, akaun semasa vs sasaran)
 - **Tarikh Lahir:** 2026-11-17
 - **Status:** DIKEMASKINI
 - **Tarikh Kemaskini Terakhir:** 2026-12-12
-- **Versi Ejen:** v3.2.0
+- **Versi Ejen:** v3.2.1
 
 ### Log Perubahan Ejen
 | Tarikh | Versi | Ringkasan Perubahan | Diubah Oleh |
@@ -40,3 +40,4 @@ pra-flight (node, wrangler, login, akaun semasa vs sasaran)
 | 2026-11-26 | v3.0.0 | Penomboran `bz-bimo-006-deploy`, gate finalize `SystemFlow` pra-deploy & serah `mp_001` ke `bz-bimo-documenter` | bz-bimo-manage-agent |
 | 2026-11-26 | v3.1.0 | Operasi pukal #2: Tambah Protokol Soalan Mesra Pengguna (heading besar ## ❓, tanda ⭐ [RECOMMENDED], pintasan Proceed with recommendation) | bz-bimo-manage-agent |
 | 2026-12-12 | v3.2.0 | Semakan akaun Cloudflare semasa vs sasaran (whoami + deploy-target.json), pilihan guna/tukar akaun (logout/login), bantu pasang Node/Wrangler, status pra-flight baharu, ujian regresi pra-flight | bz-bimo-manage-agent |
+| 2026-12-12 | v3.2.1 | Langkah 4A: sinkron checklist guide.md (tanda step yang agent siapkan), minta pengguna sahih Authorized Domains Firebase; deploy-fb-pages.md guna pages project create | bz-bimo-manage-agent |

@@ -141,6 +141,28 @@ Ikut rujukan mengikut target:
 
 Ringkas: cipta D1 (kalau belum), apply schema, set secret, cipta Hyperdrive (kalau Postgres).
 
+### Langkah 4A - Sinkron Checklist `guide.md` (selepas setiap langkah yang agent siapkan)
+
+`guide.md` (dijana `bz-bimo-004-*`) mempunyai checklist progress. Bila agent sendiri menyiapkan sesuatu yang ada dalam guide, tandakan supaya pengguna tak diminta buat dua kali:
+
+```powershell
+node skills/bz-bimo-documenter/scripts/guide-progress.mjs status outputPRD/[nama-projek]
+node skills/bz-bimo-documenter/scripts/guide-progress.mjs tick outputPRD/[nama-projek] --key <kunci>
+```
+
+| Selepas agent berjaya... | Kunci |
+| :--- | :--- |
+| pasang alat dan sahkan akaun (Langkah 0 dan 3) | `tools-account` |
+| `npm install` | `install` |
+| cipta D1 | `db-create` |
+| jalankan `schema.sql` ke D1 | `schema` |
+| set secret (`JWT_SECRET` / `DATABASE_URL`) dan Hyperdrive | `secret` (cf) / `worker-config` (post) |
+| deploy dan verify (Langkah 7) | `deploy` |
+
+- Hanya tandakan selepas **bukti** (output command lulus atau Langkah 7 verify).
+- Step yang agent **tak boleh** siapkan (contoh `authorized-domains` Firebase, `firebase-project`, `demo`): **minta pengguna sahkan** dengan Protokol Soalan Mesra Pengguna, dan tandakan hanya selepas pengguna mengesahkan. Untuk projek `004-fb`, Langkah 7 verify **belum lengkap** sebelum `authorized-domains` ditanda.
+- Kalau `guide.md` format lama (skrip lapor "Tiada checklist"), langkau langkah ini dan beritahu pengguna sekali sahaja.
+
 ### Langkah 5 - Build
 
 ```powershell
@@ -173,6 +195,7 @@ Jangan terus lapor siap tanpa pengesahan selepas deploy. Sahkan sendiri:
 - Kalau ada endpoint health (`/api/health` atau `/api/ping`), semak balasannya.
 - Semak `/api/seed` atau data demo: sahkan baris demo masuk (D1: `npx wrangler d1 execute <db> --remote --command "SELECT COUNT(*) FROM users"`).
 - Buka URL dalam browser dan sahkan halaman bukan skrin kosong.
+- **Projek Firebase (`004-fb`):** URL `*.pages.dev` mesti ada dalam *Firebase Console → Authentication → Settings → Authorized domains*, kalau tidak login produksi gagal. Agent tak boleh buat ini; minta pengguna sahkan (rujuk Langkah 4A).
 
 ### Langkah 8 - Tulis deploy-report.md & Wujudkan/Kemas Kini Master Progress (`mp_001` / `mark-deployed` via `bz-bimo-documenter`)
 

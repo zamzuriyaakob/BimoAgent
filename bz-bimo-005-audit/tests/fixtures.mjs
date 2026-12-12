@@ -169,9 +169,19 @@ const PKG = JSON.stringify({
 
 const GITIGNORE = 'node_modules\n.wrangler\n.dev.vars\n.env\n';
 
-function commonFiles(dir) {
+const GOOD_GUIDE = [
+  '# Panduan Setup: demo', '',
+  '## Checklist Progress',
+  '<!-- bz-guide-checklist:start -->',
+  '- [ ] **Step 1** ⌨️ Pasang alat <!-- key: tools-account -->',
+  '- [ ] **Step 2** ⌨️ Pasang dependency <!-- key: install -->',
+  '<!-- bz-guide-checklist:end -->', '',
+  '## Step 1 ⌨️ TERMINAL', '```powershell', 'node --version', '```', '',
+].join('\n');
+
+function commonFiles(dir, opts = {}) {
   W(join(dir, 'PRD.md'), '# PRD Projek Ujian\n\nProjek kecil untuk ujian regression audit.\n');
-  W(join(dir, 'guide.md'), '# Guide\n\nPanduan pemasangan ringkas untuk ujian.\n');
+  W(join(dir, 'guide.md'), opts.oldGuide ? '# Guide\n\nPanduan pemasangan ringkas untuk ujian.\n' : GOOD_GUIDE);
   W(join(dir, 'AppFeatures.md'), '# AppFeatures\n\nCiri minimum untuk ujian.\n');
   W(join(dir, 'Branding.md'), '# Branding\n\nNama syarikat: Demo Sdn Bhd\n');
   W(join(dir, 'SystemFlow.html'), '<!doctype html><html><head><title>Demo</title></head><body><h1>Demo</h1></body></html>\n');
@@ -181,7 +191,7 @@ function commonFiles(dir) {
 }
 
 function postFiles(dir, opts = {}) {
-  commonFiles(dir);
+  commonFiles(dir, opts);
   W(join(dir, 'schema.sql'), opts.schema === 'broken' ? PG_SCHEMA_BROKEN : PG_SCHEMA_VALID);
   W(join(dir, 'app', 'worker', '.dev.vars.example'),
     'DATABASE_URL=postgresql://USER:PASSWORD@HOST/DATABASE?sslmode=require\nSESSION_COOKIE_NAME=demo_session\nALLOWED_ORIGIN=http://localhost:5173\n');
@@ -197,7 +207,7 @@ function postFiles(dir, opts = {}) {
 }
 
 function cfFiles(dir, opts = {}) {
-  commonFiles(dir);
+  commonFiles(dir, opts);
   W(join(dir, 'schema.sql'), opts.schema === 'broken' ? SQLITE_SCHEMA_BROKEN : SQLITE_SCHEMA_VALID);
   W(join(dir, 'app', '.dev.vars.example'), 'D1_DATABASE_NAME=bz-demo\nJWT_SECRET=change-me-before-deploy\n');
   W(join(dir, 'app', 'worker', 'index.js'), "export default { async fetch() { return new Response('ok'); } };\n");
@@ -207,11 +217,11 @@ function cfFiles(dir, opts = {}) {
 
 export const FIXTURES = [
   { name: 'good-cf', build: (d) => cfFiles(d), builder: 'bz-bimo-004-cf',
-    expect: { 'outputs': 'LULUS', 'sql': 'LULUS', 'pg-schema-syntax': 'DILEWATI', 'db-config': 'DILEWATI' } },
+    expect: { 'outputs': 'LULUS', 'sql': 'LULUS', 'pg-schema-syntax': 'DILEWATI', 'db-config': 'DILEWATI', 'guide-format': 'LULUS' } },
   { name: 'bad-sqlite-schema', build: (d) => cfFiles(d, { schema: 'broken' }), builder: 'bz-bimo-004-cf',
     expect: { 'outputs': 'LULUS', 'sql': 'GAGAL', 'pg-schema-syntax': 'DILEWATI' } },
   { name: 'good-post', build: (d) => postFiles(d), builder: 'bz-bimo-004-post',
-    expect: { 'outputs': 'LULUS', 'db-config': 'LULUS', 'pg-schema-syntax': 'LULUS', 'sql': 'LULUS', 'unauth-demo-route': 'LULUS' } },
+    expect: { 'outputs': 'LULUS', 'db-config': 'LULUS', 'pg-schema-syntax': 'LULUS', 'sql': 'LULUS', 'unauth-demo-route': 'LULUS', 'guide-format': 'LULUS' } },
   { name: 'good-post-direct', build: (d) => postFiles(d, { deployDirect: true }), builder: 'bz-bimo-004-post',
     expect: { 'outputs': 'LULUS', 'db-config': 'LULUS', 'pg-schema-syntax': 'LULUS' } },
   { name: 'bad-pg-schema', build: (d) => postFiles(d, { schema: 'broken' }), builder: 'bz-bimo-004-post',
@@ -226,4 +236,6 @@ export const FIXTURES = [
     expect: { 'outputs': 'LULUS', 'db-config': 'GAGAL' } },
   { name: 'bad-missing-local-config', build: (d) => postFiles(d, { noLocal: true }), builder: 'bz-bimo-004-post',
     expect: { 'outputs': 'GAGAL', 'db-config': 'GAGAL' } },
+  { name: 'old-format-guide', build: (d) => cfFiles(d, { oldGuide: true }), builder: 'bz-bimo-004-cf',
+    expect: { 'outputs': 'LULUS', 'guide-format': 'AMARAN' } },
 ];

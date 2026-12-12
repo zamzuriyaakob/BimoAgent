@@ -63,8 +63,8 @@ Stack-Choice.md + PRD.md + AppFeatures.md + SystemFlow.html + schema.sql + app/
 
 - **Tarikh Lahir:** 2026-11-18
 - **Status:** DIKEMASKINI
-- **Tarikh Kemaskini Terakhir:** 2026-11-26
-- **Versi Ejen:** v2.1.0
+- **Tarikh Kemaskini Terakhir:** 2026-12-12
+- **Versi Ejen:** v2.1.1
 
 ### Log Perubahan Ejen
 | Tarikh | Versi | Ringkasan Perubahan | Diubah Oleh |
@@ -72,3 +72,4 @@ Stack-Choice.md + PRD.md + AppFeatures.md + SystemFlow.html + schema.sql + app/
 | 2026-11-18 | v1.0.0 | Kelahiran awal penambah modul dengan `Scope Freeze` (`scope-scan.mjs` + `scope-check.mjs`) | BZAcademy |
 | 2026-11-26 | v2.0.0 | Tambah `SystemFlow_v*` visual diff & asingkan `version-track.mjs` ke `bz-bimo-documenter` (`mp_002+`) | bz-bimo-manage-agent |
 | 2026-11-26 | v2.1.0 | Operasi pukal #2: Tambah Protokol Soalan Mesra Pengguna (heading besar ## ❓, tanda ⭐ [RECOMMENDED], pintasan Proceed with recommendation) | bz-bimo-manage-agent |
+| 2026-12-12 | v2.1.1 | Kemas kini guide.md ikut guide-standard.md: kekalkan [x] dan kunci, tambah step di hujung; baca progress melalui guide-progress.mjs | bz-bimo-manage-agent |

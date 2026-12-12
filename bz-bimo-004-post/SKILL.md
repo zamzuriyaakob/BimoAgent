@@ -109,13 +109,11 @@ Simpan semua hasil di bawah folder `outputPRD/[nama-projek]/`:
    * **`wrangler.jsonc` (DEPLOY)**: `assets.directory: "../dist"`, `not_found_handling: "single-page-application"`, `main: "src/index.js"`, dan binding `hyperdrive` **hanya kalau `dbBinding = hyperdrive`**. Kalau `dbBinding = direct`, **jangan** letak blok `hyperdrive` langsung — Worker sambung terus guna `DATABASE_URL`.
    * **`wrangler.local.jsonc` (DEV)**: config dev tanpa binding `hyperdrive`. Guna semasa `npx wrangler dev --config wrangler.local.jsonc`. Fail ini **wajib wujud** — Hyperdrive hanya boleh reached dari awan, jadi dev tempatan tak boleh guna laluan sama.
    * **DILARANG keras** meletakkan `DATABASE_URL` atau apa-apa rahsia dalam kod frontend Vite **atau dalam mana-mana fail `wrangler*.jsonc`**. Kunci DB hanya di `wrangler secret` / `.dev.vars`.
-5. 📖 **`guide.md`** (`outputPRD/[nama-projek]/guide.md`) — **Panduan Manual Langkah Demi Langkah (Mesra Pelajar):**
-   * **Langkah 1 — Cipta Database PostgreSQL:** pilih provider (Neon/Supabase DB/RDS/Railway), salin `DATABASE_URL`, pilih connection string **Pooled** jika provider menyediakannya.
-   * **Langkah 2 — Jalankan `schema.sql`:** tampal dalam SQL Editor provider atau `psql`. Sahkan jumlah jadual & baris seed.
-   * **Langkah 3 — Setup Worker + Konfigurasi:** `npx wrangler whoami` (pastikan emel = akaun Cloudflare sasaran; jika tidak, `npx wrangler logout` kemudian `npx wrangler login`). Kalau `dbBinding = hyperdrive`: `npx wrangler hyperdrive create <nama>` dan tampal `id` ke `wrangler.jsonc`. Kalau `dbBinding = direct`: langkau Hyperdrive, Worker guna `DATABASE_URL` terus. Simpan rahsia: `"<DATABASE_URL>" | npx wrangler secret put DATABASE_URL`.
-   * **Langkah 4 — Uji Tempatan:** `npm install` di `app/` dan `app/worker/`, `npm run dev` (frontend) + `npx wrangler dev --config wrangler.local.jsonc` (worker guna config dev, tanpa Hyperdrive).
-   * **Langkah 5 — Deploy:** `npm run build` && `npx wrangler deploy`. Frontend + API termasuk dalam satu deploy Worker. Deploy **mesti guna `wrangler.jsonc`** (default) — JANGAN `--config wrangler.local.jsonc`, nanti Worker naik live tanpa Hyperdrive.
-   * **Langkah 6 — Akaun Demo & Muat Data Demo:** senaraikan kredensial akaun demo dan cara menekan butang **"Muat Data Demo"**.
+5. 📖 **`guide.md`** (`outputPRD/[nama-projek]/guide.md`) — **Panduan Manual Mesra Pelajar. WAJIB baca `references/guide-standard.md` sebelum menjana dan ikut format itu sepenuhnya:**
+   * Setiap kerja terminal ada **command PowerShell siap copy-paste** (nilai slug/laluan/nama DB sudah diisi; nilai milik pengguna sahaja guna `<TAMPAL_...>`).
+   * Setiap step **berlabel** (⌨️ TERMINAL / 🖱️ BROWSER), bernombor ikut urutan, ada *Perlu siap dulu*, *Siap bila*, *Kalau gagal*.
+   * Ada **Peta Perjalanan** dan **Checklist Progress** (`- [ ] **Step N** ... <!-- key: ... -->`). Pengguna melapor "step 1 dan 2 siap" kepada AI, AI menandakan melalui `node skills/bz-bimo-documenter/scripts/guide-progress.mjs tick outputPRD/[nama-projek] 1 2` dan memaparkan step seterusnya.
+   * Stack ini: 8 step (alat & akaun → DB provider → schema → install → worker-config [hyperdrive atau direct ikut `Stack-Choice.md`] → uji tempatan → deploy → demo).
 
 ---
 
@@ -132,6 +130,7 @@ Simpan semua hasil di bawah folder `outputPRD/[nama-projek]/`:
 | :--- | :--- |
 | `resources/schema-postgres-template.sql` | Semasa menulis `schema.sql` — templat jadual, fungsi GUC, policy RLS, seed data |
 | `resources/fullstack-template-manifest.md` | Semasa membina `app/` — struktur frontend + Worker, `package.json`, `wrangler.jsonc`, `wrangler.local.jsonc`, `vite.config.js` |
+| `references/guide-standard.md` | Piawaian `guide.md`: format, checklist, command copy-paste, langkah khusus stack |
 
 
 ---

@@ -313,6 +313,26 @@ projectChecks.push({
   status: soft.length ? 'AMARAN' : 'LULUS', findings: soft,
 });
 
+// guide.md ikut piawaian (references/guide-standard.md dalam builder 004): checklist + command siap copy-paste. AMARAN sahaja - projek lama tak digagalkan.
+if (has('guide.md')) {
+  const gtxt = readFileSync(join(ROOT, 'guide.md'), 'utf8');
+  const gf = [];
+  if (!/-\s*\[[ xX]\]\s*\*\*Step\s+\d+/.test(gtxt)) {
+    gf.push({ file: 'guide.md', line: 0, token: 'checklist', message: 'Tiada checklist progress (- [ ] **Step N** ...). Jana semula ikut guide-standard.md.' });
+  }
+  if (builder !== 'bz-bimo-004-gas' && !/```powershell/i.test(gtxt)) {
+    gf.push({ file: 'guide.md', line: 0, token: 'powershell', message: 'Tiada blok ```powershell - command terminal mesti siap copy-paste.' });
+  }
+  const leftover = gtxt.match(/\[(ROOT|slug|nama-db|nama-projek)\]/);
+  if (leftover) {
+    gf.push({ file: 'guide.md', line: lineOf(gtxt, leftover.index), token: leftover[0], message: 'Placeholder builder belum diganti dengan nilai sebenar.' });
+  }
+  projectChecks.push({
+    id: 'guide-format', name: 'guide.md ikut piawaian (checklist + command siap copy-paste)',
+    status: gf.length ? 'AMARAN' : 'LULUS', findings: gf,
+  });
+}
+
 /* build check */
 const pkgPath = join(ROOT, 'app', 'package.json');
 if (has('app') && has('app/package.json')) {

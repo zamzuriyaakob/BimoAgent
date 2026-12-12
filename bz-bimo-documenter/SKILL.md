@@ -33,7 +33,7 @@ Ejen ini **tidak** mengambil alih penjanaan dokumen kelahiran awal (`v1.0.0`) su
 | :--- | :--- | :--- |
 | `AppFeatures.md`, `Branding.md`, `SystemFlow.html` | `bz-bimo-002-analysis` | Melindungi `SystemFlow.html` asal (`v1.0.0`) daripada tertimpa; menjana `SystemFlow_v<versi>_<slug>.html` bagi perubahan baharu. |
 | `PRD.md` *(asal)* | Builder `bz-bimo-004-*` | Melindungi `PRD.md` asal sebagai rujukan utama kekal (disahkan melalui SHA-256 semasa `finalize`). |
-| `guide.md` | Builder `bz-bimo-004-*` | Mengemas kini `guide.md` selepas modul/perubahan baharu atau apabila dipanggil untuk merapikan panduan pemasangan. |
+| `guide.md` | Builder `bz-bimo-004-*` | Mengemas kini `guide.md` selepas modul/perubahan baharu atau apabila dipanggil untuk merapikan panduan pemasangan. Ikut `guide-standard.md` (kekalkan `[x]`, tambah step di hujung). Pemilik skrip `scripts/guide-progress.mjs` (`status` / `tick` / `untick` checklist). |
 | `audit-report.md` & `.json` | `bz-bimo-005-audit` | Membaca amaran (`AMARAN` / `DILEWATI`) secara automatik untuk dimasukkan ke dalam `mp_001_initial-deploy.md`. |
 | `version.json`, `mp_XXX_*.md`, `SystemFlow_v*.html` | **`bz-bimo-documenter`** | **Pemilik tunggal mutlak** (`scripts/version-track.mjs` & `references/mp-template.md`). |
 
@@ -93,6 +93,8 @@ Apabila pengguna memanggil ejen ini secara langsung:
 | :--- | :--- |
 | `references/mp-template.md` | Templat penuh `mp_001_initial-deploy.md` & `mp_002_<slug>.md`+ |
 | `scripts/version-track.mjs` | Enjin Zero-Git versi, SHA-256 snapshot & *Final Modification* |
+| `scripts/guide-progress.mjs` | Baca/tanda checklist progress dalam `guide.md` (`status`, `tick`, `untick`; nombor step atau `--key`) |
+| `tests/run-guide-tests.mjs` | Ujian regresi `guide-progress.mjs` |
 
 ---
 

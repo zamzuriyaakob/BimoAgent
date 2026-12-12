@@ -100,14 +100,11 @@ Setelah semua persoalan bisnes terjawab dan dipersetujui bersama pengguna, agent
    * Lengkap dengan fungsi `login`, transaksi data, dan rekod pangkalan data.
 3. 🏗️ **`struktur.gs`** (`outputPRD/[nama-projek]/struktur.gs`) — Skrip persediaan 1-klik yang membina semua tab, format header, auto-cipta folder aset Google Drive, memasukkan data demo realistik, dan akaun login awal. **WAJIB memastikan semua pembolehubah diletakkan di dalam fungsi `setup...()` dan TIADA sebarang `const` di luar fungsi.**
 4. 🌐 **`index.html`** (`outputPRD/[nama-projek]/index.html`) — Antaramuka web frontend yang meniru susun atur rujukan UI/UX dengan tepat dan sedia dijalankan.
-5. 📖 **`guide.md`** (`outputPRD/[nama-projek]/guide.md`) — Panduan tutorial langkah demi langkah mesra pelajar:
-   * Cara dapatkan Sheet ID daripada bar URL pelayar web.
-   * Di mana nak tampal Sheet ID dalam `Code.gs` (`MANUAL_SPREADSHEET_ID`).
-   * Cara jalankan `struktur.gs` untuk automasi database & Google Drive.
-   * Cara deploy Web App di Google Apps Script (*Execute as Me, Access Anyone*).
-   * Cara kemaskini versi deployment (*New version*).
-   * Cara hubungkan Web App URL ke dalam `index.html`.
-   * Perbezaan Container-Bound vs Standalone Script.
+5. 📖 **`guide.md`** (`outputPRD/[nama-projek]/guide.md`) — **Panduan Manual Mesra Pelajar. WAJIB baca `references/guide-standard.md` sebelum menjana dan ikut format itu sepenuhnya:**
+   * Setiap kerja terminal ada **command PowerShell siap copy-paste** (nilai slug/laluan/nama DB sudah diisi; nilai milik pengguna sahaja guna `<TAMPAL_...>`).
+   * Setiap step **berlabel** (⌨️ TERMINAL / 🖱️ BROWSER), bernombor ikut urutan, ada *Perlu siap dulu*, *Siap bila*, *Kalau gagal*.
+   * Ada **Peta Perjalanan** dan **Checklist Progress** (`- [ ] **Step N** ... <!-- key: ... -->`). Pengguna melapor "step 1 dan 2 siap" kepada AI, AI menandakan melalui `node skills/bz-bimo-documenter/scripts/guide-progress.mjs tick outputPRD/[nama-projek] 1 2` dan memaparkan step seterusnya.
+   * Stack ini: 7 step, hampir semua di browser (Sheet ID → tampal → `struktur.gs` → deploy Web App → sambung URL → uji → versi baharu). Tiada command terminal.
 
 ---
 

@@ -85,7 +85,7 @@ Kenal pasti corak lapisan fail, jangan meneka. Modul baharu mesti ikut corak yan
 ### Langkah 4 - Baca `audit-report.md` dan `guide.md`
 
 - Isu `GAGAL` yang masih ada = penghalang yang belum dibaiki. Nyatakan dulu; jangan tambah modul atas fondasi retak.
-- `guide.md` menunjukkan langkah manual yang pengguna sudah ikut (contoh CI/CD manual, Hyperdrive ID). Modul baharu mungkin perlu kemas kini guide.
+- `guide.md` menunjukkan langkah manual yang pengguna sudah ikut (contoh CI/CD manual, Hyperdrive ID). Baca checklistnya: `node skills/bz-bimo-documenter/scripts/guide-progress.mjs status outputPRD/[nama-projek]` (step `[x]` = sudah dibuat pengguna). Modul baharu mungkin perlu kemas kini guide.
 
 ### Langkah 5 - Ringkas baseline dalam chat (WAJIB)
 
@@ -252,7 +252,7 @@ Urutan betul - jangan langkau:
    * Paparkan **legend & penanda warna/lencana yang jelas** (contoh: nod asal kekal neutral/kelabu dengan label `ASAL (v1.0.0)`, manakala nod dan sambungan baharu diserlahkan dengan warna aksen + lencana `BAHARU (v1.1.0)` / `DIKEMASKINI`).
    * Sediakan ringkasan/tab atau kad perbandingan ringkas di bahagian atas supaya pengguna dapat terus membezakan aliran asal (`SystemFlow.html`) dengan aliran versi baharu ini.
 4. **Kemas kini `app/`** - ikut corak lapisan yang dijumpai di Fasa 1 (frontend → route → auth → data).
-5. **Kemas kini `guide.md`** - kalau ada langkah manual baharu.
+5. **Kemas kini `guide.md`** - kalau ada langkah manual baharu. Ikut `bz-bimo-004-*/references/guide-standard.md` bahagian 7: **kekalkan semua `[x]` dan kunci sedia ada**, lekatkan step baharu di hujung checklist (nombor seterusnya, `[ ]`, kunci baharu, label ⌨️/🖱️, command PowerShell siap copy-paste), dan kemas kini Peta Perjalanan. Jangan jana semula guide dari kosong. Kalau `guide.md` masih format lama (tiada checklist), tawarkan menukarnya ke format baharu dahulu.
 6. **Kemas kini `Stack-Choice.md`** - **hanya** kalau ada keputusan dalam skop yang berubah (contoh: provider DB ditukar dalam enjin sama). Jangan sentuh beku.
 
 Setiap langkah: ikut lapisan kod yang betul, nama fail + apa yang berubah. Jangan tulis fail penuh yang belum diarah oleh plan.

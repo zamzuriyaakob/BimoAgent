@@ -50,6 +50,12 @@ Setiap semakan ada ID tetap supaya bolehrujukan dalam perbualan dan dalam `audit
 
 `AppFeatures.md`, `Branding.md`, `SystemFlow.html` = **AMARAN** jika tiada (output Step 1, teruskan builder).
 
+### `guide-format` — `guide.md` ikut piawaian
+**Skop:** `guide.md` (jika wujud).
+**Tangkap:** (1) tiada checklist progress `- [ ] **Step N**`; (2) tiada blok ` ```powershell ` (dikecualikan untuk `bz-bimo-004-gas`); (3) placeholder builder `[ROOT]`, `[slug]`, `[nama-db]`, `[nama-projek]` belum diganti.
+**Status:** AMARAN sahaja (projek lama dengan format guide lama tidak digagalkan).
+**Baiki:** jana/kemas kini `guide.md` ikut `bz-bimo-004-*/references/guide-standard.md`.
+
 ### `build` — `npm run build` exit 0
 **Tangkap:** npm build gagal, atau `package.json` takde script `build`.
 **DILEWATI** kalau `node_modules` belum ada (tanda `npm install` belum dibuat).
