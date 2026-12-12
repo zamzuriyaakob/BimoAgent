@@ -42,7 +42,7 @@ Pengguna boleh memanggil kemahiran ini dengan menaip arahan seperti:
 ### Log Perubahan Ejen
 | Tarikh | Versi | Ringkasan Perubahan | Diubah Oleh |
 | :--- | :---: | :--- | :--- |
-| 2026-11-17 | v1.0.0 | Kelahiran awal helper integrasi Firebase `.env` & Rules | BZAcademy |
-| 2026-11-18 | v2.0.0 | Baiki teks `agent.md` & selaras ejen portable | BZAcademy |
+| 2026-11-17 | v1.0.0 | Kelahiran awal helper integrasi Firebase `.env` & Rules | BZ-Bimo |
+| 2026-11-18 | v2.0.0 | Baiki teks `agent.md` & selaras ejen portable | BZ-Bimo |
 | 2026-11-26 | v2.0.0 | Selaraskan rujukan builder ke `bz-bimo-004-fb` | bz-bimo-manage-agent |
 | 2026-11-26 | v2.1.0 | Operasi pukal #2: Tambah Protokol Soalan Mesra Pengguna (heading besar ## ❓, tanda ⭐ [RECOMMENDED], pintasan Proceed with recommendation) | bz-bimo-manage-agent |

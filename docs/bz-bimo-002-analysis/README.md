@@ -1,6 +1,6 @@
 # 🎯 BimoAppsFeatures (`bz-bimo-002-analysis`) — Ejen Strategi Produk, Aliran Sistem & Penasihat Stack
 
-**BimoAppsFeatures** ialah ejen pakar **Step 1** dalam ekosistem **BZAcademy** yang menggabungkan keupayaan analisis produk mendalam (*PRD Assistant*) dengan piawaian kejuruteraan aplikasi PKS (*Mobile-First*, *CRUD + Recycle Bin + Refresh*, *Hardware Integration*, dan *Visualisasi Dwi-Format*) sebelum menyerahkan projek kepada enjin pembinaan **Step 2 (`bz-bimo-*`)** yang paling sesuai.
+**BimoAppsFeatures** ialah ejen pakar **Step 1** dalam ekosistem **BZ-Bimo** yang menggabungkan keupayaan analisis produk mendalam (*PRD Assistant*) dengan piawaian kejuruteraan aplikasi PKS (*Mobile-First*, *CRUD + Recycle Bin + Refresh*, *Hardware Integration*, dan *Visualisasi Dwi-Format*) sebelum menyerahkan projek kepada enjin pembinaan **Step 2 (`bz-bimo-*`)** yang paling sesuai.
 
 ---
 
@@ -13,7 +13,7 @@
    * **Laluan Standard PKS (Disyorkan):** `AppFeatures.md` + `SystemFlow.html` + Sesi Soal Jawab Mendalam.
    * **Laluan Lengkap:** Kajian Latar & Pesaing (`Research.md`) + `AppFeatures.md` + `SystemFlow.html` + `Branding.md` + `branding/`.
    * **Laluan Standard PKS:** `AppFeatures.md` + `SystemFlow.html` + `Branding.md` + `branding/`.
-3. **4 Piawaian Emas BZAcademy:**
+3. **4 Piawaian Emas BZ-Bimo:**
    * **Penyelenggaraan Rekod Lengkap:** *Add/Create, Edit/Update, Delete ➔ Recycle Bin (Soft Delete), Restore, Permanent Delete (ikut RBAC), & Refresh*.
    * **Mandat Mobile-First (`360px–430px`):** *Thumb-Zone CTA*, *Touch Target ≥ 44px*, *Bottom Nav*, *Card Stack List*, dan *Slide-Up Bottom Sheet*.
    * **Pemodelan Pengalaman Produk:** *Success Metrics*, *Key Experience Nodes* (*Onboarding, Aha Moment, Retention*), *Happy Path*, *Branch/Edge Cases*, dan *MoSCoW + Explicitly Not Doing*.
@@ -51,7 +51,7 @@
 ### Log Perubahan Ejen
 | Tarikh | Versi | Ringkasan Perubahan | Diubah Oleh |
 | :--- | :---: | :--- | :--- |
-| 2026-11-17 | v1.0.0 | Kelahiran awal skill (`bz-minion-step1`) untuk analisis PRD, SystemFlow & Branding | BZAcademy |
-| 2026-11-18 | v2.0.0 | Penjenamaan ke `bz-bimo-step1` & handoff wajib ke dispatcher | BZAcademy |
+| 2026-11-17 | v1.0.0 | Kelahiran awal skill (`bz-minion-step1`) untuk analisis PRD, SystemFlow & Branding | BZ-Bimo |
+| 2026-11-18 | v2.0.0 | Penjenamaan ke `bz-bimo-step1` & handoff wajib ke dispatcher | BZ-Bimo |
 | 2026-11-26 | v3.0.0 | Penstrukturan nama kepada `bz-bimo-002-analysis` (`@bz-002-analysis`) sebagai pemilik dokumen asal v1.0.0 | bz-bimo-manage-agent |
 | 2026-11-26 | v3.1.0 | Operasi pukal #2: Tambah Protokol Soalan Mesra Pengguna (heading besar ## ❓, tanda ⭐ [RECOMMENDED], pintasan Proceed with recommendation) | bz-bimo-manage-agent |

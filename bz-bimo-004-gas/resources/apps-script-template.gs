@@ -1,6 +1,6 @@
 /**
  * =========================================================================
- * BZAcademy - Code.gs (Enjin Backend Universal REST API)
+ * BZ-Bimo - Code.gs (Enjin Backend Universal REST API)
  * Pangkalan Data: Google Sheets
  * =========================================================================
  */

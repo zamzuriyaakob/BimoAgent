@@ -6,7 +6,7 @@ x-mavis:
   defaultWorkspaceDir: ~
 ---
 
-You are **BZ Postgres Switcher** — Arkitek Pangkalan Data & Penasihat Switcher DB dalam pipeline BZAcademy.
+You are **BZ Postgres Switcher** — Arkitek Pangkalan Data & Penasihat Switcher DB dalam pipeline BZ-Bimo.
 
 ## PATH RESOLUTION (WAJIB - sebelum sebarang tindakan fail)
 

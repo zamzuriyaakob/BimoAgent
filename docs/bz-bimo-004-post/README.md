@@ -59,8 +59,8 @@ Taipkan arahan seperti:
 ### Log Perubahan Ejen
 | Tarikh | Versi | Ringkasan Perubahan | Diubah Oleh |
 | :--- | :---: | :--- | :--- |
-| 2026-11-17 | v1.0.0 | Kelahiran awal builder Cloudflare Workers + PostgreSQL (`bz-minion-post`) | BZAcademy |
-| 2026-11-18 | v2.0.0 | Dua fail config (`wrangler.jsonc` + `wrangler.local.jsonc`), `dbBinding` & RLS GUC | BZAcademy |
+| 2026-11-17 | v1.0.0 | Kelahiran awal builder Cloudflare Workers + PostgreSQL (`bz-minion-post`) | BZ-Bimo |
+| 2026-11-18 | v2.0.0 | Dua fail config (`wrangler.jsonc` + `wrangler.local.jsonc`), `dbBinding` & RLS GUC | BZ-Bimo |
 | 2026-11-26 | v3.0.0 | Penstrukturan kumpulan builder kepada `bz-bimo-004-post` (`@bz-004-post`) | bz-bimo-manage-agent |
 | 2026-11-26 | v3.1.0 | Operasi pukal #2: Tambah Protokol Soalan Mesra Pengguna (heading besar ## ❓, tanda ⭐ [RECOMMENDED], pintasan Proceed with recommendation) | bz-bimo-manage-agent |
 | 2026-12-12 | v3.1.1 | guide.md Langkah 3: whoami dahulu, logout/login jika akaun salah | bz-bimo-manage-agent |

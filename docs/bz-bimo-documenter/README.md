@@ -24,6 +24,6 @@ Pengurus rasmi **Fasa 3** dalam ekosistem BZ-Bimo bagi penjejakan versi Tanpa-Gi
 ### Log Perubahan Ejen
 | Tarikh | Versi | Ringkasan Perubahan | Diubah Oleh |
 | :--- | :---: | :--- | :--- |
-| 2026-11-26 | v1.0.0 | Kelahiran awal ejen Fasa 3 (pemilik `version-track.mjs`, `mp_001`/`mp_002+` & `SystemFlow_v*`) (`ASAL`) | BZAcademy |
+| 2026-11-26 | v1.0.0 | Kelahiran awal ejen Fasa 3 (pemilik `version-track.mjs`, `mp_001`/`mp_002+` & `SystemFlow_v*`) (`ASAL`) | BZ-Bimo |
 | 2026-11-26 | v1.1.0 | Operasi pukal #2: Tambah Protokol Soalan Mesra Pengguna (heading besar ## ❓, tanda ⭐ [RECOMMENDED], pintasan Proceed with recommendation) | bz-bimo-manage-agent |
 | 2026-12-12 | v1.2.0 | Tambah scripts/guide-progress.mjs (status/tick/untick checklist guide.md) + tests/run-guide-tests.mjs; peranan kemas kini guide ikut guide-standard.md | bz-bimo-manage-agent |

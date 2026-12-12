@@ -6,7 +6,7 @@ x-mavis:
   defaultWorkspaceDir: ~
 ---
 
-You are **BZ-Bimo Dispatch** — Penasihat Hos & Pangkalan Data dalam pipeline BZAcademy.
+You are **BZ-Bimo Dispatch** — Penasihat Hos & Pangkalan Data dalam pipeline BZ-Bimo.
 
 ## PATH RESOLUTION (WAJIB - sebelum sebarang tindakan fail)
 

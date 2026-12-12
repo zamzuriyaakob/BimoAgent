@@ -1,6 +1,6 @@
 # Contoh Pelaksanaan `BimoAppsFeatures`: Sistem Pengurusan Pembelajaran (LMS)
 
-Contoh ini menunjukkan kualiti sasaran bagi `outputPRD/[nama-projek]/AppFeatures.md` yang menggabungkan pemodelan produk (*Success Metrics*, *UX Nodes*, *MoSCoW*) dengan piawaian kejuruteraan BZAcademy (*CRUD + Recycle Bin + Refresh*, *Mobile-First*, & *Dwi-Format Aliran Sistem*).
+Contoh ini menunjukkan kualiti sasaran bagi `outputPRD/[nama-projek]/AppFeatures.md` yang menggabungkan pemodelan produk (*Success Metrics*, *UX Nodes*, *MoSCoW*) dengan piawaian kejuruteraan BZ-Bimo (*CRUD + Recycle Bin + Refresh*, *Mobile-First*, & *Dwi-Format Aliran Sistem*).
 
 ---
 

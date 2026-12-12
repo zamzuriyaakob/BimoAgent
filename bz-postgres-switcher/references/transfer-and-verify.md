@@ -163,7 +163,7 @@ Pilihan rollback selepas write:
 
 ## 8. Audit Trail
 
-Setiap operasi tulis ke `audit_log` (jadual memang wujud dalam corak BZAcademy):
+Setiap operasi tulis ke `audit_log` (jadual memang wujud dalam corak BZ-Bimo):
 
 | Operation | Actor | Detail |
 | :--- | --- | :--- |

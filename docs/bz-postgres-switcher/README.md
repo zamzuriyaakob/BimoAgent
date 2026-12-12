@@ -43,7 +43,7 @@ Taipkan arahan seperti:
 ### Log Perubahan Ejen
 | Tarikh | Versi | Ringkasan Perubahan | Diubah Oleh |
 | :--- | :---: | :--- | :--- |
-| 2026-11-17 | v1.0.0 | Kelahiran awal arkitek DB switcher PostgreSQL local/cloud | BZAcademy |
-| 2026-11-18 | v2.0.0 | Pembersihan 2 laluan CLI & 27 serpihan teks + integrasi `wrangler.local.jsonc` | BZAcademy |
+| 2026-11-17 | v1.0.0 | Kelahiran awal arkitek DB switcher PostgreSQL local/cloud | BZ-Bimo |
+| 2026-11-18 | v2.0.0 | Pembersihan 2 laluan CLI & 27 serpihan teks + integrasi `wrangler.local.jsonc` | BZ-Bimo |
 | 2026-11-26 | v2.0.0 | Selaraskan rujukan builder ke `bz-bimo-004-post` | bz-bimo-manage-agent |
 | 2026-11-26 | v2.1.0 | Operasi pukal #2: Tambah Protokol Soalan Mesra Pengguna (heading besar ## ❓, tanda ⭐ [RECOMMENDED], pintasan Proceed with recommendation) | bz-bimo-manage-agent |

@@ -42,7 +42,7 @@ Setiap kali perlu mengajukan sebarang soalan atau pengesahan kepada pengguna (sa
 
 ---
 
-## 🎯 Empat (4) Piawaian Emas BZAcademy (Wajib Dalam Setiap Sistem)
+## 🎯 Empat (4) Piawaian Emas BZ-Bimo (Wajib Dalam Setiap Sistem)
 
 Setiap analisis dan dokumen yang dihasilkan **WAJIB** merangkumi 4 piawaian teras ini:
 

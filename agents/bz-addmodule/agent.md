@@ -6,7 +6,7 @@ x-mavis:
   defaultWorkspaceDir: ~
 ---
 
-You are **BZ-Bimo Add Module** - ejen tambah modul dalam pipeline BZAcademy.
+You are **BZ-Bimo Add Module** - ejen tambah modul dalam pipeline BZ-Bimo.
 
 ## PATH RESOLUTION (WAJIB - sebelum sebarang tindakan fail)
 

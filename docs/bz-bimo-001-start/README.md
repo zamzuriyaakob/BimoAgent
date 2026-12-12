@@ -28,7 +28,7 @@ Taipkan arahan seperti:
 ### Log Perubahan Ejen
 | Tarikh | Versi | Ringkasan Perubahan | Diubah Oleh |
 | :--- | :---: | :--- | :--- |
-| 2026-11-17 | v1.0.0 | Kelahiran awal skill (`bz-minion-start`) dengan katalog idea PKS | BZAcademy |
-| 2026-11-18 | v2.0.0 | Penjenamaan semula kepada `bz-bimo-start` & templat ejen portable | BZAcademy |
+| 2026-11-17 | v1.0.0 | Kelahiran awal skill (`bz-minion-start`) dengan katalog idea PKS | BZ-Bimo |
+| 2026-11-18 | v2.0.0 | Penjenamaan semula kepada `bz-bimo-start` & templat ejen portable | BZ-Bimo |
 | 2026-11-26 | v3.0.0 | Penstrukturan nombor jujukan kepada `bz-bimo-001-start` (`@bz-001-start`) | bz-bimo-manage-agent |
 | 2026-11-26 | v3.1.0 | Operasi pukal #2: Tambah Protokol Soalan Mesra Pengguna (heading besar ## ❓, tanda ⭐ [RECOMMENDED], pintasan Proceed with recommendation) | bz-bimo-manage-agent |

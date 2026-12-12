@@ -35,8 +35,8 @@ pra-flight (node, wrangler, login, akaun semasa vs sasaran)
 ### Log Perubahan Ejen
 | Tarikh | Versi | Ringkasan Perubahan | Diubah Oleh |
 | :--- | :---: | :--- | :--- |
-| 2026-11-17 | v1.0.0 | Kelahiran awal ejen auto-deploy Wrangler (`bz-minion-deploy`) | BZAcademy |
-| 2026-11-18 | v2.0.0 | Sokong `dbBinding` bersyarat untuk PostgreSQL & ejen portable | BZAcademy |
+| 2026-11-17 | v1.0.0 | Kelahiran awal ejen auto-deploy Wrangler (`bz-minion-deploy`) | BZ-Bimo |
+| 2026-11-18 | v2.0.0 | Sokong `dbBinding` bersyarat untuk PostgreSQL & ejen portable | BZ-Bimo |
 | 2026-11-26 | v3.0.0 | Penomboran `bz-bimo-006-deploy`, gate finalize `SystemFlow` pra-deploy & serah `mp_001` ke `bz-bimo-documenter` | bz-bimo-manage-agent |
 | 2026-11-26 | v3.1.0 | Operasi pukal #2: Tambah Protokol Soalan Mesra Pengguna (heading besar ## ❓, tanda ⭐ [RECOMMENDED], pintasan Proceed with recommendation) | bz-bimo-manage-agent |
 | 2026-12-12 | v3.2.0 | Semakan akaun Cloudflare semasa vs sasaran (whoami + deploy-target.json), pilihan guna/tukar akaun (logout/login), bantu pasang Node/Wrangler, status pra-flight baharu, ujian regresi pra-flight | bz-bimo-manage-agent |

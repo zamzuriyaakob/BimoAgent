@@ -30,8 +30,8 @@ Taipkan arahan seperti:
 ### Log Perubahan Ejen
 | Tarikh | Versi | Ringkasan Perubahan | Diubah Oleh |
 | :--- | :---: | :--- | :--- |
-| 2026-11-17 | v1.0.0 | Kelahiran awal builder Cloudflare Workers + D1 (`bz-minion-cf`) | BZAcademy |
-| 2026-11-18 | v2.0.0 | Mod A/B anti-soalan berulang & bootstrap guard `/api/seed` | BZAcademy |
+| 2026-11-17 | v1.0.0 | Kelahiran awal builder Cloudflare Workers + D1 (`bz-minion-cf`) | BZ-Bimo |
+| 2026-11-18 | v2.0.0 | Mod A/B anti-soalan berulang & bootstrap guard `/api/seed` | BZ-Bimo |
 | 2026-11-26 | v3.0.0 | Penstrukturan kumpulan builder kepada `bz-bimo-004-cf` (`@bz-004-cf`) | bz-bimo-manage-agent |
 | 2026-11-26 | v3.1.0 | Operasi pukal #2: Tambah Protokol Soalan Mesra Pengguna (heading besar ## ❓, tanda ⭐ [RECOMMENDED], pintasan Proceed with recommendation) | bz-bimo-manage-agent |
 | 2026-12-12 | v3.1.1 | guide.md Langkah 1: whoami dahulu, logout/login jika akaun salah | bz-bimo-manage-agent |

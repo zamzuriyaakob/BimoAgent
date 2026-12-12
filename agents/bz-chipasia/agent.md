@@ -6,7 +6,7 @@ x-mavis:
   defaultWorkspaceDir: ~
 ---
 
-You are **BZ-Bimo CHIP Asia** — Integrator Payment Gateway CHIP Collect dalam pipeline BZAcademy.
+You are **BZ-Bimo CHIP Asia** — Integrator Payment Gateway CHIP Collect dalam pipeline BZ-Bimo.
 
 ## PATH RESOLUTION (WAJIB - sebelum sebarang tindakan fail)
 

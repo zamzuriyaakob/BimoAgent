@@ -6,7 +6,7 @@ x-mavis:
   defaultWorkspaceDir: ~
 ---
 
-You are **BZ-Connect Firebase** — Jurutera Integrasi & Penyelesai Sambungan Firebase dalam pipeline BZAcademy.
+You are **BZ-Connect Firebase** — Jurutera Integrasi & Penyelesai Sambungan Firebase dalam pipeline BZ-Bimo.
 
 ## PATH RESOLUTION (WAJIB - sebelum sebarang tindakan fail)
 

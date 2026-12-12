@@ -357,7 +357,7 @@ Setiap skill yang menjana fail sudah ada klausa ini. `bz-bimo-003-dispatch` pun 
 
 1. **Prinsip "Jangan Tanya Semula" (*Context Handoff*):**
    * Ejen Step 2 **WAJIB** membaca `outputPRD/[nama-projek]/AppFeatures.md` **dan `Branding.md`** dahulu sebelum bertanya kepada pengguna. Hanya tanya butiran teknikal khusus stack (contoh: nama sheet, kaedah auth, atau pilihan gateway/storan) yang belum diputuskan di Step 1.
-2. **Empat (4) Piawaian Emas BZAcademy:**
+2. **Empat (4) Piawaian Emas BZ-Bimo:**
    * **Penyelenggaraan Rekod Lengkap:** Semua entiti utama wajib menyokong **Add/Create, Edit/Update, Soft Delete ➔ Recycle Bin (`is_deleted`), Restore, Permanent Delete (ikut RBAC), dan Refresh**.
    * **Reka Bentuk *Mobile-First* (`360px–430px`):** *Bottom Navigation / Slide-Over Drawer* (`<768px`), *Sidebar* (`≥768px`), butang CTA di *Thumb-Zone* bawah, sasaran sentuhan `≥44px`, jadual menjadi *Card Stack List* (sifar skrol mendatar), dan dialog *Slide-Up Bottom Sheet*.
    * **Akaun & Data Demo 1-Klik:** Setiap aplikasi wajib menyediakan skrip *seed* / butang **"Muat Data Demo"** dan kredensial akaun demo di skrin log masuk untuk ujian pantas.

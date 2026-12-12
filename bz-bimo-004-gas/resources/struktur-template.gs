@@ -1,6 +1,6 @@
 /**
  * =========================================================================
- * BZAcademy - struktur.gs (Skrip Persediaan Pangkalan Data & Demo Data)
+ * BZ-Bimo - struktur.gs (Skrip Persediaan Pangkalan Data & Demo Data)
  * Jalankan fungsi "setupDatabaseAndDemoData()" SEKALI SAHAJA di Apps Script
  * =========================================================================
  */

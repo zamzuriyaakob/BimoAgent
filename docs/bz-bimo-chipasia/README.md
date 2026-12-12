@@ -38,7 +38,7 @@ Integrasi payment gateway CHIP / Chip In Asia (FPX, kad, e-wallet, DuitNow QR) k
 ### Log Perubahan Ejen
 | Tarikh | Versi | Ringkasan Perubahan | Diubah Oleh |
 | :--- | :---: | :--- | :--- |
-| 2026-11-17 | v1.0.0 | Kelahiran awal integrator payment CHIP Collect (`bz-minion-chipasia`) | BZAcademy |
-| 2026-11-18 | v2.0.0 | Penjenamaan ke `bz-bimo-chipasia` & semakan portabiliti | BZAcademy |
+| 2026-11-17 | v1.0.0 | Kelahiran awal integrator payment CHIP Collect (`bz-minion-chipasia`) | BZ-Bimo |
+| 2026-11-18 | v2.0.0 | Penjenamaan ke `bz-bimo-chipasia` & semakan portabiliti | BZ-Bimo |
 | 2026-11-26 | v2.0.0 | Selaraskan rujukan jujukan `001`–`006` dalam keluarga BZ-Bimo | bz-bimo-manage-agent |
 | 2026-11-26 | v2.1.0 | Operasi pukal #2: Tambah Protokol Soalan Mesra Pengguna (heading besar ## ❓, tanda ⭐ [RECOMMENDED], pintasan Proceed with recommendation) | bz-bimo-manage-agent |

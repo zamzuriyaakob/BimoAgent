@@ -42,8 +42,8 @@ Output: `audit-report.md` + `audit-report.json` dalam folder projek.
 ### Log Perubahan Ejen
 | Tarikh | Versi | Ringkasan Perubahan | Diubah Oleh |
 | :--- | :---: | :--- | :--- |
-| 2026-11-17 | v1.0.0 | Kelahiran awal enjin QA & `audit-project.mjs` (`bz-minion-audit`) | BZAcademy |
-| 2026-11-18 | v2.0.0 | Tambah PGlite WASM, semakan `db-config` & suite regresi `run-tests.mjs` | BZAcademy |
+| 2026-11-17 | v1.0.0 | Kelahiran awal enjin QA & `audit-project.mjs` (`bz-minion-audit`) | BZ-Bimo |
+| 2026-11-18 | v2.0.0 | Tambah PGlite WASM, semakan `db-config` & suite regresi `run-tests.mjs` | BZ-Bimo |
 | 2026-11-26 | v3.0.0 | Penstrukturan nombor kepada `bz-bimo-005-audit` & ujian `version-track` + `continue` (13/13) | bz-bimo-manage-agent |
 | 2026-11-26 | v3.1.0 | Operasi pukal #2: Tambah Protokol Soalan Mesra Pengguna (heading besar ## ❓, tanda ⭐ [RECOMMENDED], pintasan Proceed with recommendation) | bz-bimo-manage-agent |
 | 2026-12-12 | v3.1.1 | Semakan baharu guide-format (AMARAN): checklist, blok powershell, placeholder builder; fixture good/old-format-guide | bz-bimo-manage-agent |

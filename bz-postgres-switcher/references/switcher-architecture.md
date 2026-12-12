@@ -105,7 +105,7 @@ const ctx = { ...baseCtx, env: scopedEnv, controlEnv: ctx.env };
 | Siapa boleh switch? | Role `owner` sahaja (sama seperti delete). Manager tak cukup. |
 | Boleh connect ke DB luar? | **Tidak** — admin taip host arbitrary = SSRF ke intranet. Hadkan kepada senarai target yang telah didaftarkan, atau tanya secara eksplisit. |
 | connection string dalam log? | Tidak. Mask password bila dipaparkan: `postgresql://user:****@host/db`. |
-| Audit trail | Setiap switch & transfer tulis ke `audit_log` (jadual memang wujud dalam corak BZAcademy). |
+| Audit trail | Setiap switch & transfer tulis ke `audit_log` (jadual memang wujud dalam corak BZ-Bimo). |
 | Rahsia dipaparkan di UI? | Tidak. Paparkan host, database, provider, dan status connection sahaja. |
 
 ---
