@@ -53,8 +53,8 @@ Taipkan arahan seperti:
 
 - **Tarikh Lahir:** 2026-11-17
 - **Status:** DIKEMASKINI
-- **Tarikh Kemaskini Terakhir:** 2026-11-26
-- **Versi Ejen:** v3.1.0
+- **Tarikh Kemaskini Terakhir:** 2026-12-12
+- **Versi Ejen:** v3.1.1
 
 ### Log Perubahan Ejen
 | Tarikh | Versi | Ringkasan Perubahan | Diubah Oleh |
@@ -63,3 +63,4 @@ Taipkan arahan seperti:
 | 2026-11-18 | v2.0.0 | Dua fail config (`wrangler.jsonc` + `wrangler.local.jsonc`), `dbBinding` & RLS GUC | BZAcademy |
 | 2026-11-26 | v3.0.0 | Penstrukturan kumpulan builder kepada `bz-bimo-004-post` (`@bz-004-post`) | bz-bimo-manage-agent |
 | 2026-11-26 | v3.1.0 | Operasi pukal #2: Tambah Protokol Soalan Mesra Pengguna (heading besar ## ❓, tanda ⭐ [RECOMMENDED], pintasan Proceed with recommendation) | bz-bimo-manage-agent |
+| 2026-12-12 | v3.1.1 | guide.md Langkah 3: whoami dahulu, logout/login jika akaun salah | bz-bimo-manage-agent |

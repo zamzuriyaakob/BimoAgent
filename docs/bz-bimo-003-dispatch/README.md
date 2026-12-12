@@ -46,8 +46,8 @@ Rujukan: `references/exit-paths.md` (isi dua seksyen terakhir).
 
 - **Tarikh Lahir:** 2026-11-17
 - **Status:** DIKEMASKINI
-- **Tarikh Kemaskini Terakhir:** 2026-11-26
-- **Versi Ejen:** v3.1.0
+- **Tarikh Kemaskini Terakhir:** 2026-12-12
+- **Versi Ejen:** v3.1.1
 
 ### Log Perubahan Ejen
 | Tarikh | Versi | Ringkasan Perubahan | Diubah Oleh |
@@ -56,3 +56,4 @@ Rujukan: `references/exit-paths.md` (isi dua seksyen terakhir).
 | 2026-11-18 | v2.0.0 | Tambah Langkah 3B (`dbBinding`), medan `Payment` & serahan `<deliver-assets>` | BZAcademy |
 | 2026-11-26 | v3.0.0 | Penstrukturan nombor jujukan kepada `bz-bimo-003-dispatch` (`@bz-003-dispatch`) | bz-bimo-manage-agent |
 | 2026-11-26 | v3.1.0 | Operasi pukal #2: Tambah Protokol Soalan Mesra Pengguna (heading besar ## ❓, tanda ⭐ [RECOMMENDED], pintasan Proceed with recommendation) | bz-bimo-manage-agent |
+| 2026-12-12 | v3.1.1 | Selaras prasyarat Cloudflare dalam dispatch-cf.md dengan semakan akaun 006-deploy | bz-bimo-manage-agent |

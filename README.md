@@ -262,8 +262,8 @@ Setiap skill yang menjana fail sudah ada klausa ini. `bz-bimo-003-dispatch` pun 
 * **Fail Rujukan:** [SKILL.md](./bz-bimo-006-deploy/SKILL.md)
 * **Bila Digunakan:** Selepas audit lulus, bila pengguna mahu URL live.
 * **Tanggungjawab AI:**
-  1. Pra-flight (`scripts/wrangler-preflight.mjs`) - Node, Wrangler, status login, akaun.
-  2. Minta pengguna `npx wrangler login` **sekali sahaja** (browser) - satu-satunya langkah manual.
+  1. Pra-flight (`scripts/wrangler-preflight.mjs`) - Node, Wrangler, status login, akaun semasa vs akaun sasaran projek.
+  2. Bantu pasang Node/Wrangler jika tiada. Papar akaun Cloudflare semasa dan minta pengguna putuskan: guna akaun itu atau tukar (`wrangler logout` -> `wrangler login` di browser). Keputusan disimpan dalam `outputPRD/<projek>/deploy-target.json`.
   3. Sediakan infra (D1 / Hyperdrive), set secret, build.
   4. Minta kelulusan pengguna sebelum deploy pertama (sites jadi awam).
   5. Verify (HTTP status, seed count, browser), tulis `deploy-report.md`.

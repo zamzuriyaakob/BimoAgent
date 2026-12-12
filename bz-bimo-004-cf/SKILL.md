@@ -92,7 +92,7 @@ Simpan semua hasil di bawah folder `outputPRD/[nama-projek]/`:
    * Mengandungi `JWT_SECRET=tukar_kepada_rentetan_rawak_panjang` untuk ujian tempatan Wrangler (`wrangler dev`).
 5. 📖 **`guide.md`** (`outputPRD/[nama-projek]/guide.md`) — **Panduan Manual Langkah Demi Langkah (Mesra Pelajar):**
    Mesti menjelaskan dengan tepat kerja manual di luar kod merangkumi:
-   * **Langkah 1 — Log Masuk Wrangler CLI:** Jalankan `npx wrangler login` di terminal.
+   * **Langkah 1 — Log Masuk Wrangler CLI:** Jalankan `npx wrangler whoami` dahulu dan pastikan emel itu akaun Cloudflare sasaran; jika belum login atau salah akaun, `npx wrangler logout` kemudian `npx wrangler login` di terminal.
    * **Langkah 2 — Cipta Database D1 & Kemas Kini `wrangler.toml`:** Jalankan `npx wrangler d1 create [nama-db]`, salin `database_id` yang keluar ke dalam `wrangler.toml`.
    * **Langkah 3 — Jalankan `schema.sql` ke D1:**
      * Tempatan: `npx wrangler d1 execute [nama-db] --local --file=../schema.sql`

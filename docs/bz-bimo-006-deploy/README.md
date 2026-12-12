@@ -5,10 +5,10 @@ Jalankan deploy produksi terus - pengguna tak copy-paste command ke terminal. Us
 ## Aliran
 
 ```
-pra-flight (node, wrangler, login)
+pra-flight (node, wrangler, login, akaun semasa vs sasaran)
   -> baca Stack-Choice.md + config
   -> audit (wajib lulus dulu)
-  -> login CF (user standby browser, sekali sahaja)
+  -> pasang alat jika tiada -> pilih/sahkan akaun CF (guna semasa atau tukar: logout + login browser)
   -> infra (D1 / Hyperdrive / secrets)
   -> build
   -> deploy (gate kelulusan pengguna)
@@ -18,7 +18,7 @@ pra-flight (node, wrangler, login)
 
 ## Prinsip
 
-- Satu-satunya langkah manual: `npx wrangler login` - sekali sahaja.
+- Akaun Cloudflare disahkan setiap projek: papar `wrangler whoami`, pengguna pilih guna atau tukar. Akaun disimpan dalam `outputPRD/<projek>/deploy-target.json`.
 - Publish = awam. Minta kelulusan pengguna sebelum deploy pertama.
 - Ikut config projek, jangan hard-code nama.
 - Idempotent: periksa D1/Hyperdrive ada dulu sebelum create.
@@ -29,8 +29,8 @@ pra-flight (node, wrangler, login)
 
 - **Tarikh Lahir:** 2026-11-17
 - **Status:** DIKEMASKINI
-- **Tarikh Kemaskini Terakhir:** 2026-11-26
-- **Versi Ejen:** v3.1.0
+- **Tarikh Kemaskini Terakhir:** 2026-12-12
+- **Versi Ejen:** v3.2.0
 
 ### Log Perubahan Ejen
 | Tarikh | Versi | Ringkasan Perubahan | Diubah Oleh |
@@ -39,3 +39,4 @@ pra-flight (node, wrangler, login)
 | 2026-11-18 | v2.0.0 | Sokong `dbBinding` bersyarat untuk PostgreSQL & ejen portable | BZAcademy |
 | 2026-11-26 | v3.0.0 | Penomboran `bz-bimo-006-deploy`, gate finalize `SystemFlow` pra-deploy & serah `mp_001` ke `bz-bimo-documenter` | bz-bimo-manage-agent |
 | 2026-11-26 | v3.1.0 | Operasi pukal #2: Tambah Protokol Soalan Mesra Pengguna (heading besar ## ❓, tanda ⭐ [RECOMMENDED], pintasan Proceed with recommendation) | bz-bimo-manage-agent |
+| 2026-12-12 | v3.2.0 | Semakan akaun Cloudflare semasa vs sasaran (whoami + deploy-target.json), pilihan guna/tukar akaun (logout/login), bantu pasang Node/Wrangler, status pra-flight baharu, ujian regresi pra-flight | bz-bimo-manage-agent |

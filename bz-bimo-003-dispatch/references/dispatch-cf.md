@@ -20,8 +20,8 @@ Modul ini khusus untuk hosting Cloudflare. Berasingan dari modul DB supaya pairi
 ## Prasyarat Wajib (Check Sebelum Berangkai Builder)
 
 1. **Node.js** - `node --version`. Perlu v18 ke atas.
-2. **Wrangler** - `npx wrangler --version`. Tak perlu install global; `npx` turun sendiri.
-3. **Akaun Cloudflare** - `npx wrangler whoami`. Kalau keluar "not authenticated", pengguna perlu `npx wrangler login` sekali (buka browser). Skill `bz-bimo-006-deploy` uruskan ini.
+2. **Wrangler** - `wrangler --version` (disyorkan dipasang global: `npm install -g wrangler`; `npx` hanya fallback).
+3. **Akaun Cloudflare** - `wrangler whoami` papar emel akaun semasa. Login semasa PC mungkin bukan akaun yang projek ini mahu; `bz-bimo-006-deploy` akan papar akaun semasa dan tanya pengguna sama ada guna akaun itu atau tukar (logout, login semula), dan bantu pasang Node/Wrangler jika tiada.
 4. **Nama Worker/Pages** - guna slug projek, huruf kecil, tiada ruang. Contoh: `homestay-hub`.
 
 Skrip pra-flight: `node skills/bz-bimo-006-deploy/scripts/wrangler-preflight.mjs`

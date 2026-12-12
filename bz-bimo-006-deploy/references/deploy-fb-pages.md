@@ -4,7 +4,7 @@
 
 ## 1. Prasyarat
 
-- `wrangler whoami` - akaun Cloudflare aktif.
+- Prasyarat: `wrangler whoami` - emel akaun Cloudflare aktif mesti akaun sasaran projek (jika tidak, rujuk `bz-bimo-006-deploy` Langkah 3).
 - Akaun Firebase dengan projek aktif.
 - `firebase login` sudah dibuat (sekali sahaja).
 

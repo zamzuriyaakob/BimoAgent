@@ -1,7 +1,7 @@
 ---
 name: bz-bimo-006-deploy
 description: >-
-  Gunakan kemahiran ini selepas projek web siap dan audit lulus - menjalankan deploy produksi terus tanpa pengguna copy-paste command ke terminal. Skill ini semak prasyarat Node dan Wrangler, minta pengguna login Cloudflare sekali sahaja (browser), sediakan D1 atau Hyperdrive, tetapkan secret, build, deploy, sahkan URL hidup, dan tulis deploy-report.md. Sesuai untuk Cloudflare Workers plus D1, Cloudflare Pages plus Firebase, Cloudflare Workers plus PostgreSQL, dan Google Apps Script.
+  Gunakan kemahiran ini selepas projek web siap dan audit lulus - menjalankan deploy produksi terus tanpa pengguna copy-paste command ke terminal. Skill ini semak prasyarat Node dan Wrangler, minta pengguna sahkan akaun Cloudflare yang betul (semak akaun semasa, tukar jika perlu; login melalui browser), sediakan D1 atau Hyperdrive, tetapkan secret, build, deploy, sahkan URL hidup, dan tulis deploy-report.md. Sesuai untuk Cloudflare Workers plus D1, Cloudflare Pages plus Firebase, Cloudflare Workers plus PostgreSQL, dan Google Apps Script.
   Picu: "guna bz-bimo-006-deploy", "deploy projek ini", "deploy ke Cloudflare", "publish aplikasi", "nak URL live".
   Jangan guna untuk projek yang belum diaudit (audit dulu dengan bz-bimo-005-audit), dan jangan guna untuk perancangan atau reka bentuk.
 ---
@@ -28,8 +28,8 @@ Setiap kali perlu mengajukan sebarang soalan atau pengesahan kepada pengguna (sa
 ## ⚖️ Prinsip
 
 1. **Agent jalankan semua command.** Pengguna bagi requirement melalui perbualan sahaja.
-2. **Satu-satunya langkah manual:** `npx wrangler login` - pengguna buka browser sekali sahaja, hanya jika belum login. Selepas itu, tiada langkah manual lain.
-3. **Alat yang tiada di-install** - agent kesan dan pasang sendiri (`npx` turun automatically; kalau masih tak jadi, suggest `npm install -g wrangler`).
+2. **Akaun Cloudflare mesti disahkan, bukan diandaikan.** Login sedia ada pada PC mungkin akaun lain (contoh: login `aa@gmail.com` tapi projek mahu ke `bb@gmail.com`). Agent **mesti papar akaun semasa** (`wrangler whoami`) dan pengguna yang putuskan: guna akaun ini atau tukar. Agent **tidak pernah** `logout`/`login` tanpa persetujuan pengguna. Langkah manual pengguna hanya melengkapkan login di browser.
+3. **Alat yang tiada dibantu pasang** - Node.js dan Wrangler. Agent terangkan, minta persetujuan, kemudian pasang (rujuk `references/account-switch.md`). Pilihan lalai: `npm install -g wrangler`.
 4. **Deploy = websites awam.** Minta kelulusan pengguna **sebelum** deploy pertama, dengan butiran tepat (nama app, akaun, URL).
 5. **Ikut apa yang dah dibina.** Baca `Stack-Choice.md`, `wrangler.toml` / `wrangler.jsonc`, `package.json`. Jangan hard-code nama database atau Worker.
 6. **Idempotent.** Jangan cipta semula database yang sudah ada. Periksa dulu.
@@ -41,14 +41,30 @@ Setiap kali perlu mengajukan sebarang soalan atau pengesahan kepada pengguna (sa
 ### Langkah 0 - Pra-flight (WAJIB, kali pertama)
 
 ```powershell
-node skills/bz-bimo-006-deploy/scripts/wrangler-preflight.mjs outputPRD/[nama-projek]/app
+node skills/bz-bimo-006-deploy/scripts/wrangler-preflight.mjs outputPRD/[nama-projek]/app --target-file outputPRD/[nama-projek]/deploy-target.json
 ```
 
-Skrip laporkan: versi Node, versi Wrangler, status login, akaun Cloudflare aktif, dan senarai tindakan yang perlu.
+*(Fail `deploy-target.json` belum wujud pada deploy pertama - tak mengapa, skrip akan abaikan.)*
 
-- `LOGIN_REQUIRED` - terus ke Langkah 3 (minta pengguna login).
-- `LOGGED_IN` - terus ke Langkah 4.
-- Node tiada - beritahu pengguna apa yang perlu di-install, dan berhenti.
+Skrip laporkan: versi Node, versi Wrangler, status login, **emel + senarai akaun Cloudflare semasa**, akaun sasaran, dan `status` keseluruhan. Skrip ini **tidak pernah** login/logout sendiri.
+
+| `status` | Tindakan |
+| :--- | :--- |
+| `NODE_MISSING` | Langkah 0A - bantu pasang Node, kemudian ulang pra-flight |
+| `WRANGLER_MISSING` | Langkah 0A - bantu pasang Wrangler, kemudian ulang pra-flight |
+| `LOGIN_REQUIRED` | Langkah 3 - login (browser) |
+| `NEEDS_ACCOUNT_CHOICE` | Langkah 3 - papar akaun semasa dan tanya pengguna (tiada sasaran lagi, atau login ada banyak akaun) |
+| `ACCOUNT_MISMATCH` | Langkah 3 - akaun semasa tak sama dengan sasaran projek; tanya pengguna |
+| `READY` | Terus ke Langkah 1 |
+
+Kalau `warnings` menyebut `CLOUDFLARE_API_TOKEN`, beritahu pengguna: token itu mengatasi login, jadi `wrangler logout` tak menukar akaun.
+
+### Langkah 0A - Bantu Pasang Alat (hanya bila `NODE_MISSING` / `WRANGLER_MISSING`)
+
+Guna **Protokol Soalan Mesra Pengguna**, tunggu persetujuan, kemudian jalankan. Butiran arahan dan alternatif ada dalam `references/account-switch.md` seksyen *Pasang Alat*.
+
+1. **Node.js tiada:** tawar `winget install OpenJS.NodeJS.LTS`. Selepas siap, minta pengguna buka sesi terminal/AI baharu (PATH baharu), kemudian ulang pra-flight.
+2. **Wrangler tiada:** pilihan #1 `⭐ [RECOMMENDED]` ialah `npm install -g wrangler`. Alternatif: `devDependency` projek, atau `npx` sahaja. Sahkan dengan `wrangler --version`.
 
 ### Langkah 1 - Baca Target
 
@@ -82,16 +98,35 @@ Baca `outputPRD/[nama-projek]/Stack-Choice.md`, `wrangler.toml` atau `wrangler.j
    * **Jika ini deploy pertama projek asal (`v1.0.0`):**
      * Sahkan `SystemFlow.html` asal wujud dan selaras dengan kod akhir dalam `app/` serta `schema.sql`.
 
-### Langkah 3 - Login Cloudflare (hanya sekali)
+### Langkah 3 - Pilih & Sahkan Akaun Cloudflare
 
-Kalau pra-flight menunjukkan `LOGIN_REQUIRED`:
+Dijalankan bila `status` ialah `LOGIN_REQUIRED`, `NEEDS_ACCOUNT_CHOICE` atau `ACCOUNT_MISMATCH`. Aliran penuh (termasuk multi-akaun dan token env) ada dalam `references/account-switch.md`.
 
-1. Terangkan kepada pengguna: *"Aku perlukan kau login Cloudflare sekali sahaja - browser akan terbuka, login, dan aku sambung sendiri."*
-2. Jalankan `npx wrangler login` melalui tool. Browser akan terbuka pada mesin pengguna.
-3. Tunggu sampai selesai, sahkan dengan `npx wrangler whoami`.
-4. Kalau user tak boleh login (contoh mesin server), minta dia jalankan sendiri `npx wrangler login` sekali dan beritahu bila siap.
+**A. Belum login (`LOGIN_REQUIRED`):**
+1. Terangkan: *"Aku perlukan kau login Cloudflare - browser akan terbuka, login, dan aku sambung sendiri."*
+2. Jalankan `wrangler login` melalui tool, tunggu siap, sahkan dengan `wrangler whoami`.
+3. Papar emel hasil `whoami` kepada pengguna dan simpan ke `deploy-target.json` (langkah C).
+4. Kalau pengguna tak boleh login (contoh mesin server), minta dia jalankan sendiri `wrangler login` dan beritahu bila siap.
 
-**Jangan** ulang login kalau `whoami` dah ada akaun.
+**B. Sudah login (`NEEDS_ACCOUNT_CHOICE` / `ACCOUNT_MISMATCH`)** - **JANGAN terus guna akaun semasa.** Paparkan dalam heading besar `## ❓ AKAUN CLOUDFLARE: Deploy ke akaun mana?`:
+- Akaun semasa: `<emel dari whoami>` (+ nama akaun / jumlah akaun).
+- Akaun sasaran projek (kalau ada): `<emel>` - tanda **tak sama** jika `ACCOUNT_MISMATCH`.
+- Pilihan: (1) guna akaun semasa; (2) tukar ke akaun lain. Letak pilihan yang paling sesuai di posisi pertama dengan `⭐ [RECOMMENDED]` (akaun sasaran sedia ada = kekalkan jika sudah padan; selain itu tanya).
+
+Jika pengguna pilih **tukar akaun**:
+1. `wrangler logout` (minta persetujuan dahulu).
+2. `wrangler login` - browser terbuka; **ingatkan pengguna pilih akaun Cloudflare yang betul** (guna tetingkap incognito atau log keluar dari dashboard Cloudflare dahulu jika browser auto-login akaun lama).
+3. `wrangler whoami` - **sahkan emel sudah berubah**. Kalau masih sama, ulang atau semak `references/account-switch.md` (mungkin `CLOUDFLARE_API_TOKEN` dalam env).
+
+Jika login ada **banyak akaun Cloudflare**, tanya akaun mana, kemudian guna `CLOUDFLARE_ACCOUNT_ID=<id>` pada setiap arahan wrangler (PowerShell: `$env:CLOUDFLARE_ACCOUNT_ID = "<id>"`).
+
+**C. Simpan keputusan** dalam `outputPRD/[nama-projek]/deploy-target.json` (hanya emel dan `accountId`, tiada token/rahsia):
+```json
+{ "email": "bb@gmail.com", "accountId": "<id pilihan>", "confirmedAt": "YYYY-MM-DD" }
+```
+Pada deploy seterusnya projek ini, pra-flight membandingkan login semasa dengan fail ini secara automatik.
+
+**Jangan** ulang login kalau `whoami` sudah padan dengan sasaran.
 
 ### Langkah 4 - Sediakan Infrastruktur
 
@@ -123,7 +158,7 @@ Kalau `npm install` gagal (network/registry), beritahu pengguna - jangan proceed
 > **Skema `ask_user` ikut host:** rujuk `SKILLS_ROOT/README.md` seksyen *🔀 Pemetaan Tool Host* - nama tool dan cara tandakan pilihan terbaik **berbeza antara host**. Jangan teka nama tool.
 
 - Nama aplikasi yang akan jadi awam.
-- Akaun Cloudflare yang digunakan.
+- Akaun Cloudflare yang digunakan (emel dari `wrangler whoami` **yang dijalankan semula sekarang**; mesti sama dengan `deploy-target.json`. Kalau berbeza, kembali ke Langkah 3 dan jangan deploy).
 - URL yang akan dibina.
 - Apa yang akan jadi awam (data seed demo, akaun demo, dan sebab).
 
@@ -172,13 +207,16 @@ Serah report kepada pengguna (pautan `file:///` + blok `<deliver-assets>`; *kala
 | `references/deploy-fb-pages.md` | Cloudflare Pages + Firebase: env, rules, build, deploy |
 | `references/deploy-postgres.md` | Cloudflare Workers + PostgreSQL: Hyperdrive, secret, migrate |
 | `references/deploy-gas.md` | Google Apps Script: deploy web app, set folder, share |
-| `scripts/wrangler-preflight.mjs` | Semak Node, Wrangler, status login, akaun |
+| `references/account-switch.md` | Semak/tukar akaun Cloudflare, multi-akaun, token env, pasang Node & Wrangler |
+| `scripts/wrangler-preflight.mjs` | Semak Node, Wrangler, login, akaun semasa vs sasaran (`status`) |
+| `tests/run-tests.mjs` | Ujian regresi logik pra-flight (tanpa login sebenar) |
 
 ---
 
 ## 🪟 Nota Platform Windows (win32)
 
 - Semua command skill ini ialah PowerShell - jangan tukar ke syntax bash (`cp`, `cat`, `grep`, `/tmp/` tidak wujud di sini).
-- Prasyarat: Node.js v18+ (`node --version`) dan akaun Cloudflare (semak dengan `npx wrangler whoami`).
-- `npx wrangler` mungkin perlu kali pertama untuk turun pakej - tunggu sehingga siap.
+- Prasyarat: Node.js v18+ (`node --version`) dan akaun Cloudflare (semak dengan `wrangler whoami`).
+- Selepas memasang Node/Wrangler, PATH baharu hanya dikenali dalam terminal/sesi baharu.
+- `npx wrangler` (jika pilih tanpa pasang) perlu turun pakej kali pertama - tunggu sehingga siap.
 - Secret dihantar melalui stdin PowerShell: `"nilai" | npx wrangler secret put NAMA_SECRET`.
