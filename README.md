@@ -3,7 +3,8 @@
 Dokumen ini menjadi **satu-satunya rujukan berpusat (*Single Source of Truth*) untuk semua pengguna, pelajar, pemilik perniagaan, dan AI Agent** bagi mengenal pasti cara mula, peranan, aliran serahan (*handoff*), input, serta output wajib bagi kesemua **16 kemahiran (*skill*) dan ejen** dalam **3 Fasa Utama BZ-Bimo** (Fasa 1: Meta/Pengurus Keluarga `bz-bimo-manage-agent`, Fasa 2: Pelaksanaan `001`–`006` + Sokongan/Evolusi, Fasa 3: Rekod & Versi `bz-bimo-documenter`).
 
 > ### 🚀 Cara Mula Pantas (3 Langkah Sahaja — Untuk Pelajar & Perniagaan)
-> 1. **Nyahzip & Buka Folder di AI IDE:** Pastikan folder projek mengandungi `installbimo.md` dan `skills/` (atau salin `skills/` ke dalam folder kerja anda).
+> 0. **Sediakan dahulu (sekali sahaja):** Node.js LTS (`node --version`), akaun Cloudflare (untuk deploy), dan akses kepada pakej BZ-Bimo (zip `dist-release/` atau clone repo ini — repo private, perlu akses GitHub).
+> 1. **Nyahzip & Buka Folder di AI IDE:** Pastikan folder projek mengandungi `installbimo.md` dan `skills/` (atau salin `skills/` ke dalam folder kerja anda). Jangan buka terus dari preview zip.
 > 2. **Pasang ke semua tool AI (sekali sahaja):**
 >    * **Cara paling mudah (Sifar Terminal — Disyorkan untuk Bukan IT):** Buka folder ini dalam AI IDE anda dan taip: **`Ikut installbimo.md dan pasangkan semua 16 skill & ejen BZ-Bimo ke komputer saya sekarang.`**
 >    * **Manual 1 baris (Windows / macOS / Linux):** `node skills/install-bz-bimo.mjs` *(atau fallback Windows: `powershell -ExecutionPolicy Bypass -File .\skills\sync-to-all-ai.ps1`; fallback macOS/Linux: `bash ./skills/sync-to-all-ai.sh`)*.
@@ -11,6 +12,20 @@ Dokumen ini menjadi **satu-satunya rujukan berpusat (*Single Source of Truth*) u
 >    * **Projek baharu:** **`/bz-bimo-001-start`** (atau taip **`@bz-001-start`**)
 >    * **Sambung projek sedia ada (`outputPRD/`):** **`/bz-bimo-continue`** (atau taip **`@bz-continue`**) — imbas projek sedia ada, semak versi `mp_XXX` terkini, serta *uphold* / *pending work*.
 >    * *Tidak perlu hafal langkah seterusnya!* Ejen akan membimbing anda secara automatik dari **Pilih Idea (`001`) ➔ Analisis PRD & Identiti (`002`) ➔ Pilih Hosting & DB (`003`) ➔ Bina Kod (`004`) ➔ Audit (`005`) ➔ Deploy Live (`006` + `mp_001`) ➔ Tambah Modul Baharu (`addmodule` + `mp_002`+ via `documenter`)**. *(Kalau tak pasti apa nak jawab, balas sahaja **`Proceed with recommendation`** untuk pilihan bertanda **`⭐ [RECOMMENDED]`**!)*
+
+---
+
+## 🆕 Perubahan Terkini (Disember 2026)
+
+| Perubahan | Di mana | Versi |
+| :--- | :--- | :--- |
+| **Semakan akaun Cloudflare sebelum deploy.** Pra-flight papar akaun `wrangler whoami` semasa dan bandingkan dengan sasaran projek (`outputPRD/<projek>/deploy-target.json`). Pengguna pilih guna akaun semasa atau tukar (`logout` → `login`). Agent boleh bantu pasang Node/Wrangler. | `bz-bimo-006-deploy`, `references/account-switch.md` | 006 v3.2.1 |
+| **Piawaian `guide.md` seragam** untuk builder 004: command PowerShell siap copy-paste, step berlabel ⌨️ TERMINAL / 🖱️ BROWSER, dan Checklist Progress. | `bz-bimo-004-*/references/guide-standard.md` | 004 v3.2.0 |
+| **Tanda progress.** Pengguna boleh lapor "step 1 dan 2 siap" kepada AI, atau tanda `[x]` sendiri dalam `guide.md`. | `bz-bimo-documenter/scripts/guide-progress.mjs` (`status` / `tick` / `untick`) | documenter v1.2.0 |
+| **Semakan `guide-format`** (AMARAN, bukan GAGAL) dalam audit: checklist, blok PowerShell, placeholder yang belum diganti. | `bz-bimo-005-audit` | 005 v3.1.1 |
+| `addmodule` kekalkan `[x]` sedia ada dan tambah step baharu di hujung guide. | `bz-bimo-addmodule` | v2.1.1 |
+
+Ujian regresi: `006-deploy/tests/run-tests.mjs` 15/15 · `documenter/tests/run-guide-tests.mjs` 12/12 · `005-audit/tests/run-tests.mjs` 14/14 (perlu `npm install` untuk `@electric-sql/pglite`).
 
 ---
 
@@ -52,18 +67,18 @@ flowchart LR
 | **`bz-bimo-001-start`** | Fasa 2 (001) | Pemilih Idea & Pelancar Analisis | Katalog `bz-bimo-001-start/resources/senarai_sistem_webapp_sme.md` | Papar senarai 1–20 / jana idea tambahan ➔ serah ke `bz-bimo-002-analysis` |
 | **`bz-bimo-002-analysis`** | Fasa 2 (002) | Senior AI Product Strategist, BA & System Flow Architect | Analisis keperluan, *blind spots*, aset jenama & cadangan stack | `AppFeatures.md`, `SystemFlow.html`, `Branding.md` + `branding/`, *(pilihan: `Research.md`)* |
 | **`bz-bimo-003-dispatch`** | Fasa 2 (003) | Penasihat Hos + Pangkalan Data | Hosting (CF Workers/Pages, Vercel, Netlify, GAS) & DB (D1, PostgreSQL, Firestore, Sheets) | `Stack-Choice.md` (`Mode binding DB`, `Perlu DB switcher`) + mapping ke `004-*` |
-| **`bz-bimo-004-cf`** | Fasa 2 (004) | Konsultan Bisnes & Arkitek Edge/Serverless | React + Vite + Tailwind + Cloudflare Workers (`/api/*`) + D1 (+ R2) | `PRD.md`, `schema.sql`, `app/` (`worker/index.js`, `wrangler.toml`, `.dev.vars.example`), `guide.md` |
+| **`bz-bimo-004-cf`** | Fasa 2 (004) | Konsultan Bisnes & Arkitek Edge/Serverless | React + Vite + Tailwind + Cloudflare Workers (`/api/*`) + D1 (+ R2) | `PRD.md`, `schema.sql`, `app/` (`worker/index.js`, `wrangler.toml`, `.dev.vars.example`), `guide.md` (8 step ikut `guide-standard.md`) |
 | **`bz-bimo-004-fb`** | Fasa 2 (004) | Konsultan Bisnes & Lead Full-Stack Developer (Firebase) | React + Vite + Tailwind + Firebase (Firestore/Auth/Storage) ➔ Cloudflare Pages | `PRD.md`, `firestore.rules` (+ `storage.rules`), `app/`, `.env.example` + `_redirects`, `guide.md` |
 | **`bz-bimo-004-gas`** | Fasa 2 (004) | Konsultan Bisnes & Arkitek Apps Script | Google Apps Script + Google Sheets + Google Drive | `PRD.md`, `Code.gs`, `struktur.gs`, `index.html`, `guide.md` |
 | **`bz-bimo-004-post`** | Fasa 2 (004) | Konsultan Bisnes & Arkitek SQL (PostgreSQL provider-agnostic) | React + Vite + Tailwind + Cloudflare Workers + PostgreSQL (`DATABASE_URL`) | `PRD.md`, `schema.sql` (PG + RLS GUC), `app/` + `worker/`, `.env.example`, `.dev.vars.example`, `wrangler.jsonc` + `wrangler.local.jsonc`, `guide.md` |
-| **`bz-bimo-005-audit`** | Fasa 2 (005) | Penjaga Kualiti Output | Semak output wajib, SQLite/PGlite, `db-config`, placeholder/aksara rosak, rahsia, `npm run build` | `audit-report.md` + `audit-report.json` |
-| **`bz-bimo-006-deploy`** | Fasa 2 (006) | Ejekutor Produksi | Pra-flight Node/Wrangler, login CF sekali, sediakan D1/Hyperdrive, set secret, build, deploy & panggil `bz-bimo-documenter` | `deploy-report.md` + panggil `documenter` untuk `mp_001_initial-deploy.md` + URL live |
+| **`bz-bimo-005-audit`** | Fasa 2 (005) | Penjaga Kualiti Output | Semak output wajib, SQLite/PGlite, `db-config`, placeholder/aksara rosak, rahsia, `guide-format` (AMARAN), `npm run build` | `audit-report.md` + `audit-report.json` |
+| **`bz-bimo-006-deploy`** | Fasa 2 (006) | Ejekutor Produksi | Pra-flight Node/Wrangler, semak & pilih akaun CF (`deploy-target.json`), bantu pasang alat, sediakan D1/Hyperdrive, set secret, build, deploy, tanda checklist `guide.md`, panggil `bz-bimo-documenter` | `deploy-report.md` + panggil `documenter` untuk `mp_001_initial-deploy.md` + URL live |
 | **`bz-bimo-addmodule`** | Fasa 2 (Evolusi) | Penambah Modul Tanpa Keluar Skop | Kaji semula baseline beku (`scope-scan.mjs`), soal jawab modul, vonis skop (`scope-check.mjs`), laksana & audit semula | Kemas kini kod/skema dalam skop + rujuk `bz-bimo-documenter` untuk `mp_002+` |
 | **`bz-bimo-chipasia`** | Fasa 2 (Helper) | Integrator Payment Gateway CHIP | CHIP Collect: purchase + checkout_url, webhook purchase.paid, refund, brand readiness + 3 policy page | `CHIP-Brand-Form.md`, `chip-integration.md`, endpoint checkout + webhook |
 | **`bz-bimo-continue`** | Fasa 2 (Sokongan) | Pintu Sambung Kerja & Penganalisis `mp_XXX` (*Read-Only*) | Imbas `outputPRD/`, kira versi `mp_XXX_*.md`, rumuskan MP terkini, kesan *uphold* & *pending work* | Laporan rumusan projek + handoff ke ejen sambungan |
 | **`bz-connect-fb`** | Fasa 2 (Helper) | Jurutera Integrasi & Penyelesai Sambungan Firebase | Diagnosis `.env`, Firebase CLI, & *Zero-Hang Protocol* | Konfigurasi `.env` lengkap, deployment `firestore.rules`/`storage.rules`, & mod fallback |
 | **`bz-postgres-switcher`** | Fasa 2 (Helper) | Arkitek Pangkalan Data & Penasihat Switcher DB | Audit setup Postgres sedia ada, reka modul switcher (local ⇄ cloud), spec borang admin, prosedur transfer | `DBSwitcher-Audit.md`, `DBSwitcher-Design.md`, `DBSwitcher-AdminForm.md`, `DBSwitcher-TransferPlan.md` |
-| **`bz-bimo-documenter`** | **Fasa 3 (Dokumen)** | Penjaga Versi Zero-Git & Master Progress Ledger | Sistem versi Tanpa-Git (`version-track.mjs`), `mp_001` & `mp_002+`, *pending items*, SHA-256 *Final Modification*, `SystemFlow_v*`, kemas kini `guide.md` | `version.json`, `mp_001_initial-deploy.md`, `mp_002_[slug].md`+, `SystemFlow_v[versi]_[slug].html` |
+| **`bz-bimo-documenter`** | **Fasa 3 (Dokumen)** | Penjaga Versi Zero-Git & Master Progress Ledger | Sistem versi Tanpa-Git (`version-track.mjs`), `mp_001` & `mp_002+`, *pending items*, SHA-256 *Final Modification*, `SystemFlow_v*`, kemas kini `guide.md` & checklist (`guide-progress.mjs`) | `version.json`, `mp_001_initial-deploy.md`, `mp_002_[slug].md`+, `SystemFlow_v[versi]_[slug].html` |
 | **`bz-bimo-manage-agent`** | **Fasa 1 (Meta)** | Pengurus Keluarga, Audit/Tune & Pukal | Lahir ejen baharu, audit/tune ejen sedia ada jaga rantaian `agentbimo.md`, operasi pukal & jejak Tarikh Lahir/Kemaskini (`family-check.mjs`) | Folder skill + `agent.md` + `docs/*/README.md` (`Lifecycle`) + sync 5 platform |
 
 ---
@@ -191,6 +206,7 @@ Setiap skill yang menjana fail sudah ada klausa ini. `bz-bimo-003-dispatch` pun 
 * **Fail Rujukan:** [SKILL.md](./bz-bimo-004-gas/SKILL.md)
 * **Bila Digunakan:** Sistem dalaman PKS, bajet RM0, mahu melihat/mengurus data terus dalam **Google Sheets**, menyimpan aset di **Google Drive**, tanpa CLI atau setup Node.js.
 * **Output Wajib (5):** `PRD.md`, `Code.gs`, `struktur.gs`, `index.html` (Tailwind CSS), dan `guide.md`.
+* **`guide.md`:** ikut `references/guide-standard.md` — 7 step, kebanyakannya 🖱️ BROWSER (tiada command terminal), dengan Checklist Progress.
 
 ---
 
@@ -198,13 +214,15 @@ Setiap skill yang menjana fail sudah ada klausa ini. `bz-bimo-003-dispatch` pun 
 * **Fail Rujukan:** [SKILL.md](./bz-bimo-004-fb/SKILL.md)
 * **Bila Digunakan:** Aplikasi yang memerlukan kemas kini masa nyata (*real-time listener* merentas peranti seperti POS/Dapur/Giliran), login Google mudah, dan struktur dokumen NoSQL Cloud Firestore (deploy ke Cloudflare Pages).
 * **Output Wajib (5):** `PRD.md`, `firestore.rules` (& `storage.rules`), `app/` (React + Vite + Tailwind), `.env.example` + `public/_redirects`, dan `guide.md`.
+* **`guide.md`:** ikut `references/guide-standard.md` — 8 step termasuk langkah **Authorized Domains** Firebase (wajib, manual, tanpanya login produksi gagal).
 
 ---
 
 ### 5. `bz-bimo-004-post` (Enjin Pembinaan React + PostgreSQL / Step 2)
 * **Fail Rujukan:** [SKILL.md](./bz-bimo-004-post/SKILL.md)
 * **Bila Digunakan:** Sistem dengan hubungan jadual SQL berbilang tahap (*Relational Data* seperti Ejen/Stokis, LMS, Klinik, ERP, Sewaan) yang memerlukan PostgreSQL, RLS ketat, dan **kebebasan menukar provider** (Neon, AWS RDS, Railway, Supabase Database sahaja, atau self-hosted) tanpa menulis semula kod. Auth dibina sendiri (bcrypt + cookie httpOnly), API layer sendiri di Cloudflare Workers.
-* **Output Wajib (5):** `PRD.md`, `schema.sql` (jadual + RLS via session GUC + seed data), `app/` (frontend React + Vite + Tailwind **dan** `app/worker/` API layer), `.env.example` + `.dev.vars.example` + `wrangler.jsonc` (deploy) + `wrangler.local.jsonc` (dev, tiada Hyperdrive), dan `guide.md`.
+* **Output Wajib (5):** `PRD.md`, `schema.sql` (PG + RLS GUC), `app/` (frontend React + Vite + Tailwind **dan** `app/worker/` API layer), `.env.example` + `.dev.vars.example` + `wrangler.jsonc` (deploy) + `wrangler.local.jsonc` (dev, tiada Hyperdrive), dan `guide.md`.
+* **`guide.md`:** ikut `references/guide-standard.md` — 8 step; step 5 hanya tulis cabang `hyperdrive` atau `direct` ikut `Stack-Choice.md`.
 
 ---
 
@@ -212,6 +230,7 @@ Setiap skill yang menjana fail sudah ada klausa ini. `bz-bimo-003-dispatch` pun 
 * **Fail Rujukan:** [SKILL.md](./bz-bimo-004-cf/SKILL.md)
 * **Bila Digunakan:** Aplikasi web *full-stack* **100% di atas ekosistem Cloudflare** dalam satu repositori (React + Vite + Tailwind sebagai Assets, Cloudflare Workers untuk REST API `/api/*` + Auth `PBKDF2`/`HMAC-SHA256`, D1 SQLite, serta pilihan R2 untuk storan fail dan webhook *payment gateway*).
 * **Output Wajib (5):** `PRD.md`, `schema.sql` (SQLite D1 + seed data), `app/` (`worker/index.js`, `wrangler.toml`, `vite.config.js`, `src/`), `app/.dev.vars.example`, dan `guide.md`.
+* **`guide.md`:** ikut `references/guide-standard.md` — 8 step: alat & akaun → `npm install` → D1 → schema → `JWT_SECRET` → uji tempatan → deploy → akaun demo. Setiap command PowerShell siap copy-paste.
 
 ---
 
@@ -253,8 +272,9 @@ Setiap skill yang menjana fail sudah ada klausa ini. `bz-bimo-003-dispatch` pun 
 * **Tanggungjawab AI:**
   1. Jalankan `scripts/audit-project.mjs` - tulis `audit-report.md` + `audit-report.json`.
   2. Baiki isu text-level (mojibake, code fence, placeholder); tanya pengguna untuk isu logik/SQL/rahsia.
-  3. Serah ringkasan LULUS / GAGAL / AMARAN / DILEWATI.
-* **Nota:** `npm run build` hanya menyemak bundle frontend - SQL salah, placeholder dalam dokumen, dan rahsia bocor tak akan catch.
+  3. Semak `guide-format` (AMARAN): ada checklist `- [ ] **Step N**`, ada blok kod `powershell`, dan tiada placeholder `[slug]`/`[ROOT]`/`[nama-db]` yang belum diganti.
+  4. Serah ringkasan LULUS / GAGAL / AMARAN / DILEWATI.
+* **Nota:** `npm run build` hanya menyemak bundle frontend - SQL salah, placeholder dalam dokumen, dan rahsia bocor tak akan catch. Ujian `tests/run-tests.mjs` memerlukan `npm install` (untuk `@electric-sql/pglite`), kalau tidak 3 ujian PostgreSQL dilangkau.
 
 ---
 
@@ -262,12 +282,14 @@ Setiap skill yang menjana fail sudah ada klausa ini. `bz-bimo-003-dispatch` pun 
 * **Fail Rujukan:** [SKILL.md](./bz-bimo-006-deploy/SKILL.md)
 * **Bila Digunakan:** Selepas audit lulus, bila pengguna mahu URL live.
 * **Tanggungjawab AI:**
-  1. Pra-flight (`scripts/wrangler-preflight.mjs`) - Node, Wrangler, status login, akaun semasa vs akaun sasaran projek.
-  2. Bantu pasang Node/Wrangler jika tiada. Papar akaun Cloudflare semasa dan minta pengguna putuskan: guna akaun itu atau tukar (`wrangler logout` -> `wrangler login` di browser). Keputusan disimpan dalam `outputPRD/<projek>/deploy-target.json`.
-  3. Sediakan infra (D1 / Hyperdrive), set secret, build.
-  4. Minta kelulusan pengguna sebelum deploy pertama (sites jadi awam).
-  5. Verify (HTTP status, seed count, browser), tulis `deploy-report.md`.
-* **Prinsip:** pengguna tak copy-paste apa-apa command ke terminal.
+  1. Pra-flight (`scripts/wrangler-preflight.mjs --target-file outputPRD/<projek>/deploy-target.json`) - Node, Wrangler, akaun semasa vs sasaran. Status: `NODE_MISSING`, `WRANGLER_MISSING`, `LOGIN_REQUIRED`, `NEEDS_ACCOUNT_CHOICE`, `ACCOUNT_MISMATCH`, `READY`.
+  2. Bantu pasang Node/Wrangler jika tiada (selepas persetujuan pengguna). Papar akaun Cloudflare semasa dan minta pengguna putuskan: guna akaun itu atau tukar (`wrangler logout` -> `wrangler login` -> `whoami`). Keputusan disimpan dalam `outputPRD/<projek>/deploy-target.json` (emel + `accountId`, tiada token).
+  3. Sediakan infra (D1 / Hyperdrive), set secret, build. Selepas setiap langkah yang berjaya, tanda checklist `guide.md` (`guide-progress.mjs tick ... --key <kunci>`).
+  4. Step milik pengguna (contoh Authorized Domains Firebase) - agent tak boleh buat; minta pengguna sahkan dahulu, kemudian tanda.
+  5. Minta kelulusan pengguna sebelum deploy pertama (sites jadi awam). Sebelum deploy, `whoami` diulang dan mesti sama dengan `deploy-target.json`.
+  6. Verify (HTTP status, seed count, browser), tulis `deploy-report.md`.
+* **Prinsip:** agent jalankan semua command yang boleh. Untuk langkah manual pengguna (contoh login browser sekali), `guide.md` beri command siap copy-paste dan checklist supaya pengguna tahu apa yang tinggal.
+* **Ujian:** `node skills/bz-bimo-006-deploy/tests/run-tests.mjs` (15 ujian logik, tanpa login sebenar).
 
 ---
 
@@ -300,6 +322,12 @@ Setiap skill yang menjana fail sudah ada klausa ini. `bz-bimo-003-dispatch` pun 
 ### 14. `bz-bimo-documenter` (Fasa 3 — Penjaga Versi Zero-Git & Master Progress Ledger)
 * **Fail Rujukan:** [SKILL.md](./bz-bimo-documenter/SKILL.md)
 * **Bila Digunakan:** Dirujuk secara rasmi oleh `bz-bimo-006-deploy` (`mp_001`) dan `bz-bimo-addmodule` (`mp_002`+), atau dipanggil terus oleh pengguna untuk menyemak versi, menutup *pending items*, menjana `SystemFlow_v*.html`, atau menyelaraskan `guide.md`.
+* **Checklist `guide.md`:** `scripts/guide-progress.mjs` ialah sumber kebenaran progress.
+  * `status outputPRD/<projek>` - papar `x/y` siap dan step seterusnya.
+  * `tick outputPRD/<projek> 1 2` atau `tick ... --key install` - tanda step selepas pengguna lapor atau selepas agent sahkan.
+  * `untick` - buang tanda.
+  * Hanya baris checklist disentuh. Kekalkan `[x]` sedia ada bila kemas kini guide.
+  * Ujian: `node skills/bz-bimo-documenter/tests/run-guide-tests.mjs` (12 ujian).
 * **Model Hibrid:** Dokumen kelahiran (`v1.0.0`) kekal dijana oleh ejen asal (`002-analysis`, `004-*`, `005-audit`). `bz-bimo-documenter` pula memiliki sepenuhnya `version.json`, `mp_001_initial-deploy.md`, `mp_002_<slug>.md`+, `SystemFlow_v*.html`, serta semakan SHA-256 *Final Modification* (melalui `scripts/version-track.mjs`).
 
 ---
@@ -336,7 +364,8 @@ Setiap skill yang menjana fail sudah ada klausa ini. `bz-bimo-003-dispatch` pun 
    * **Serahan Fail Dua Bentuk:** Untuk setiap fail utama yang dijana atau dikemas kini — berikan **(a)** pautan Markdown `file:///` dan **(b)** blok `<deliver-assets>` dengan <media src="/laluan/absolut/ke/fail" caption="..." /> supaya fail menjadi lampiran sebenar, bukan sekadar teks.
 5. **Skil mesti GENERIK (domain-agnostic):** Logik, arahan, dan templat dalam `SKILL.md` serta `references/` **tidak boleh** mengikat satu industri atau satu projek. Contoh domain (LMS, kedai runcit, klinik, bengkel) hanya boleh wujud dalam folder `examples/`. Jika satu industri mula jadi lalai dalam arahan, itu tanda contoh itu tersalah layak sebagai spesifikasi — dan arahan itu perlu digenerikkan semula.
 6. **Identiti Korporat dari `Branding.md`:** Setiap aplikasi **WAJIB** memamerkan nama syarikat, logo/monogram, dan butiran hubungi daripada `Branding.md` pada header, skrin log masuk, footer, serta **template resit/invoice/sijil/emel**. **Tiada** teks placeholder seperti `[Nama Syarikat]` atau `example.com`.
-7. **Protokol Soalan Mesra Pengguna (Font Besar, `⭐ [RECOMMENDED]` & Pintasan `Proceed with recommendation`):** Setiap kali ejen bertanya kepada pengguna, soalan mesti dipisahkan dengan `---` dan ditulis dalam **heading Markdown besar (`## ❓ ...`)**, disertakan pilihan bernombor dengan penerangan ringkas mudah difahami, tanda **`⭐ [RECOMMENDED]`** pada pilihan terbaik di posisi pertama, serta nota pintasan **`Proceed with recommendation`**. Apabila pengguna membalas `Proceed with recommendation` / `ikut recommendation`, terus kunci pilihan disyorkan (ringkas 1–2 baris) dan sambung tanpa bertanya semula.
+8. **Panduan Pengguna `guide.md` Seragam:** semua builder `004-*` ikut `references/guide-standard.md`. Setiap kerja terminal ada command PowerShell siap copy-paste; setiap step berlabel ⌨️ TERMINAL atau 🖱️ BROWSER dan bernombor; ada Checklist Progress dengan kunci stabil (`<!-- key: ... -->`). Jangan padam `[x]` yang sudah ada.
+9. **Protokol Soalan Mesra Pengguna (Font Besar, `⭐ [RECOMMENDED]` & Pintasan `Proceed with recommendation`):** Setiap kali ejen bertanya kepada pengguna, soalan mesti dipisahkan dengan `---` dan ditulis dalam **heading Markdown besar (`## ❓ ...`)**, disertakan pilihan bernombor dengan penerangan ringkas mudah difahami, tanda **`⭐ [RECOMMENDED]`** pada pilihan terbaik di posisi pertama, serta nota pintasan **`Proceed with recommendation`**. Apabila pengguna membalas `Proceed with recommendation` / `ikut recommendation`, terus kunci pilihan disyorkan (ringkas 1–2 baris) dan sambung tanpa bertanya semula.
 ---
 
 ## 🧱 Peraturan SKILL.md (ikut skill-creator MCode)
@@ -416,6 +445,6 @@ Suite ini **tidak terikat pada satu lokasi**. Untuk mula guna dalam folder proje
    - `sync-to-all-ai.ps1` patch automatik 3 benda: (a) fail penunjuk `~/.minimax/bz-bimo-root.txt`, (b) baris `defaultWorkspaceDir` dalam template, (c) salin template ke `~/.minimax/agents/<nama-ejen>/agent.md`.
    - Kesimpulan: **jalankan sync dari folder baharu -> skill + ejen ikut sekali**.
 4. **Buka sesi MCode BARU** — senarai skill di-cache per sesi.
-5. **Semak** dengan `lint-skill.js` (16/16) dan `node skills/bz-bimo-005-audit/tests/run-tests.mjs` (13/13).
+5. **Semak** dengan `lint-skill.js` (16/16) dan jalankan ujian: `node skills/bz-bimo-005-audit/tests/run-tests.mjs` (14/14, perlu `npm install` untuk pglite), `node skills/bz-bimo-006-deploy/tests/run-tests.mjs` (15/15), `node skills/bz-bimo-documenter/tests/run-guide-tests.mjs` (12/12).
 
 > **Nota:** `skills/README.md` dan `skills/docs/` **tidak** disalin ke platform global — skrip sync hanya menyalin 16 folder skill. Ia tetap perlu ikut di-copy sebagai dokumentasi rujukan.
