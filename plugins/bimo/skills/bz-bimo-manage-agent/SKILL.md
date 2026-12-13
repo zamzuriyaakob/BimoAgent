@@ -93,7 +93,17 @@ Get-ChildItem .\skills -Directory | Where-Object { $_.Name -like 'bz-*' } | ForE
 powershell -ExecutionPolicy Bypass -File .\skills\sync-to-all-ai.ps1
 node .\skills\bz-bimo-005-audit\tests\run-tests.mjs
 ```
+Jika repo ada lapisan plugin: selepas sunting skill jalankan `node build-plugin.mjs` (salinan `plugins/` ialah janaan; jangan sunting tangan), kemudian `node tests/run-plugin-tests.mjs` dan `node tests/run-install-tests.mjs`.
+
 Serahkan senarai fail yang lahir atau diubah melalui pautan `file:///` **dan** blok `<deliver-assets>` dengan `<media src="..." caption="..." />`. *(Kalau host tidak menyokong `<deliver-assets>`, pautan `file:///` sahaja sudah memadai tanpa mencetak tag XML mentah).*
+
+---
+
+## 🛡️ Keselamatan Mesin Pengguna (Sentiasa)
+
+- **Pemasang dan skrip sync menulis ke folder tool AI lain.** Dalam sesi Hermes `HERMES_HOME` menuding ke profile aktif, jadi pemasang biasa turut menulis ke profile. Jalankan hanya dalam rumah palsu (tukar `HOME`, `USERPROFILE`, `APPDATA`, `LOCALAPPDATA`, `HERMES_HOME`, `PATH`) melainkan pengguna minta pemasangan sebenar. Dalam terminal yang berterusan, eksport pembolehubah itu hanya di dalam subshell `( export HOME=...; cd ...; node ... )`; `export` biasa bocor ke arahan seterusnya dan menuding semua alat ke rumah palsu (jika terlanjur, pulihkan semuanya dan semak nilai dengan `echo`).
+- **Jangan rantai arahan yang menulis ke mesin selepas langkah yang mungkin gagal** (tulis skrip lalu jalankan dengan flag baharu). Sahkan dahulu skrip baharu benar-benar ada di tempatnya (grep penanda), kerana skrip lama yang tak kenal flag (contoh `--list`) menjalankan tindakan lalai.
+- **Skrip imbasan atau ujian tidak boleh mengandungi literal terlarang** (nama jenama lama, laluan peribadi): regex itu terpadan dengan dirinya sendiri dan membocorkan nama dalam repo awam. Bina corak daripada serpihan (`'Brand' + 'Name'`).
 
 ---
 
@@ -103,6 +113,9 @@ Serahkan senarai fail yang lahir atau diubah melalui pautan `file:///` **dan** b
 | :--- | :--- |
 | `references/agent-blueprint.md` | Pelan tindakan penciptaan, templat blok Lifecycle & senarai semak penalaan/pukal |
 | `scripts/family-check.mjs` | Pengimbas kesihatan keluarga: pariti 1:1, pautan handoff & audit Tarikh Lahir/Kemaskini |
+| `references/ide-targets-and-plugins.md` | Lokasi skill + cara panggil (`/`, `@`, `$`) bagi setiap IDE, mod pintar pemasang, lapisan plugin (Claude desktop app, ChatGPT/Codex), cara uji selamat |
+| `references/distribute-zip.md` | Bina zip edaran pelajar (layout `BZ-Bimo/skills/`), scan laluan peribadi & rahsia, SHA-256, panduan pengguna baru |
+| `scripts/build-dist.py` | Bina `dist-release/BZ-Bimo-<versi>.zip` + `.sha256`; gagal jika laluan peribadi tertinggal |
 
 ---
 

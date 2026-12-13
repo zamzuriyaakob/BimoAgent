@@ -16,8 +16,8 @@ Ejen **Fasa 1 (Meta / Fleet & Lifecycle Manager)** yang bekerjasama secara langs
 
 - **Tarikh Lahir:** 2026-11-26
 - **Status:** DIKEMASKINI
-- **Tarikh Kemaskini Terakhir:** 2026-11-26
-- **Versi Ejen:** v2.1.0
+- **Tarikh Kemaskini Terakhir:** 2026-12-13
+- **Versi Ejen:** v2.2.0
 
 ### Log Perubahan Ejen
 | Tarikh | Versi | Ringkasan Perubahan | Diubah Oleh |
@@ -25,3 +25,4 @@ Ejen **Fasa 1 (Meta / Fleet & Lifecycle Manager)** yang bekerjasama secara langs
 | 2026-11-26 | v1.0.0 | Kelahiran awal sebagai `bz-bimo-createagent` (`ASAL`) | bz-bimo-createagent |
 | 2026-11-26 | v2.0.0 | Naik taraf & tukar nama ke `bz-bimo-manage-agent`: tambah Mod Audit/Tune, Mod Operasi Pukal, `scripts/family-check.mjs`, dan sistem jejak Tarikh Lahir/Kemaskini | bz-bimo-manage-agent |
 | 2026-11-26 | v2.1.0 | Operasi pukal #2: Tambah Protokol Soalan Mesra Pengguna + pengesahan deterministik dalam `family-check.mjs` & `agent-blueprint.md` | bz-bimo-manage-agent |
+| 2026-12-13 | v2.2.0 | Tambah panduan edaran: `references/distribute-zip.md` (bina zip pelajar, layout dua susunan folder, panduan pengguna baharu), `references/ide-targets-and-plugins.md` (lokasi skill setiap IDE, lapisan plugin), `scripts/build-dist.py`; seksyen Keselamatan Mesin Pengguna dan langkah `build-plugin.mjs` dalam pengesahan | bz-bimo-manage-agent |
