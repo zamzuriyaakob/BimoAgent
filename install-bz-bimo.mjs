@@ -23,8 +23,8 @@ import { dirname, join, relative, resolve } from 'node:path';
 import { homedir, platform } from 'node:os';
 import { fileURLToPath } from 'node:url';
 
-const SUITE_VERSION = 'v3.1.0';
-const SUITE_DATE = '2026-11-26';
+const SUITE_VERSION = 'v3.2.0';
+const SUITE_DATE = '2026-12-12';
 const HERE = dirname(fileURLToPath(import.meta.url));
 const SKILLS_DIR = resolve(HERE);
 const SUITE_ROOT = dirname(SKILLS_DIR);
@@ -37,12 +37,20 @@ const uninstallMode = args.has('--uninstall');
 
 const EXCLUDED_NAMES = new Set(['node_modules', '.DS_Store', 'Thumbs.db', 'package-lock.json', '.git']);
 
+// Hermes: folder data Hermes. Windows lalai %LOCALAPPDATA%\hermes; OS lain ~/.hermes.
+// Boleh ditimpa dengan pembolehubah HERMES_HOME (contoh: profil tertentu).
+const HERMES_HOME = process.env.HERMES_HOME
+  || (platform() === 'win32'
+    ? join(process.env.LOCALAPPDATA || join(HOME, 'AppData', 'Local'), 'hermes')
+    : join(HOME, '.hermes'));
+
 const allTargets = [
   { name: 'MiniMax Code', parent: join(HOME, '.minimax'), path: join(HOME, '.minimax', 'skills') },
   { name: 'Claude Code', parent: join(HOME, '.claude'), path: join(HOME, '.claude', 'skills') },
   { name: 'Cursor', parent: join(HOME, '.cursor'), path: join(HOME, '.cursor', 'skills') },
   { name: 'Gemini CLI', parent: join(HOME, '.gemini'), path: join(HOME, '.gemini', 'skills') },
   { name: 'OpenCode', parent: join(HOME, '.config', 'opencode'), path: join(HOME, '.config', 'opencode', 'skills') },
+  { name: 'Hermes', parent: HERMES_HOME, path: join(HERMES_HOME, 'skills') },
 ];
 
 const minimaxDir = join(HOME, '.minimax');
@@ -350,7 +358,7 @@ console.log(`  - Digest Suite       : ${suiteDigest}`);
 console.log(`  - Status Node.js     : ${nodeWarn}`);
 console.log('');
 console.log('LANGKAH SETERUSNYA:');
-console.log('  1. Buka SESI CHAT BAHARU (New Chat) dalam AI IDE anda.');
+console.log('  1. Buka SESI CHAT BAHARU (New Chat) dalam AI IDE anda (Hermes: sesi baharu).');
 console.log('  2. Projek baharu : taip /bz-bimo-001-start  (atau @bz-001-start di MiniMax Code)');
 console.log('  3. Sambung kerja : taip /bz-bimo-continue   (atau @bz-continue di MiniMax Code)');
 console.log('==============================================================');
