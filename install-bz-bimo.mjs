@@ -81,6 +81,11 @@ function cmpVer(a, b) {
   for (let i = 0; i < 3; i++) if (a[i] !== b[i]) return a[i] < b[i] ? -1 : 1;
   return 0;
 }
+// Keluar lewat sedikit supaya handle rangkaian sempat ditutup (elak assertion libuv di Windows)
+async function done(code) {
+  await new Promise((r) => setTimeout(r, 100));
+  process.exit(code);
+}
 async function checkUpdate() {
   console.log(`=== SEMAK KEMAS KINI BZ-BIMO (dipasang: ${SUITE_VERSION} | ${SUITE_DATE}) ===`);
   let raw;
@@ -101,8 +106,7 @@ async function checkUpdate() {
     }
   } catch (e) {
     console.log(`[GAGAL] Tak dapat hubungi GitHub (${e.message}). Semak sambungan internet, kemudian cuba lagi.`);
-    await new Promise((r) => setTimeout(r, 100));
-    process.exit(2);
+    await done(2);
   }
   let info;
   try { info = JSON.parse(raw.replace(/^\uFEFF/, '')); } catch { info = null; }
@@ -110,7 +114,7 @@ async function checkUpdate() {
   const mine = parseVer(SUITE_VERSION);
   if (!latest || !mine) {
     console.log('[GAGAL] Maklumat versi di GitHub tidak sah. Cuba lagi nanti.');
-    process.exit(2);
+    await done(2);
   }
   const c = cmpVer(mine, latest);
   if (c === 0) {
@@ -126,7 +130,7 @@ async function checkUpdate() {
     console.log('    2. Jalankan semula pemasang (node install-bz-bimo.mjs). Salinan lama bz-* diganti automatik.');
     console.log('    3. Buka sesi chat baharu dalam IDE anda.');
   }
-  process.exit(0);
+  await done(0);
 }
 if (argv.includes('--check-update')) await checkUpdate();
 
