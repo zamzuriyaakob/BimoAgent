@@ -2,13 +2,63 @@
 
 Dokumen ini menjadi **satu-satunya rujukan berpusat (*Single Source of Truth*) untuk semua pengguna, pelajar, pemilik perniagaan, dan AI Agent** bagi mengenal pasti cara mula, peranan, aliran serahan (*handoff*), input, serta output wajib bagi kesemua **16 kemahiran (*skill*) dan ejen** dalam **3 Fasa Utama BZ-Bimo** (Fasa 1: Meta/Pengurus Keluarga `bz-bimo-manage-agent`, Fasa 2: Pelaksanaan `001`–`006` + Sokongan/Evolusi, Fasa 3: Rekod & Versi `bz-bimo-documenter`).
 
+## 📥 Belum Ada Pakej? Muat Turun Dahulu (Langkah demi Langkah)
+
+*Untuk pengguna baharu yang tak pernah muat turun fail dari GitHub. **Tiada akaun GitHub diperlukan** (repo ini awam).*
+
+**Sediakan dahulu (sekali sahaja):**
+* Satu AI IDE (Claude Code, Cursor, VS Code Copilot, Antigravity, OpenCode, MiniMax Code, Hermes atau lain-lain yang disokong).
+* **Node.js LTS** dari `https://nodejs.org` (klik butang **LTS**). Pemasang guna Node.
+* Akaun Cloudflare: hanya diperlukan nanti semasa deploy.
+
+### A. Muat turun dan pasang
+
+**A1. Muat turun fail zip**
+1. Buka browser biasa (Chrome, Edge atau Safari).
+2. Klik ruang alamat di bahagian atas (tempat orang menaip `google.com`), padam apa yang ada, tampal pautan ini dan tekan **Enter**:
+   `https://github.com/zamzuriyaakob/BimoAgent/raw/main/dist-release/BZ-Bimo-v3.3.0-20261213.zip`
+3. Fail `BZ-Bimo-v3.3.0-20261213.zip` terus turun sendiri (kira-kira 400 KB). Tak perlu klik apa-apa lagi.
+4. Fail masuk ke folder **Downloads** (Muat Turun). Di Chrome atau Edge, klik ikon anak panah ke bawah di bahagian atas kanan untuk nampak fail itu.
+
+*Kalau fail tak turun sendiri:* buka `https://github.com/zamzuriyaakob/BimoAgent`, klik folder **dist-release**, klik fail `.zip`, kemudian klik ikon **Download raw file** (anak panah ke bawah) di kanan atas fail.
+
+**A2. Nyahzip (Extract)**
+* **Windows:** klik kanan fail zip → **Extract All...** → **Extract**.
+* **Mac:** double-click fail zip.
+* Jangan terus guna dari dalam zip. Kena nyahzip dahulu.
+* Kadang-kadang ada folder dalam folder. Folder yang betul ialah folder yang ada fail **`installbimo.md`** di dalamnya (folder `BZ-Bimo`).
+
+**A3. Buka folder itu dalam AI IDE**
+Buka AI IDE, pilih **File → Open Folder...**, pilih folder `BZ-Bimo` (yang ada `installbimo.md`) dan klik **Select Folder**.
+
+**A4. Suruh AI pasangkan**
+Dalam kotak chat AI, tampal ayat ini dan tekan Enter:
+
+> `Ikut installbimo.md dan pasangkan BZ-Bimo ke komputer saya sekarang.`
+
+Tunggu sehingga AI melaporkan **`[BERJAYA] PEMASANGAN BZ-BIMO SELESAI!`**. Kalau AI minta kebenaran untuk menjalankan arahan, pilih **Allow / Benarkan**. Kalau AI kata Node.js tiada, pasang dahulu dari `nodejs.org`, kemudian ulang A4.
+
+*Pengguna yang biasa dengan Git boleh guna `git clone https://github.com/zamzuriyaakob/BimoAgent`, buka folder hasil klon dalam AI IDE, dan tampal ayat A4 yang sama.*
+
+### B. Sediakan folder projek
+
+Selepas A4 selesai, skill dipasang secara global, jadi folder `BZ-Bimo` tak perlu dibuka lagi.
+1. Buat folder kosong yang berasingan, contohnya `Documents\Projek-Saya`. Jangan guna folder `BZ-Bimo` sebagai folder projek, supaya skill dan hasil projek tak bercampur.
+2. Buka folder kosong itu dalam AI IDE (**File → Open Folder...**), kemudian buka **New Chat** (wajib, kalau tak menu `/` tak memuatkan skill baharu).
+3. Panggil skill pertama: **`/bz-bimo-001-start`** (OpenCode guna `@`, Codex guna `$`).
+4. Hasil projek dijana dalam `outputPRD/[nama-projek]/` di dalam folder projek itu. Untuk sambung kemudian, guna **`/bz-bimo-continue`** dalam folder yang sama.
+
+*Pengguna Claude desktop app dan ChatGPT: guna plugin, bukan pemasang (lihat `installbimo.md`, seksyen plugin).*
+
+---
+
 > ### 🚀 Cara Mula Pantas (3 Langkah Sahaja — Untuk Pelajar & Perniagaan)
-> 0. **Sediakan dahulu (sekali sahaja):** Node.js LTS (`node --version`), akaun Cloudflare (untuk deploy), dan akses kepada pakej BZ-Bimo (zip `dist-release/` atau clone repo ini — repo private, perlu akses GitHub).
-> 1. **Nyahzip & Buka Folder di AI IDE:** Pastikan folder projek mengandungi `installbimo.md` dan `skills/` (atau salin `skills/` ke dalam folder kerja anda). Jangan buka terus dari preview zip.
+> 0. **Sediakan dahulu (sekali sahaja):** Node.js LTS (`node --version`), akaun Cloudflare (untuk deploy) dan pakej BZ-Bimo. Repo ini **awam**, jadi tiada akaun GitHub diperlukan. Belum pernah muat turun? Ikut bahagian **📥 Belum Ada Pakej?** di atas.
+> 1. **Nyahzip & Buka Folder di AI IDE:** Buka folder yang mengandungi `installbimo.md` (zip: folder `BZ-Bimo`; klon repo: folder hasil klon). Jangan buka terus dari preview zip.
 > 2. **Pasang ke semua tool AI (sekali sahaja):**
 >    * **Cara paling mudah (Sifar Terminal — Disyorkan untuk Bukan IT):** Buka folder ini dalam AI IDE anda dan taip: **`Ikut installbimo.md dan pasangkan semua 16 skill & ejen BZ-Bimo ke komputer saya sekarang.`**
->    * **Manual 1 baris (Windows / macOS / Linux):** `node skills/install-bz-bimo.mjs` *(semak pelan dahulu dengan `--list`; atau fallback Windows: `powershell -ExecutionPolicy Bypass -File .\skills\sync-to-all-ai.ps1`; fallback macOS/Linux: `bash ./skills/sync-to-all-ai.sh`)*.
-> 3. **Mulakan di Chat AI:** Buka sesi chat **baharu** (MCode / Claude Code / Cursor / Gemini CLI / Antigravity / OpenCode / Hermes) dan terus panggil:
+>    * **Manual 1 baris (Windows / macOS / Linux):** `node skills/install-bz-bimo.mjs` *(dalam klon repo: `node install-bz-bimo.mjs`; semak pelan dahulu dengan `--list`; atau fallback Windows: `powershell -ExecutionPolicy Bypass -File .\skills\sync-to-all-ai.ps1`; fallback macOS/Linux: `bash ./skills/sync-to-all-ai.sh`)*.
+> 3. **Mulakan di Chat AI:** Buat folder projek kosong yang berasingan (contoh `Documents\Projek-Saya`), buka folder itu dalam AI IDE, kemudian buka sesi chat **baharu** (MCode / Claude Code / Cursor / Gemini CLI / Antigravity / OpenCode / Hermes) dan terus panggil:
 >    * **Projek baharu:** **`/bz-bimo-001-start`** (atau taip **`@bz-001-start`**)
 >    * **Sambung projek sedia ada (`outputPRD/`):** **`/bz-bimo-continue`** (atau taip **`@bz-continue`**) — imbas projek sedia ada, semak versi `mp_XXX` terkini, serta *uphold* / *pending work*.
 >    * *Tidak perlu hafal langkah seterusnya!* Ejen akan membimbing anda secara automatik dari **Pilih Idea (`001`) ➔ Analisis PRD & Identiti (`002`) ➔ Pilih Hosting & DB (`003`) ➔ Bina Kod (`004`) ➔ Audit (`005`) ➔ Deploy Live (`006` + `mp_001`) ➔ Tambah Modul Baharu (`addmodule` + `mp_002`+ via `documenter`)**. *(Kalau tak pasti apa nak jawab, balas sahaja **`Proceed with recommendation`** untuk pilihan bertanda **`⭐ [RECOMMENDED]`**!)*
@@ -135,7 +185,7 @@ Format skill BZ ikut standard **Agent Skills** (fail `SKILL.md` + YAML frontmatt
 **Claude desktop app dan ChatGPT:** Claude desktop app tidak membaca folder skill, jadi ia guna **plugin `bimo`** melalui marketplace GitHub repo ini (Plugins → Add → Add marketplace → `zamzuriyaakob/BimoAgent`). ChatGPT desktop / Codex boleh guna pemasang (folder `~/.agents/skills`) atau plugin yang sama. ChatGPT web/mobile hanya melalui import marketplace oleh admin workspace. Langkah penuh dan status ujian: lihat `installbimo.md` bahagian "Claude desktop app & ChatGPT".
 
 **Cara pasang / kemas kini:**
-- **Universal (Windows / macOS / Linux):** `node skills/install-bz-bimo.mjs` *(atau arahkan AI ikut `installbimo.md` di root pakej; opsyen: `--list`, `--ide`, `--legacy-all`, `--verify`, `--uninstall`)*.
+- **Universal (Windows / macOS / Linux):** `node skills/install-bz-bimo.mjs` *(dalam klon repo: `node install-bz-bimo.mjs`; atau arahkan AI ikut `installbimo.md` di root pakej; opsyen: `--list`, `--ide`, `--legacy-all`, `--verify`, `--uninstall`)*.
 - **Skrip khusus OS:** `powershell -ExecutionPolicy Bypass -File .\skills\sync-to-all-ai.ps1` (Windows) atau `bash ./skills/sync-to-all-ai.sh` (macOS/Linux).
 Skrip-skrip ini menyalin semula semua 16 skill ke setiap target (fail lama dibuang dulu supaya tiada drift) dan mempatch `defaultWorkspaceDir` hanya pada salinan `~/.minimax/agents/` — sumber `skills/agents/` kekal bersih tanpa path mesin tempatan.
 

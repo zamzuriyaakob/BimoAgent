@@ -7,7 +7,7 @@
  * Jalankan: node tests/run-install-tests.mjs
  */
 import { spawnSync } from 'node:child_process';
-import { existsSync, mkdirSync, mkdtempSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { homedir, platform, tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -203,6 +203,25 @@ console.log(`Ujian pemasang BZ-Bimo (${SKILL_COUNT} skill dijangka)\n`);
   check('--ide foo (tidak dikenali) ditolak', bad.status !== 0);
   const both = makeSandbox().run(['--ide', 'claude', '--legacy-all']);
   check('--ide + --legacy-all ditolak', both.status !== 0);
+}
+
+// 12. Pautan muat turun dalam dokumentasi mesti menuding ke zip yang wujud (hanya dalam repo; zip tiada dist-release)
+{
+  const dist = join(SUITE_DIR, 'dist-release');
+  if (existsSync(dist)) {
+    const zips = readdirSync(dist).filter((n) => n.endsWith('.zip'));
+    const readme = readFileSync(join(SUITE_DIR, 'README.md'), 'utf8');
+    const ib = readFileSync(join(SUITE_DIR, 'installbimo.md'), 'utf8');
+    const links = [...readme.matchAll(/dist-release\/(BZ-Bimo-[^\s`]+\.zip)/g)].map((m) => m[1]);
+    check('dokumentasi: zip dalam dist-release hanya satu', zips.length === 1, zips.join(', '));
+    check('dokumentasi: README ada pautan muat turun', links.length > 0);
+    check('dokumentasi: pautan README menuding ke zip semasa', links.length > 0 && links.every((l) => zips.includes(l)), links.join(', '));
+    check('dokumentasi: installbimo.md pautan sama dengan README', zips.length === 1 && ib.includes(`dist-release/${zips[0]}`));
+    check('dokumentasi: tiada kenyataan repo private', !/repo (ini )?private|repo private/i.test(readme + ib));
+    check('dokumentasi: installbimo.md tiada laluan skills/ tegar', !ib.includes('<SUITE_ROOT>/skills/install-bz-bimo.mjs" --') );
+  } else {
+    console.log('  DILANGKAU: semakan pautan muat turun (tiada dist-release dalam pakej ini)');
+  }
 }
 
 for (const r of sandboxes) {

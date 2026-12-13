@@ -29,7 +29,7 @@ import {
   statSync,
   writeFileSync,
 } from 'node:fs';
-import { delimiter, dirname, join, relative, resolve } from 'node:path';
+import { basename, delimiter, dirname, join, relative, resolve } from 'node:path';
 import { homedir, platform } from 'node:os';
 import { fileURLToPath } from 'node:url';
 
@@ -553,5 +553,5 @@ for (const ide of shown) {
     : 'minta AI guna skill bz-bimo-001-start / bz-bimo-continue';
   console.log(`     - ${ide.name.padEnd(18)}: ${how}${ide.note ? `  (${ide.note})` : ''}`);
 }
-console.log('  3. Semak pelan pada bila-bila masa: node skills/install-bz-bimo.mjs --list');
+console.log(`  3. Semak pelan pada bila-bila masa: node ${basename(HERE) === 'skills' ? 'skills/' : ''}install-bz-bimo.mjs --list`);
 console.log('==============================================================');

@@ -16,9 +16,12 @@ Fail ini direka supaya anda **tidak perlu menaip arahan terminal secara manual**
 
 ## 👋 Untuk Pengguna Kali Pertama (3 Langkah Sahaja)
 
+> 📥 **Belum ada zip?** Muat turun dari `https://github.com/zamzuriyaakob/BimoAgent/raw/main/dist-release/BZ-Bimo-v3.3.0-20261213.zip` (tampal dalam browser, fail terus turun). Langkah penuh untuk pengguna baharu ada dalam `README.md` (bahagian **📥 Belum Ada Pakej?**), atau guna `git clone https://github.com/zamzuriyaakob/BimoAgent`.
+
 ### Langkah 1 — Nyahzip & Buka Folder dalam AI IDE
 1. Pastikan fail `.zip` sudah di-**Extract / Unzip** ke dalam satu folder (contoh: `Documents\BZ-Bimo`). *(Jangan buka terus dari dalam preview `.zip` Windows Explorer.)*
 2. Buka folder tersebut menggunakan AI IDE pilihan anda (**MiniMax Code**, **Claude Code**, **Cursor**, **Gemini CLI**, **Antigravity**, **OpenCode**, atau **Hermes**).
+3. Kadang-kadang selepas nyahzip ada folder dalam folder. Buka folder yang ada fail **`installbimo.md`** di dalamnya (folder `BZ-Bimo`).
 
 ### Langkah 2 — Minta AI Pasangkan Secara Automatik
 Salin dan tampal ayat di bawah ke dalam ruang chat AI IDE anda:
@@ -28,8 +31,9 @@ Salin dan tampal ayat di bawah ke dalam ruang chat AI IDE anda:
 Tunggu sehingga AI menjalankan pemasang dan melaporkan **`[BERJAYA] PEMASANGAN BZ-BIMO SELESAI!`** berserta keputusan semakan automatik (`✅`).
 
 ### Langkah 3 — Buka *New Chat* & Mula Membina!
-1. **Wajib buka sesi chat baharu (*New Chat*)** supaya cache lama dikosongkan dan menu `/` atau `@` memuatkan versi terbaharu.
-2. Pilih cara mula:
+1. **Buat folder projek kosong yang berasingan** (contoh `Documents\Projek-Saya`) dan buka folder itu dalam AI IDE. Jangan guna folder `BZ-Bimo` sebagai folder projek: skill sudah dipasang secara global, jadi folder `BZ-Bimo` tak perlu dibuka lagi. Hasil projek dijana dalam `outputPRD/[nama-projek]/` di dalam folder projek itu.
+2. **Wajib buka sesi chat baharu (*New Chat*)** supaya cache lama dikosongkan dan menu `/` atau `@` memuatkan versi terbaharu.
+3. Pilih cara mula:
    * **Mulakan projek baharu:** panggil skill **`bz-bimo-001-start`** — `/` (Claude Code, Cursor, VS Code, Antigravity, MiniMax Code, Hermes), `@` (OpenCode, ChatGPT desktop) atau `$` (Codex). Pemasang memaparkan cara tepat untuk IDE anda di hujung. *(MiniMax Code juga ada ejen **`@bz-001-start`**)*
    * **Sambung projek sedia ada (`outputPRD/`):** panggil skill **`bz-bimo-continue`** dengan awalan yang sama seperti di atas. *(MiniMax Code juga ada ejen **`@bz-continue`**)*
 
@@ -48,11 +52,11 @@ Apabila pengguna meminta anda mengikuti `installbimo.md` atau memasang/menyemak/
 
 1. **Resolve Laluan Tanpa Bergantung pada `cwd`:**
    * Tetapkan **`SUITE_ROOT`** sebagai **folder yang mengandungi fail `installbimo.md` ini** (bukan andaian `cwd` semasa — kerana pengguna mungkin membuka IDE pada folder induk atau subfolder seperti `skills/`).
-   * Sahkan `"<SUITE_ROOT>/skills/install-bz-bimo.mjs"` wujud sebelum menjalankan arahan.
+   * Tetapkan **`INSTALLER_DIR`** (folder yang mengandungi `install-bz-bimo.mjs`): jika `"<SUITE_ROOT>/skills/install-bz-bimo.mjs"` wujud (pakej zip), `INSTALLER_DIR` = `<SUITE_ROOT>/skills`. Jika tidak, tetapi `"<SUITE_ROOT>/install-bz-bimo.mjs"` wujud (klon repo GitHub), `INSTALLER_DIR` = `<SUITE_ROOT>`. Jika kedua-duanya tiada, berhenti dan beritahu pengguna bahawa folder yang dibuka bukan pakej BZ-Bimo.
 
 2. **Jalankan Pemasang Universal (Windows, macOS & Linux):**
    ```powershell
-   node "<SUITE_ROOT>/skills/install-bz-bimo.mjs"
+   node "<INSTALLER_DIR>/install-bz-bimo.mjs"
    ```
    * Skrip ini menjalankan pemasangan bersih (*clean flush & replace*), tidak mengubah fail sumber `skills/agents/*/agent.md`, dan **terus menjalankan semakan pasca-pasang (SHA-256 + fail penunjuk + path ejen)** secara automatik.
    * **Mod lalai (pintar):** pemasang mengesan IDE yang ada (arahan dalam `PATH` atau folder konfigurasi) dan memasang ke **folder minimum** yang IDE itu baca, tanpa salinan berganda. **Jalankan `--list` dahulu, ringkaskan pelannya kepada pengguna, kemudian teruskan pemasangan melainkan pengguna menolak.**
@@ -64,8 +68,8 @@ Apabila pengguna meminta anda mengikuti `installbimo.md` atau memasang/menyemak/
      * `--uninstall` — buang bersih semua kemahiran `bz-*`, ejen `~/.minimax/agents/bz-*`, dan `~/.minimax/bz-bimo-root.txt` (tanpa menyentuh kemahiran bukan-`bz-*`).
 
 3. **Fallback jika `node` belum dipasang pada mesin pengguna:**
-   * **Windows:** `powershell -NoProfile -ExecutionPolicy Bypass -File "<SUITE_ROOT>\skills\sync-to-all-ai.ps1"`
-   * **macOS / Linux:** `bash "<SUITE_ROOT>/skills/sync-to-all-ai.sh"`
+   * **Windows:** `powershell -NoProfile -ExecutionPolicy Bypass -File "<INSTALLER_DIR>\sync-to-all-ai.ps1"`
+   * **macOS / Linux:** `bash "<INSTALLER_DIR>/sync-to-all-ai.sh"`
    * Maklumkan kepada pengguna bahawa **Node.js LTS (`https://nodejs.org`)** disyorkan dipasang untuk menggunakan alat audit (`bz-bimo-005-audit`), pengimbas sambungan (`bz-bimo-continue`), dan penjejak versi (`bz-bimo-documenter`).
 
 4. **Sahkan & Laporkan Kepada Pengguna:**
@@ -119,8 +123,8 @@ Pemasang di atas menulis ke folder skill, yang dibaca oleh **Claude Code**, **Ch
   ChatGPT web dan mobile **tidak** boleh guna skill tempatan (hanya ChatGPT desktop dan Codex). Skill dikesan selepas anda buka sesi chat baharu.
 * **Lokasi 16 Ejen Bebas (`@bz-*`, khusus MiniMax Code):** `~/.minimax/agents/bz-*/agent.md`
 * **Fail Penunjuk Root:** `~/.minimax/bz-bimo-root.txt`
-* **Semak Pemasangan:** `node "<SUITE_ROOT>/skills/install-bz-bimo.mjs" --verify`
-* **Nyahpasang Penuh:** `node "<SUITE_ROOT>/skills/install-bz-bimo.mjs" --uninstall` *(atau minta AI: `"Ikut installbimo.md dan nyahpasang BZ-Bimo"`)*
+* **Semak Pemasangan:** `node "<INSTALLER_DIR>/install-bz-bimo.mjs" --verify`
+* **Nyahpasang Penuh:** `node "<INSTALLER_DIR>/install-bz-bimo.mjs" --uninstall` *(atau minta AI: `"Ikut installbimo.md dan nyahpasang BZ-Bimo"`)*
 
 ---
 
@@ -129,4 +133,4 @@ Pemasang di atas menulis ke folder skill, yang dibaca oleh **Claude Code**, **Ch
 * **Saya sudah pasang, tapi `/bz-bimo-001-start` tak muncul atau masih keluar versi lama di menu?**
   Tutup chat lama dan buka **New Chat** (sesi chat baharu). Kebanyakan AI IDE hanya memuat semula senarai skill dan ejen apabila sesi baharu dibuka.
 * **Macam mana nak pasang manual dalam 1 baris (pilihan)?**
-  Buka terminal di dalam folder ini dan jalankan: `node skills/install-bz-bimo.mjs`.
+  Buka terminal di dalam folder ini dan jalankan: `node skills/install-bz-bimo.mjs` (dalam klon repo GitHub: `node install-bz-bimo.mjs`).
