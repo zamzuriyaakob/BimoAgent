@@ -58,7 +58,7 @@ const skillNames = readdirSync(REPO, { withFileTypes: true })
   .sort();
 if (skillNames.length === 0) fail('Tiada folder skill bz-* ditemui.');
 
-const DESC = 'Ekosistem BZ-Bimo: 16 kemahiran untuk bina webapp PKS (Bahasa Melayu) - idea, analisis PRD, pilih hos + DB, '
+const DESC = 'Ekosistem BZ-Bimo: 17 kemahiran untuk bina webapp PKS (Bahasa Melayu) - idea, analisis PRD, pilih hos + DB, '
   + 'builder React (Cloudflare Workers + D1, Firebase, PostgreSQL, Google Apps Script), audit output, deploy Cloudflare, dokumentasi versi.';
 const AUTHOR = { name: 'zamzuriyaakob', url: 'https://github.com/zamzuriyaakob' };
 const REPO_URL = 'https://github.com/zamzuriyaakob/BimoAgent';

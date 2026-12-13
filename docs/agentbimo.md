@@ -2,13 +2,13 @@
 
 **Tarikh Audit Asal (v1):** 17 November 2026 (12 Kemahiran `bz-minion*`)  
 **Tarikh Re-Audit (v2):** 18 November 2026 (13 Kemahiran `bz-bimo*` + Portable Agents + Suite Regresi)  
-**Tarikh Penstrukturan Semula (v3):** 26 November 2026 (**3 Fasa Utama, 16 Kemahiran & 16 Ejen**: Fasa 1 `bz-bimo-manage-agent`, Fasa 2 Pipeline `001`–`006` + Sokongan/Evolusi termasuk `bz-bimo-continue`, Fasa 3 `bz-bimo-documenter`)  
-**Skop Terkini:** Direktori `skills/` (16 Kemahiran, `skills/agents/`, `skills/docs/agentbimo.md`, `skills/docs/*/README.md`, `skills/README.md`, `sync-*.ps1`) & `~/.minimax/agents/`  
+**Tarikh Penstrukturan Semula (v3):** 26 November 2026 (**3 Fasa Utama, 17 Kemahiran & 17 Ejen**: Fasa 1 `bz-bimo-manage-agent`, Fasa 2 Pipeline `001`–`006` + Sokongan/Evolusi termasuk `bz-bimo-continue`, Fasa 3 `bz-bimo-documenter`)  
+**Skop Terkini:** Direktori `skills/` (17 Kemahiran, `skills/agents/`, `skills/docs/agentbimo.md`, `skills/docs/*/README.md`, `skills/README.md`, `sync-*.ps1`) & `~/.minimax/agents/`  
 **Tujuan:** Menjadi **rekod induk & memori arkitektur (*Family Registry*)** bagi `bz-bimo-manage-agent`, memetakan aliran kerja 3 Fasa (16 Ejen), menyemak rekod remediasi Fasa 0–8 serta pengasingan tugas Hibrid `bz-bimo-documenter`.
 
 ---
 
-## 1. 🗺️ Pemahaman Aliran Kerja Keseluruhan Terkini (3 Fasa Utama — 16 Ejen)
+## 1. 🗺️ Pemahaman Aliran Kerja Keseluruhan Terkini (3 Fasa Utama — 17 Ejen)
 
 Bermula v3 (26 November 2026), ekosistem **BZ-Bimo** disusun kepada **3 Fasa Tanggungjawab (*Separation of Concerns*)**:
 1. **Fasa 1 (Meta / Pengurus Keluarga):** **`bz-bimo-manage-agent`** (`@bz-manage-agent`) — bekerjasama dengan `skills/docs/agentbimo.md` untuk menjaga kesihatan & pautan seluruh keluarga Bimo (`family-check.mjs`), melahirkan ejen baharu (*Mod 1*), menala/menaik taraf ejen sedia ada tanpa memutuskan rantaian (*Mod 2*), menjalankan kemas kini pukal serentak (*Mod 3*), dan menjejak *Tarikh Lahir & Log Kemaskini* dalam `skills/docs/<nama-skill>/README.md`.
@@ -50,7 +50,7 @@ flowchart TD
 
 ### Bagaimana Konteks & Seni Bina Baharu Berfungsi (*Single Source of Truth*)
 1. **Resolusi Laluan Mudah Alih (*Portable Path Resolution*):**
-   * Kesemua **16 ejen** disimpan sebagai templat sumber kebenaran di dalam `skills/agents/bz-*/agent.md`.
+   * Kesemua **17 ejen** disimpan sebagai templat sumber kebenaran di dalam `skills/agents/bz-*/agent.md`.
    * Apabila `skills/sync-to-all-ai.ps1` dijalankan, ia menulis fail penunjuk `~/.minimax/bz-bimo-root.txt`, mempatch `defaultWorkspaceDir`, menyalin 16 ejen ke `~/.minimax/agents/` (serta membuang folder ejen usang), dan menyalin 16 kemahiran ke 5 platform AI sambil membuang `node_modules` serta folder lama.
 2. **Aliran Fail Kontrak (`outputPRD/[nama-projek]/`):**
    * **`001-start`** ➔ memilih idea daripada `senarai_sistem_webapp_sme.md` dan melancarkan `002-analysis`.
@@ -63,7 +63,7 @@ flowchart TD
 
 ---
 
-## 2. 🔢 Urutan (*Sequence*) & Cara Penggunaan 16 Ejen / Kemahiran
+## 2. 🔢 Urutan (*Sequence*) & Cara Penggunaan 17 Ejen / Kemahiran
 
 | Urutan / Fasa | Nama Skill (`skills/`) | Callable Agent (`@`) | Peranan | Cara Panggil & Skrip Utama | Output Utama (`outputPRD/[nama-projek]/` atau Ekosistem) |
 | :---: | :--- | :--- | :--- | :--- | :--- |
@@ -82,6 +82,7 @@ flowchart TD
 | **Sokongan (Fasa 2)** | `bz-bimo-continue` | `@bz-continue` | Pintu Sambung Kerja & Penganalisis `mp_XXX` (*Read-Only*) | `/bz-bimo-continue` · `@bz-continue`<br/>`scan-projects.mjs` | Senarai projek `outputPRD/`, kiraan versi `mp_XXX`, rumusan progress terkini, *uphold*/*pending work* + handoff |
 | **Helper (Fasa 2)** | `bz-connect-fb` | `@bz-connect-fb` | Helper `.env` & Rules Firebase | `/bz-connect-fb` · `@bz-connect-fb` | `app/.env` (3 mod), deploy `firestore.rules`/`storage.rules`, semakan *Zero-Hang* |
 | **Helper (Fasa 2)** | `bz-postgres-switcher` | `@bz-switcher` | Helper Switcher Postgres Local⇄Cloud | `/bz-postgres-switcher` · `@bz-switcher`<br/>`db-target-audit.mjs` · `db-transfer.mjs` | `DBSwitcher-Audit.md`, `DBSwitcher-Design.md`, `DBSwitcher-AdminForm.md`, `DBSwitcher-TransferPlan.md` |
+| **Sokongan (Fasa 2)** | `bz-bimo-updater` | `@bz-updater` | Penyemak & Pemandu Kemas Kini BZ-Bimo | `/bz-bimo-updater` · `@bz-updater`<br/>`install-bz-bimo.mjs --check-update` | Laporan versi + changelog; selepas setuju: `git pull --ff-only` / zip baharu, pemasang, `--verify` |
 | **Fasa 3 (Dokumen)** | `bz-bimo-documenter` | `@bz-documenter` | Penjaga Versi Zero-Git & MP Ledger | `/bz-bimo-documenter` · `@bz-documenter`<br/>`version-track.mjs` | `version.json`, `mp_001_initial-deploy.md`, `mp_002_[slug].md`+, `SystemFlow_v[versi]_[slug].html`, SHA-256 diff, `guide.md` |
 
 ---
@@ -250,6 +251,8 @@ Hasil pemeriksaan mendalam ke atas kemahiran baharu **`bz-bimo-addmodule`**, tem
 | 24 | **[v3++++++++]** Lapisan plugin: `build-plugin.mjs` menjana plugin `bimo` (16 skill + Nota Mod Plugin) di `plugins/bimo/` dengan manifest Claude (`.claude-plugin/plugin.json`) dan portable Agent Plugins (`plugin.json`, com.openai), serta marketplace GitHub untuk Claude (`.claude-plugin/marketplace.json`) dan Codex / ChatGPT (`.agents/plugins/marketplace.json`); `--check` mengesan salinan tak selari | `build-plugin.mjs`, `plugins/bimo/**`, `.claude-plugin/marketplace.json`, `.agents/plugins/marketplace.json`, `tests/run-plugin-tests.mjs` (baharu), `installbimo.md`, `README.md` | ✅ **SIAP** | 13 Dis 2026 | `run-plugin-tests.mjs` 22/22; `claude plugin validate` lulus; 16 skill dimuatkan dalam sesi Claude sebenar; `codex plugin marketplace add` + `plugin add` lulus (CODEX_HOME sementara); `hermes plugins validate` lulus |
 | 25 | **[v3+++++++++]** Panduan muat turun langkah demi langkah untuk pengguna baharu (A1-A4 muat turun, nyahzip, buka folder, pasang; B folder projek berasingan) dalam `README.md`; pembetulan kenyataan "repo private" (repo kini awam); `installbimo.md` menerima dua susunan folder (zip: `skills/install-bz-bimo.mjs`; klon repo GitHub: `install-bz-bimo.mjs` di akar) melalui `INSTALLER_DIR`; ujian baharu menjaga pautan muat turun supaya sentiasa menuding ke zip semasa | `README.md`, `installbimo.md`, `install-bz-bimo.mjs` (mesej langkah akhir ikut susunan folder), `tests/run-install-tests.mjs`, `docs/agentbimo.md`, `dist-release/*.zip` (dibina semula, versi kekal v3.3.0) | ✅ **SIAP** | 13 Dis 2026 | `run-install-tests.mjs` 48/48 (termasuk 6 semakan dokumentasi); pasang dari klon bersih dalam rumah palsu lulus; pautan muat turun GitHub dah diuji 200 OK |
 | 26 | **[v3++++++++++]** `bz-bimo-manage-agent` v2.2.0: bawa masuk panduan edaran ke dalam repo (sebelum ini hanya ada pada salinan tempatan): `references/distribute-zip.md` (bina zip, dua susunan folder, panduan pengguna baharu), `references/ide-targets-and-plugins.md` (lokasi skill setiap IDE, plugin), `scripts/build-dist.py` (pembina zip yang menggagalkan binaan jika laluan peribadi atau jenama lama tertinggal), seksyen Keselamatan Mesin Pengguna, dan langkah `build-plugin.mjs` dalam pengesahan wajib. Nota khusus mesin pengguna tidak dimasukkan | `bz-bimo-manage-agent/**`, `plugins/bimo/skills/bz-bimo-manage-agent/**` (dijana), `docs/bz-bimo-manage-agent/README.md` (stamp v2.2.0), `docs/agentbimo.md`, `dist-release/*.zip` | ✅ **SIAP** | 13 Dis 2026 | `family-check` 16 skill 0 ralat; `run-plugin-tests` dan `run-install-tests` lulus; zip dibina dengan `build-dist.py` dalam repo, diuji dari dalam zip; imbasan laluan peribadi dan rahsia bersih |
+| 27 | **[v3+++++++++++]** Semakan kemas kini: `install-bz-bimo.mjs --check-update` baca `version.json` di GitHub, banding dengan `SUITE_VERSION`, papar versi baharu + pautan zip + langkah kemas kini (baca sahaja; kod keluar 2 jika rangkaian/JSON gagal; `BZ_BIMO_UPDATE_URL` untuk ujian). Pakej naik v3.4.0. Auto muat turun/pasang sengaja tidak dibuat (risiko keselamatan/antivirus) | `install-bz-bimo.mjs`, `version.json` (baharu), `tests/run-install-tests.mjs`, `README.md`, `installbimo.md`, `dist-release/*.zip` | ✅ **SIAP** | 13 Dis 2026 | `run-install-tests.mjs` 55/55 |
+| 28 | **[v3++++++++++++]** Kelahiran **`bz-bimo-updater` (`@bz-updater`)** melalui `bz-bimo-manage-agent` Mod 1: ejen nipis yang bungkus `--check-update`, bentang changelog, pandu kemas kini (klon Git / zip) selepas kebenaran dan sahkan `--verify`. Didaftar dalam `sync-to-all-ai.ps1`, `sync-to-global.ps1`, `README.md`; bilangan keluarga 16 ➔ 17 | `bz-bimo-updater/` (baharu), `agents/bz-updater/agent.md` (baharu), `docs/bz-bimo-updater/README.md` (baharu), `sync-to-*.ps1`, `README.md`, `docs/agentbimo.md`, `tests/run-install-tests.mjs` | ✅ **SIAP** | 13 Dis 2026 | `family-check.mjs`, `run-install-tests.mjs` |
 
 ---
 
@@ -300,7 +303,7 @@ node .\skills\bz-bimo-addmodule\scripts\scope-scan.mjs .\outputPRD\homestay-hub 
 node .\skills\bz-bimo-documenter\scripts\version-track.mjs status .\outputPRD\homestay-hub
 ```
 
-### 6.5 Sync Keseluruhan (16 Skill + 16 Ejen + Fail Penunjuk)
+### 6.5 Sync Keseluruhan (17 Skill + 17 Ejen + Fail Penunjuk)
 ```powershell
 powershell -ExecutionPolicy Bypass -File .\skills\sync-to-all-ai.ps1
 ```

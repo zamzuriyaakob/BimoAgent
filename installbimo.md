@@ -1,11 +1,11 @@
 # 🚀 Panduan Mula Pantas & Pemasangan Automatik BZ-Bimo
 
-**Versi Pakej:** `v3.3.0` | **Tarikh Keluaran:** `2026-12-13`
+**Versi Pakej:** `v3.4.0` | **Tarikh Keluaran:** `2026-12-13`
 
 Selamat datang ke ekosistem **BZ-Bimo** — kit pembinaan aplikasi web perniagaan untuk **AI IDE dan ejen AI di pasaran** (**Claude Code**, **Cursor**, **VS Code (Copilot)**, **Antigravity**, **Gemini CLI**, **OpenCode**, **Codex / ChatGPT desktop**, **MiniMax Code**, **OpenBot**, dan **Hermes**).
 
 * **16 Kemahiran (`/bz-bimo-*`, `/bz-connect-fb`, `/bz-postgres-switcher`):** Dipasang secara **pintar** ke IDE yang dikesan pada komputer anda (lihat Lampiran).
-* **16 Ejen Bebas (`@bz-*`):** Dipasang khusus ke `~/.minimax/agents/` untuk pengguna **MiniMax Code** *(IDE lain menggunakan 16 kemahiran secara terus)*.
+* **17 Ejen Bebas (`@bz-*`):** Dipasang khusus ke `~/.minimax/agents/` untuk pengguna **MiniMax Code** *(IDE lain menggunakan 16 kemahiran secara terus)*.
 
 Fail ini direka supaya anda **tidak perlu menaip arahan terminal secara manual** dan **tiada fail `.bat` / skrip berisiko** yang menyebabkan amaran antivirus atau sekatan Gmail.
 
@@ -16,7 +16,7 @@ Fail ini direka supaya anda **tidak perlu menaip arahan terminal secara manual**
 
 ## 👋 Untuk Pengguna Kali Pertama (3 Langkah Sahaja)
 
-> 📥 **Belum ada zip?** Muat turun dari `https://github.com/zamzuriyaakob/BimoAgent/raw/main/dist-release/BZ-Bimo-v3.3.0-20261213.zip` (tampal dalam browser, fail terus turun). Langkah penuh untuk pengguna baharu ada dalam `README.md` (bahagian **📥 Belum Ada Pakej?**), atau guna `git clone https://github.com/zamzuriyaakob/BimoAgent`.
+> 📥 **Belum ada zip?** Muat turun dari `https://github.com/zamzuriyaakob/BimoAgent/raw/main/dist-release/BZ-Bimo-v3.4.0-20261213.zip` (tampal dalam browser, fail terus turun). Langkah penuh untuk pengguna baharu ada dalam `README.md` (bahagian **📥 Belum Ada Pakej?**), atau guna `git clone https://github.com/zamzuriyaakob/BimoAgent`.
 
 ### Langkah 1 — Nyahzip & Buka Folder dalam AI IDE
 1. Pastikan fail `.zip` sudah di-**Extract / Unzip** ke dalam satu folder (contoh: `Documents\BZ-Bimo`). *(Jangan buka terus dari dalam preview `.zip` Windows Explorer.)*
@@ -36,6 +36,7 @@ Tunggu sehingga AI menjalankan pemasang dan melaporkan **`[BERJAYA] PEMASANGAN B
 3. Pilih cara mula:
    * **Mulakan projek baharu:** panggil skill **`bz-bimo-001-start`** — `/` (Claude Code, Cursor, VS Code, Antigravity, MiniMax Code, Hermes), `@` (OpenCode, ChatGPT desktop) atau `$` (Codex). Pemasang memaparkan cara tepat untuk IDE anda di hujung. *(MiniMax Code juga ada ejen **`@bz-001-start`**)*
    * **Sambung projek sedia ada (`outputPRD/`):** panggil skill **`bz-bimo-continue`** dengan awalan yang sama seperti di atas. *(MiniMax Code juga ada ejen **`@bz-continue`**)*
+   * **Semak / kemas kini BZ-Bimo:** panggil skill **`bz-bimo-updater`** *(MiniMax Code: ejen **`@bz-updater`**)*, atau terus jalankan `node install-bz-bimo.mjs --check-update`.
 
 > 💡 **Tip Pintas (`Proceed with recommendation`):**
 > Setiap kali AI bertanya soalan sepanjang proses pembinaan projek, soalan akan dipaparkan dalam tulisan besar (`## ❓ ...`) bersama pilihan bernombor dan tanda **`⭐ [RECOMMENDED]`** pada cadangan terbaik.
@@ -65,6 +66,7 @@ Apabila pengguna meminta anda mengikuti `installbimo.md` atau memasang/menyemak/
      * `--ide claude,cursor` — pilih IDE sendiri (atau `--ide all`). Nilai sah: `claude`, `cursor`, `vscode`, `antigravity`, `gemini`, `opencode`, `codex`, `chatgpt`, `minimax`, `openbot`, `hermes`.
      * `--legacy-all` — mod lama: satu folder untuk setiap IDE (lebih banyak salinan).
      * `--verify` — jalankan semakan kesihatan pemasangan sahaja tanpa menyalin semula fail.
+     * `--check-update` — semak sama ada ada versi BZ-Bimo yang lebih baharu di GitHub (baca sahaja; tiada apa dimuat turun atau dipasang).
      * `--uninstall` — buang bersih semua kemahiran `bz-*`, ejen `~/.minimax/agents/bz-*`, dan `~/.minimax/bz-bimo-root.txt` (tanpa menyentuh kemahiran bukan-`bz-*`).
 
 3. **Fallback jika `node` belum dipasang pada mesin pengguna:**
@@ -75,7 +77,7 @@ Apabila pengguna meminta anda mengikuti `installbimo.md` atau memasang/menyemak/
 4. **Sahkan & Laporkan Kepada Pengguna:**
    * Pastikan skrip keluar dengan kod `0` (`[BERJAYA]`).
    * Nyatakan secara ringkas kepada pengguna:
-     * Versi dipasang (**`v3.3.0` — `2026-12-13`**), senarai IDE yang dikesan, pengesahan versi lama `bz-*` telah di-flush, keputusan semakan pasca-pasang (`16 skill` ke folder yang dipilih; `16 ejen` ke `~/.minimax/agents/` jika MiniMax Code dikesan), serta hash SHA-256 ringkasan jika dipaparkan.
+     * Versi dipasang (**`v3.4.0` — `2026-12-13`**), senarai IDE yang dikesan, pengesahan versi lama `bz-*` telah di-flush, keputusan semakan pasca-pasang (`16 skill` ke folder yang dipilih; `16 ejen` ke `~/.minimax/agents/` jika MiniMax Code dikesan), serta hash SHA-256 ringkasan jika dipaparkan.
      * Peringatan wajib untuk membuka **sesi chat baharu (*New Chat*)** dan mula dengan cara panggil yang dipaparkan pemasang untuk IDE pengguna.
 
 ---
@@ -87,7 +89,7 @@ Pemasang di atas menulis ke folder skill, yang dibaca oleh **Claude Code**, **Ch
 | Aplikasi | Cara pasang plugin | Status ujian |
 | :--- | :--- | :--- |
 | **Claude desktop app** | Plugins → **Add** → **Add marketplace** → `zamzuriyaakob/BimoAgent` → pasang **bimo** | Ikut dokumentasi Claude; menu app belum diuji |
-| **Claude Code** | `/plugin marketplace add zamzuriyaakob/BimoAgent` kemudian `/plugin install bimo@bz-bimo` | 16 skill dimuatkan dalam sesi sebenar |
+| **Claude Code** | `/plugin marketplace add zamzuriyaakob/BimoAgent` kemudian `/plugin install bimo@bz-bimo` | 17 skill dimuatkan dalam sesi sebenar |
 | **Codex / ChatGPT desktop** | `codex plugin marketplace add zamzuriyaakob/BimoAgent` kemudian `codex plugin add bimo@bz-bimo` | Diuji (folder sementara) |
 | **ChatGPT web / mobile** | Hanya melalui admin workspace: Admin Console → Plugins → Add → Import marketplace, URL `https://github.com/zamzuriyaakob/BimoAgent` | Ikut dokumentasi OpenAI; belum diuji |
 
@@ -121,7 +123,7 @@ Pemasang di atas menulis ke folder skill, yang dibaca oleh **Claude Code**, **Ch
 | Gemini CLI | aktif automatik ikut deskripsi; semak dengan `/skills list` | sama |
 
   ChatGPT web dan mobile **tidak** boleh guna skill tempatan (hanya ChatGPT desktop dan Codex). Skill dikesan selepas anda buka sesi chat baharu.
-* **Lokasi 16 Ejen Bebas (`@bz-*`, khusus MiniMax Code):** `~/.minimax/agents/bz-*/agent.md`
+* **Lokasi 17 Ejen Bebas (`@bz-*`, khusus MiniMax Code):** `~/.minimax/agents/bz-*/agent.md`
 * **Fail Penunjuk Root:** `~/.minimax/bz-bimo-root.txt`
 * **Semak Pemasangan:** `node "<INSTALLER_DIR>/install-bz-bimo.mjs" --verify`
 * **Nyahpasang Penuh:** `node "<INSTALLER_DIR>/install-bz-bimo.mjs" --uninstall` *(atau minta AI: `"Ikut installbimo.md dan nyahpasang BZ-Bimo"`)*

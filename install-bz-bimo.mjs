@@ -16,6 +16,7 @@
  *   node skills/install-bz-bimo.mjs --list                papar IDE dikesan + pelan, tanpa menulis apa-apa
  *   node skills/install-bz-bimo.mjs --ide claude,cursor   paksa IDE tertentu (atau: --ide all)
  *   node skills/install-bz-bimo.mjs --legacy-all          mod lama: satu folder setiap IDE (7 folder)
+ *   node skills/install-bz-bimo.mjs --check-update        semak versi terbaharu di GitHub (baca sahaja, tiada apa-apa dipasang)
  *   node skills/install-bz-bimo.mjs --verify
  *   node skills/install-bz-bimo.mjs --uninstall
  */
@@ -33,7 +34,7 @@ import { basename, delimiter, dirname, join, relative, resolve } from 'node:path
 import { homedir, platform } from 'node:os';
 import { fileURLToPath } from 'node:url';
 
-const SUITE_VERSION = 'v3.3.0';
+const SUITE_VERSION = 'v3.4.0';
 const SUITE_DATE = '2026-12-13';
 const HERE = dirname(fileURLToPath(import.meta.url));
 const SKILLS_DIR = resolve(HERE);
@@ -43,7 +44,7 @@ const IS_WIN = platform() === 'win32';
 
 // ---------------------------------------------------------------- argumen
 const argv = process.argv.slice(2);
-const KNOWN_FLAGS = new Set(['--list', '--verify', '--uninstall', '--legacy-all', '--only-detected', '--ide']);
+const KNOWN_FLAGS = new Set(['--list', '--verify', '--uninstall', '--legacy-all', '--only-detected', '--ide', '--check-update']);
 function optValue(name) {
   const i = argv.findIndex((a) => a === name || a.startsWith(`${name}=`));
   if (i === -1) return null;
@@ -60,10 +61,74 @@ const ideOpt = optValue('--ide');
 for (const a of argv) {
   if (a.startsWith('--') && !KNOWN_FLAGS.has(a.split('=')[0])) {
     console.error(`[GAGAL] Pilihan tidak dikenali: ${a}`);
-    console.error('Pilihan sah: --list  --ide <id,id|all>  --legacy-all  --verify  --uninstall');
+    console.error('Pilihan sah: --list  --ide <id,id|all>  --legacy-all  --verify  --uninstall  --check-update');
     process.exit(1);
   }
 }
+
+// ---------------------------------------------------------------- semak kemas kini
+// Baca sahaja: ambil version.json di GitHub, banding dengan SUITE_VERSION, beritahu pengguna.
+// Tiada apa-apa dimuat turun atau dipasang. BZ_BIMO_UPDATE_URL (http/https/laluan fail) untuk ujian.
+const UPDATE_URL = process.env.BZ_BIMO_UPDATE_URL
+  || 'https://raw.githubusercontent.com/zamzuriyaakob/BimoAgent/main/version.json';
+const REPO_URL = 'https://github.com/zamzuriyaakob/BimoAgent';
+
+function parseVer(v) {
+  const m = /^v?(\d+)\.(\d+)\.(\d+)$/.exec(String(v || '').trim());
+  return m ? [Number(m[1]), Number(m[2]), Number(m[3])] : null;
+}
+function cmpVer(a, b) {
+  for (let i = 0; i < 3; i++) if (a[i] !== b[i]) return a[i] < b[i] ? -1 : 1;
+  return 0;
+}
+async function checkUpdate() {
+  console.log(`=== SEMAK KEMAS KINI BZ-BIMO (dipasang: ${SUITE_VERSION} | ${SUITE_DATE}) ===`);
+  let raw;
+  try {
+    if (/^https?:\/\//i.test(UPDATE_URL)) {
+      const ctl = new AbortController();
+      const timer = setTimeout(() => ctl.abort(), 8000);
+      try {
+        const res = await fetch(UPDATE_URL, { signal: ctl.signal, headers: { 'Cache-Control': 'no-cache' } });
+        const body = await res.text(); // sentiasa baca badan supaya sambungan ditutup bersih
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        raw = body;
+      } finally {
+        clearTimeout(timer);
+      }
+    } else {
+      raw = readFileSync(UPDATE_URL.replace(/^file:\/\/\/?/i, ''), 'utf8');
+    }
+  } catch (e) {
+    console.log(`[GAGAL] Tak dapat hubungi GitHub (${e.message}). Semak sambungan internet, kemudian cuba lagi.`);
+    await new Promise((r) => setTimeout(r, 100));
+    process.exit(2);
+  }
+  let info;
+  try { info = JSON.parse(raw.replace(/^\uFEFF/, '')); } catch { info = null; }
+  const latest = parseVer(info && info.version);
+  const mine = parseVer(SUITE_VERSION);
+  if (!latest || !mine) {
+    console.log('[GAGAL] Maklumat versi di GitHub tidak sah. Cuba lagi nanti.');
+    process.exit(2);
+  }
+  const c = cmpVer(mine, latest);
+  if (c === 0) {
+    console.log(`[TERKINI] Anda sudah guna versi terbaharu (${info.version}).`);
+  } else if (c > 0) {
+    console.log(`[INFO] Versi anda (${SUITE_VERSION}) lebih baharu daripada yang diterbitkan (${info.version}). Tiada tindakan diperlukan.`);
+  } else {
+    console.log(`[KEMAS KINI TERSEDIA] ${SUITE_VERSION} -> ${info.version}${info.date ? ` (${info.date})` : ''}`);
+    if (info.notes) console.log(`  Apa baharu : ${info.notes}`);
+    if (info.zip) console.log(`  Muat turun : ${REPO_URL}/raw/main/${info.zip}`);
+    console.log('  Cara kemas kini:');
+    console.log('    1. Klon repo Git: jalankan "git pull", atau pakej zip: muat turun zip baharu dan nyahzip.');
+    console.log('    2. Jalankan semula pemasang (node install-bz-bimo.mjs). Salinan lama bz-* diganti automatik.');
+    console.log('    3. Buka sesi chat baharu dalam IDE anda.');
+  }
+  process.exit(0);
+}
+if (argv.includes('--check-update')) await checkUpdate();
 
 const EXCLUDED_NAMES = new Set(['node_modules', '.DS_Store', 'Thumbs.db', 'package-lock.json', '.git']);
 

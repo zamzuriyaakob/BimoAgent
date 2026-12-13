@@ -44,7 +44,8 @@ $SkillNames = @(
     'bz-bimo-documenter',
     'bz-bimo-manage-agent',
     'bz-connect-fb',
-    'bz-postgres-switcher'
+    'bz-postgres-switcher',
+    'bz-bimo-updater'
 )
 
 # Hermes: ikut HERMES_HOME jika ditetapkan, jika tidak %LOCALAPPDATA%\hermes

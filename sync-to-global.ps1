@@ -32,7 +32,8 @@ $SkillNames = @(
     'bz-bimo-documenter',
     'bz-bimo-manage-agent',
     'bz-connect-fb',
-    'bz-postgres-switcher'
+    'bz-postgres-switcher',
+    'bz-bimo-updater'
 )
 
 if (-not (Test-Path $Target)) {

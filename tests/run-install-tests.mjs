@@ -48,7 +48,7 @@ function makeSandbox({ cmds = [], dirs = [], hermes = false } = {}) {
     return { status: r.status, out: `${r.stdout || ''}${r.stderr || ''}` };
   };
   const p = (...parts) => join(home, ...parts);
-  return { root, home, hermesHome, run, p };
+  return { root, home, hermesHome, run, p, env };
 }
 
 function countBz(dir) {
@@ -137,7 +137,7 @@ console.log(`Ujian pemasang BZ-Bimo (${SKILL_COUNT} skill dijangka)\n`);
   check('semua IDE: Antigravity (~/.gemini/config/skills)', countBz(s.p('.gemini', 'config', 'skills')) === SKILL_COUNT);
   check('semua IDE: Hermes', countBz(join(s.hermesHome, 'skills')) === SKILL_COUNT);
   check('semua IDE: tiada folder lama (.cursor/.gemini/skills)', !existsSync(s.p('.cursor', 'skills')) && !existsSync(s.p('.gemini', 'skills')));
-  check('semua IDE: ejen MiniMax dipasang', countBz(s.p('.minimax', 'agents')) === 16);
+  check('semua IDE: ejen MiniMax dipasang', countBz(s.p('.minimax', 'agents')) === 17);
 }
 
 // 7. Pembersihan salinan lama (tidak sentuh skill lain)
@@ -221,6 +221,41 @@ console.log(`Ujian pemasang BZ-Bimo (${SKILL_COUNT} skill dijangka)\n`);
     check('dokumentasi: installbimo.md tiada laluan skills/ tegar', !ib.includes('<SUITE_ROOT>/skills/install-bz-bimo.mjs" --') );
   } else {
     console.log('  DILANGKAU: semakan pautan muat turun (tiada dist-release dalam pakej ini)');
+  }
+}
+
+// 13. --check-update: baca sahaja, banding versi, tiada apa ditulis
+{
+  const s = makeSandbox({ cmds: ['claude'] });
+  const ver = readFileSync(INSTALLER, 'utf8').match(/SUITE_VERSION = '([^']+)'/)[1];
+  const [ma, mi, pa] = ver.replace(/^v/, '').split('.').map(Number);
+  const mk = (obj) => {
+    const f = join(s.root, `v-${Math.random().toString(36).slice(2)}.json`);
+    writeFileSync(f, typeof obj === 'string' ? obj : JSON.stringify(obj));
+    return f;
+  };
+  const runWith = (url) => {
+    const r = spawnSync(process.execPath, [INSTALLER, '--check-update'], { env: { ...s.env, BZ_BIMO_UPDATE_URL: url }, encoding: 'utf8' });
+    return { status: r.status, out: `${r.stdout || ''}${r.stderr || ''}` };
+  };
+  let r = runWith(mk({ version: ver }));
+  check('check-update: versi sama -> terkini', r.status === 0 && r.out.includes('[TERKINI]'), r.out.slice(0, 200));
+  r = runWith(mk({ version: `v${ma}.${mi + 1}.0`, date: '2099-01-01', notes: 'ujian', zip: 'dist-release/x.zip' }));
+  check('check-update: versi baharu -> kemas kini tersedia + pautan', r.status === 0 && r.out.includes('[KEMAS KINI TERSEDIA]') && r.out.includes('dist-release/x.zip') && r.out.includes('ujian'), r.out.slice(0, 300));
+  r = runWith(mk({ version: `v${ma}.${mi}.${pa + 1}` }));
+  check('check-update: patch baharu dikesan', r.out.includes('[KEMAS KINI TERSEDIA]'), r.out.slice(0, 200));
+  r = runWith(mk({ version: 'v0.0.1' }));
+  check('check-update: versi tempatan lebih baharu -> info', r.status === 0 && r.out.includes('[INFO]'), r.out.slice(0, 200));
+  r = runWith(mk('bukan json'));
+  check('check-update: JSON rosak -> gagal dengan mesej mesra', r.status === 2 && r.out.includes('[GAGAL]'), r.out.slice(0, 200));
+  r = runWith('http://127.0.0.1:9/version.json');
+  check('check-update: rangkaian gagal -> kod 2, tiada crash', r.status === 2 && r.out.includes('[GAGAL]'), r.out.slice(0, 200));
+  check('check-update: tidak menulis apa-apa ke rumah palsu', countBz(s.p('.claude', 'skills')) === 0 && !existsSync(s.p('.agents')));
+  const vj = join(SUITE_DIR, 'version.json');
+  if (existsSync(vj)) {
+    const j = JSON.parse(readFileSync(vj, 'utf8'));
+    check('check-update: version.json sepadan SUITE_VERSION pemasang', j.version === ver, `${j.version} vs ${ver}`);
+    if (existsSync(join(SUITE_DIR, 'dist-release'))) check('check-update: version.json zip wujud', !j.zip || existsSync(join(SUITE_DIR, j.zip)), j.zip);
   }
 }
 

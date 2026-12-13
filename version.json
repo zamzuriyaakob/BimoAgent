@@ -1,0 +1,6 @@
+{
+  "version": "v3.4.0",
+  "date": "2026-12-13",
+  "zip": "dist-release/BZ-Bimo-v3.4.0-20261213.zip",
+  "notes": "Pemasang boleh semak kemas kini: node install-bz-bimo.mjs --check-update"
+}
