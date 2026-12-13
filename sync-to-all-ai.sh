@@ -1,4 +1,6 @@
 #!/usr/bin/env bash
+# NOTA: skrip ini ialah mod lama (satu folder setiap IDE). Disyorkan: node skills/install-bz-bimo.mjs
+#       (mod pintar: kesan IDE, tiada skill berganda; guna --list untuk semak pelan).
 set -euo pipefail
 
 # sync-to-all-ai.sh — Pemasang fallback untuk macOS & Linux apabila Node.js belum dipasang.

@@ -7,7 +7,7 @@ Dokumen ini menjadi **satu-satunya rujukan berpusat (*Single Source of Truth*) u
 > 1. **Nyahzip & Buka Folder di AI IDE:** Pastikan folder projek mengandungi `installbimo.md` dan `skills/` (atau salin `skills/` ke dalam folder kerja anda). Jangan buka terus dari preview zip.
 > 2. **Pasang ke semua tool AI (sekali sahaja):**
 >    * **Cara paling mudah (Sifar Terminal — Disyorkan untuk Bukan IT):** Buka folder ini dalam AI IDE anda dan taip: **`Ikut installbimo.md dan pasangkan semua 16 skill & ejen BZ-Bimo ke komputer saya sekarang.`**
->    * **Manual 1 baris (Windows / macOS / Linux):** `node skills/install-bz-bimo.mjs` *(atau fallback Windows: `powershell -ExecutionPolicy Bypass -File .\skills\sync-to-all-ai.ps1`; fallback macOS/Linux: `bash ./skills/sync-to-all-ai.sh`)*.
+>    * **Manual 1 baris (Windows / macOS / Linux):** `node skills/install-bz-bimo.mjs` *(semak pelan dahulu dengan `--list`; atau fallback Windows: `powershell -ExecutionPolicy Bypass -File .\skills\sync-to-all-ai.ps1`; fallback macOS/Linux: `bash ./skills/sync-to-all-ai.sh`)*.
 > 3. **Mulakan di Chat AI:** Buka sesi chat **baharu** (MCode / Claude Code / Cursor / Gemini CLI / Antigravity / OpenCode / Hermes) dan terus panggil:
 >    * **Projek baharu:** **`/bz-bimo-001-start`** (atau taip **`@bz-001-start`**)
 >    * **Sambung projek sedia ada (`outputPRD/`):** **`/bz-bimo-continue`** (atau taip **`@bz-continue`**) — imbas projek sedia ada, semak versi `mp_XXX` terkini, serta *uphold* / *pending work*.
@@ -19,13 +19,14 @@ Dokumen ini menjadi **satu-satunya rujukan berpusat (*Single Source of Truth*) u
 
 | Perubahan | Di mana | Versi |
 | :--- | :--- | :--- |
+| **Pemasang pintar.** Kesan IDE (arahan dalam PATH atau folder), pasang ke folder minimum (`~/.agents/skills` universal + Claude, Antigravity, Hermes), `--list` baca sahaja, `--ide` pilih sendiri, buang salinan BZ-Bimo lama yang berganda. Sokong 10 tool: Claude Code, Cursor, VS Code (Copilot), Antigravity, Gemini CLI, OpenCode, Codex / ChatGPT desktop, MiniMax Code, OpenBot, Hermes. | `install-bz-bimo.mjs`, `tests/run-install-tests.mjs` | pakej v3.3.0 |
 | **Semakan akaun Cloudflare sebelum deploy.** Pra-flight papar akaun `wrangler whoami` semasa dan bandingkan dengan sasaran projek (`outputPRD/<projek>/deploy-target.json`). Pengguna pilih guna akaun semasa atau tukar (`logout` → `login`). Agent boleh bantu pasang Node/Wrangler. | `bz-bimo-006-deploy`, `references/account-switch.md` | 006 v3.2.1 |
 | **Piawaian `guide.md` seragam** untuk builder 004: command PowerShell siap copy-paste, step berlabel ⌨️ TERMINAL / 🖱️ BROWSER, dan Checklist Progress. | `bz-bimo-004-*/references/guide-standard.md` | 004 v3.2.0 |
 | **Tanda progress.** Pengguna boleh lapor "step 1 dan 2 siap" kepada AI, atau tanda `[x]` sendiri dalam `guide.md`. | `bz-bimo-documenter/scripts/guide-progress.mjs` (`status` / `tick` / `untick`) | documenter v1.2.0 |
 | **Semakan `guide-format`** (AMARAN, bukan GAGAL) dalam audit: checklist, blok PowerShell, placeholder yang belum diganti. | `bz-bimo-005-audit` | 005 v3.1.1 |
 | `addmodule` kekalkan `[x]` sedia ada dan tambah step baharu di hujung guide. | `bz-bimo-addmodule` | v2.1.1 |
 
-Ujian regresi: `006-deploy/tests/run-tests.mjs` 15/15 · `documenter/tests/run-guide-tests.mjs` 12/12 · `005-audit/tests/run-tests.mjs` 14/14 (perlu `npm install` untuk `@electric-sql/pglite`).
+Ujian regresi: `tests/run-install-tests.mjs` 42/42 · `006-deploy/tests/run-tests.mjs` 15/15 · `documenter/tests/run-guide-tests.mjs` 12/12 · `005-audit/tests/run-tests.mjs` 14/14 (perlu `npm install` untuk `@electric-sql/pglite`).
 
 ---
 
@@ -115,18 +116,23 @@ Fail dokumentasi penuh setiap kemahiran (asal `README.md`) dan rekod induk kelua
 
 Format skill BZ ikut standard **Agent Skills** (fail `SKILL.md` + YAML frontmatter `name`/`description`), jadi ia boleh digunakan dalam mana-mana tool AI yang ikut standard sama.
 
-| Tool AI | Lokasi Skill | Status |
-| :--- | :--- | :--- |
-| MiniMax Code | `~/.minimax/skills/` | `sync-to-global.ps1` / `sync-to-all-ai.ps1` |
-| Claude Code | `~/.claude/skills/` | `sync-to-all-ai.ps1` |
-| Cursor | `~/.cursor/skills/` | `sync-to-all-ai.ps1` |
-| Gemini CLI | `~/.gemini/skills/` | `sync-to-all-ai.ps1` |
-| Antigravity (App / IDE / CLI) | `~/.gemini/config/skills/` | `install-bz-bimo.mjs` / `sync-to-all-ai.ps1` |
-| OpenCode | `~/.config/opencode/skills/` | `sync-to-all-ai.ps1` |
-| Hermes | `%LOCALAPPDATA%\hermes\skills\` (Windows) / `~/.hermes/skills/` | `install-bz-bimo.mjs` / `sync-to-all-ai.ps1` |
+| Tool AI | Folder skill (mod pintar) | Cara panggil | Cara kesan |
+| :--- | :--- | :--- | :--- |
+| Claude Code | `~/.claude/skills/` | `/bz-bimo-001-start` | `claude` dalam PATH atau `~/.claude` |
+| Cursor | `~/.agents/skills/` | `/` | `cursor` atau `~/.cursor` |
+| VS Code (Copilot) | `~/.agents/skills/` | `/` | `code` atau `~/.vscode` |
+| Antigravity (App / IDE / CLI) | `~/.gemini/config/skills/` | `/` | `agy` atau `~/.gemini/config` |
+| Gemini CLI | `~/.agents/skills/` | aktif automatik (`/skills list`) | `gemini` |
+| OpenCode | `~/.agents/skills/` | `@bz-bimo-001-start` | `opencode` atau `~/.config/opencode` |
+| Codex / ChatGPT desktop | `~/.agents/skills/` | Codex `$nama`; ChatGPT `@` | `codex` atau `~/.codex`; ChatGPT guna `--ide chatgpt` |
+| MiniMax Code | `~/.agents/skills/` (+ ejen `@bz-*`) | `/` | `mcode` atau `~/.minimax-code` |
+| OpenBot | `~/.agents/skills/` | ikut provider (Codex `$nama`) | `openbot` atau folder aplikasi OpenBot |
+| Hermes | `%LOCALAPPDATA%\hermes\skills\` (Windows) / `~/.hermes/skills/` | `/` | `hermes` |
+
+`~/.agents/skills/` ialah folder universal. Hanya folder untuk IDE yang dikesan dipasang. Mod lama (satu folder setiap IDE) masih ada dengan `--legacy-all`. ChatGPT web/mobile tidak boleh guna skill tempatan.
 
 **Cara pasang / kemas kini:**
-- **Universal (Windows / macOS / Linux):** `node skills/install-bz-bimo.mjs` *(atau arahkan AI ikut `installbimo.md` di root pakej; opsyen: `--only-detected`, `--verify`, `--uninstall`)*.
+- **Universal (Windows / macOS / Linux):** `node skills/install-bz-bimo.mjs` *(atau arahkan AI ikut `installbimo.md` di root pakej; opsyen: `--list`, `--ide`, `--legacy-all`, `--verify`, `--uninstall`)*.
 - **Skrip khusus OS:** `powershell -ExecutionPolicy Bypass -File .\skills\sync-to-all-ai.ps1` (Windows) atau `bash ./skills/sync-to-all-ai.sh` (macOS/Linux).
 Skrip-skrip ini menyalin semula semua 16 skill ke setiap target (fail lama dibuang dulu supaya tiada drift) dan mempatch `defaultWorkspaceDir` hanya pada salinan `~/.minimax/agents/` — sumber `skills/agents/` kekal bersih tanpa path mesin tempatan.
 

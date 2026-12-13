@@ -1,11 +1,11 @@
 # 🚀 Panduan Mula Pantas & Pemasangan Automatik BZ-Bimo
 
-**Versi Pakej:** `v3.1.0` | **Tarikh Keluaran:** `2026-11-26`
+**Versi Pakej:** `v3.3.0` | **Tarikh Keluaran:** `2026-12-13`
 
-Selamat datang ke ekosistem **BZ-Bimo** — kit pembinaan aplikasi web perniagaan untuk **7 AI IDE** (**MiniMax Code**, **Claude Code**, **Cursor**, **Gemini CLI**, **Antigravity**, **OpenCode**, dan **Hermes**).
+Selamat datang ke ekosistem **BZ-Bimo** — kit pembinaan aplikasi web perniagaan untuk **AI IDE dan ejen AI di pasaran** (**Claude Code**, **Cursor**, **VS Code (Copilot)**, **Antigravity**, **Gemini CLI**, **OpenCode**, **Codex / ChatGPT desktop**, **MiniMax Code**, **OpenBot**, dan **Hermes**).
 
-* **16 Kemahiran (`/bz-bimo-*`, `/bz-connect-fb`, `/bz-postgres-switcher`):** Dipasang ke kesemua **5 AI IDE**.
-* **16 Ejen Bebas (`@bz-*`):** Dipasang khusus ke `~/.minimax/agents/` untuk pengguna **MiniMax Code** *(IDE lain seperti Claude Code, Cursor, Gemini CLI, Antigravity, OpenCode, dan Hermes menggunakan 16 kemahiran `/bz-*` secara terus)*.
+* **16 Kemahiran (`/bz-bimo-*`, `/bz-connect-fb`, `/bz-postgres-switcher`):** Dipasang secara **pintar** ke IDE yang dikesan pada komputer anda (lihat Lampiran).
+* **16 Ejen Bebas (`@bz-*`):** Dipasang khusus ke `~/.minimax/agents/` untuk pengguna **MiniMax Code** *(IDE lain menggunakan 16 kemahiran secara terus)*.
 
 Fail ini direka supaya anda **tidak perlu menaip arahan terminal secara manual** dan **tiada fail `.bat` / skrip berisiko** yang menyebabkan amaran antivirus atau sekatan Gmail.
 
@@ -30,8 +30,8 @@ Tunggu sehingga AI menjalankan pemasang dan melaporkan **`[BERJAYA] PEMASANGAN B
 ### Langkah 3 — Buka *New Chat* & Mula Membina!
 1. **Wajib buka sesi chat baharu (*New Chat*)** supaya cache lama dikosongkan dan menu `/` atau `@` memuatkan versi terbaharu.
 2. Pilih cara mula:
-   * **Mulakan projek baharu:** taip **`/bz-bimo-001-start`** *(atau **`@bz-001-start`** di MiniMax Code)*
-   * **Sambung projek sedia ada (`outputPRD/`):** taip **`/bz-bimo-continue`** *(atau **`@bz-continue`** di MiniMax Code)*
+   * **Mulakan projek baharu:** panggil skill **`bz-bimo-001-start`** — `/` (Claude Code, Cursor, VS Code, Antigravity, MiniMax Code, Hermes), `@` (OpenCode, ChatGPT desktop) atau `$` (Codex). Pemasang memaparkan cara tepat untuk IDE anda di hujung. *(MiniMax Code juga ada ejen **`@bz-001-start`**)*
+   * **Sambung projek sedia ada (`outputPRD/`):** panggil skill **`bz-bimo-continue`** dengan awalan yang sama seperti di atas. *(MiniMax Code juga ada ejen **`@bz-continue`**)*
 
 > 💡 **Tip Pintas (`Proceed with recommendation`):**
 > Setiap kali AI bertanya soalan sepanjang proses pembinaan projek, soalan akan dipaparkan dalam tulisan besar (`## ❓ ...`) bersama pilihan bernombor dan tanda **`⭐ [RECOMMENDED]`** pada cadangan terbaik.
@@ -55,8 +55,11 @@ Apabila pengguna meminta anda mengikuti `installbimo.md` atau memasang/menyemak/
    node "<SUITE_ROOT>/skills/install-bz-bimo.mjs"
    ```
    * Skrip ini menjalankan pemasangan bersih (*clean flush & replace*), tidak mengubah fail sumber `skills/agents/*/agent.md`, dan **terus menjalankan semakan pasca-pasang (SHA-256 + fail penunjuk + path ejen)** secara automatik.
+   * **Mod lalai (pintar):** pemasang mengesan IDE yang ada (arahan dalam `PATH` atau folder konfigurasi) dan memasang ke **folder minimum** yang IDE itu baca, tanpa salinan berganda. **Jalankan `--list` dahulu, ringkaskan pelannya kepada pengguna, kemudian teruskan pemasangan melainkan pengguna menolak.**
    * **Opsyen tambahan (jika pengguna meminta):**
-     * `--only-detected` — pasang hanya ke AI IDE yang folder induknya sudah wujud pada komputer pengguna.
+     * `--list` — papar IDE yang dikesan dan pelan pemasangan, **tanpa menulis apa-apa**.
+     * `--ide claude,cursor` — pilih IDE sendiri (atau `--ide all`). Nilai sah: `claude`, `cursor`, `vscode`, `antigravity`, `gemini`, `opencode`, `codex`, `chatgpt`, `minimax`, `openbot`, `hermes`.
+     * `--legacy-all` — mod lama: satu folder untuk setiap IDE (lebih banyak salinan).
      * `--verify` — jalankan semakan kesihatan pemasangan sahaja tanpa menyalin semula fail.
      * `--uninstall` — buang bersih semua kemahiran `bz-*`, ejen `~/.minimax/agents/bz-*`, dan `~/.minimax/bz-bimo-root.txt` (tanpa menyentuh kemahiran bukan-`bz-*`).
 
@@ -68,22 +71,34 @@ Apabila pengguna meminta anda mengikuti `installbimo.md` atau memasang/menyemak/
 4. **Sahkan & Laporkan Kepada Pengguna:**
    * Pastikan skrip keluar dengan kod `0` (`[BERJAYA]`).
    * Nyatakan secara ringkas kepada pengguna:
-     * Versi dipasang (**`v3.1.0` — `2026-11-26`**), senarai IDE yang dikesan, pengesahan versi lama `bz-*` telah di-flush, keputusan semakan pasca-pasang (`16 skill` ke 5 IDE + `16 ejen` ke `~/.minimax/agents/`), serta hash SHA-256 ringkasan jika dipaparkan.
-     * Peringatan wajib untuk membuka **sesi chat baharu (*New Chat*)** dan mula dengan **`/bz-bimo-001-start`** (atau **`@bz-001-start`** di MiniMax Code).
+     * Versi dipasang (**`v3.3.0` — `2026-12-13`**), senarai IDE yang dikesan, pengesahan versi lama `bz-*` telah di-flush, keputusan semakan pasca-pasang (`16 skill` ke folder yang dipilih; `16 ejen` ke `~/.minimax/agents/` jika MiniMax Code dikesan), serta hash SHA-256 ringkasan jika dipaparkan.
+     * Peringatan wajib untuk membuka **sesi chat baharu (*New Chat*)** dan mula dengan cara panggil yang dipaparkan pemasang untuk IDE pengguna.
 
 ---
 
 ## 📋 Lampiran Ringkas: Lokasi Yang Ditulis & Cara Nyahpasang
 
-* **Lokasi 16 Kemahiran (`bz-*`):**
-  * MiniMax Code: `~/.minimax/skills/`
-  * Claude Code: `~/.claude/skills/`
-  * Cursor: `~/.cursor/skills/`
-  * Gemini CLI: `~/.gemini/skills/`
-  * Antigravity (App / IDE / CLI): `~/.gemini/config/skills/`
-  * OpenCode: `~/.config/opencode/skills/`
-  * Hermes: `%LOCALAPPDATA%\hermes\skills\` (Windows) atau `~/.hermes/skills/` (macOS/Linux); boleh ditukar dengan pembolehubah `HERMES_HOME`
-* **Cara Panggil:** taip `/bz-bimo-001-start` (projek baharu) atau `/bz-bimo-continue` (sambung projek). Ada IDE guna `/`, ada yang guna `@` untuk pilih skill. Skill dikesan selepas anda buka sesi chat baharu.
+* **Lokasi 16 Kemahiran (`bz-*`) — mod pintar (lalai):**
+
+| Folder | Dibaca oleh |
+| :--- | :--- |
+| `~/.agents/skills/` (universal) | Cursor, VS Code (Copilot), OpenCode, Codex / ChatGPT desktop, MiniMax Code, OpenBot, Gemini CLI |
+| `~/.claude/skills/` | Claude Code |
+| `~/.gemini/config/skills/` | Antigravity (App / IDE / CLI) |
+| `%LOCALAPPDATA%\hermes\skills\` (Windows) atau `~/.hermes/skills/`; tukar dengan `HERMES_HOME` | Hermes |
+
+  Folder dipasang hanya jika IDE berkaitan dikesan. Salinan BZ-Bimo lama di `~/.cursor/skills`, `~/.minimax/skills`, `~/.gemini/skills` dan `~/.config/opencode/skills` dibuang (skill lain anda tidak disentuh) supaya tiada skill berganda. Mod `--legacy-all` memasang semula ke folder lama itu.
+* **Cara Panggil ikut IDE:**
+
+| IDE | Projek baharu | Sambung projek |
+| :--- | :--- | :--- |
+| Claude Code, Cursor, VS Code (Copilot), Antigravity, MiniMax Code, Hermes | `/bz-bimo-001-start` | `/bz-bimo-continue` |
+| OpenCode | `@bz-bimo-001-start` | `@bz-bimo-continue` |
+| ChatGPT desktop | taip `@`, pilih `bz-bimo-001-start` | taip `@`, pilih `bz-bimo-continue` |
+| Codex (OpenBot dengan provider Codex) | `$bz-bimo-001-start` (atau `/skills`) | `$bz-bimo-continue` |
+| Gemini CLI | aktif automatik ikut deskripsi; semak dengan `/skills list` | sama |
+
+  ChatGPT web dan mobile **tidak** boleh guna skill tempatan (hanya ChatGPT desktop dan Codex). Skill dikesan selepas anda buka sesi chat baharu.
 * **Lokasi 16 Ejen Bebas (`@bz-*`, khusus MiniMax Code):** `~/.minimax/agents/bz-*/agent.md`
 * **Fail Penunjuk Root:** `~/.minimax/bz-bimo-root.txt`
 * **Semak Pemasangan:** `node "<SUITE_ROOT>/skills/install-bz-bimo.mjs" --verify`

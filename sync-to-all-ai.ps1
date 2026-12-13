@@ -17,6 +17,9 @@
 #   - OpenCode    : ~\.config\opencode\skills\
 #   - Hermes      : %LOCALAPPDATA%\hermes\skills\ (atau $env:HERMES_HOME\skills)
 #
+# NOTA: skrip ini ialah mod lama (satu folder setiap IDE). Disyorkan: node skills/install-bz-bimo.mjs
+#       (mod pintar: kesan IDE, tiada skill berganda; guna --list untuk semak pelan).
+#
 # Guna:  powershell -ExecutionPolicy Bypass -File .\sync-to-all-ai.ps1
 # Jalankan SELEPAS setiap edit pada skill di folder ini.
 
