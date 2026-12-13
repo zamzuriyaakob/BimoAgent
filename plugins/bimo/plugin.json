@@ -1,0 +1,40 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "bimo",
+  "version": "3.3.0",
+  "description": "Ekosistem BZ-Bimo: 16 kemahiran untuk bina webapp PKS (Bahasa Melayu) - idea, analisis PRD, pilih hos + DB, builder React (Cloudflare Workers + D1, Firebase, PostgreSQL, Google Apps Script), audit output, deploy Cloudflare, dokumentasi versi.",
+  "author": {
+    "name": "zamzuriyaakob",
+    "url": "https://github.com/zamzuriyaakob"
+  },
+  "homepage": "https://github.com/zamzuriyaakob/BimoAgent",
+  "repository": "https://github.com/zamzuriyaakob/BimoAgent",
+  "keywords": [
+    "bz-bimo",
+    "webapp",
+    "pks",
+    "cloudflare",
+    "firebase",
+    "postgresql",
+    "malay",
+    "skills"
+  ],
+  "extensions": {
+    "com.openai": {
+      "requires_local_executor": true,
+      "interface": {
+        "displayName": "BZ-Bimo",
+        "shortDescription": "Bina webapp PKS dari idea hingga deploy",
+        "longDescription": "Ekosistem BZ-Bimo: 16 kemahiran untuk bina webapp PKS (Bahasa Melayu) - idea, analisis PRD, pilih hos + DB, builder React (Cloudflare Workers + D1, Firebase, PostgreSQL, Google Apps Script), audit output, deploy Cloudflare, dokumentasi versi.",
+        "category": "Productivity",
+        "developerName": "zamzuriyaakob",
+        "defaultPrompt": [
+          "Mulakan projek webapp PKS baharu dengan skill bz-bimo-001-start.",
+          "Sambung projek BZ-Bimo yang sedia ada dengan skill bz-bimo-continue.",
+          "Deploy projek ke Cloudflare dengan skill bz-bimo-006-deploy."
+        ],
+        "websiteURL": "https://github.com/zamzuriyaakob/BimoAgent"
+      }
+    }
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "name": "bimo",
+  "version": "3.3.0",
+  "description": "Ekosistem BZ-Bimo: 16 kemahiran untuk bina webapp PKS (Bahasa Melayu) - idea, analisis PRD, pilih hos + DB, builder React (Cloudflare Workers + D1, Firebase, PostgreSQL, Google Apps Script), audit output, deploy Cloudflare, dokumentasi versi.",
+  "author": {
+    "name": "zamzuriyaakob",
+    "url": "https://github.com/zamzuriyaakob"
+  },
+  "homepage": "https://github.com/zamzuriyaakob/BimoAgent",
+  "repository": "https://github.com/zamzuriyaakob/BimoAgent",
+  "keywords": [
+    "bz-bimo",
+    "webapp",
+    "pks",
+    "cloudflare",
+    "firebase",
+    "postgresql",
+    "malay",
+    "skills"
+  ]
+}

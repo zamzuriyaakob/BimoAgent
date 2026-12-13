@@ -76,6 +76,24 @@ Apabila pengguna meminta anda mengikuti `installbimo.md` atau memasang/menyemak/
 
 ---
 
+## 🧩 Claude desktop app & ChatGPT: Pasang Sebagai Plugin
+
+Pemasang di atas menulis ke folder skill, yang dibaca oleh **Claude Code**, **ChatGPT desktop / Codex**, Cursor dan lain-lain. **Claude desktop app** (Chat / Cowork) **tidak** membaca folder itu; ia guna *plugin*. Untuk kes itu repo ini menyediakan plugin **`bimo`** melalui marketplace GitHub `zamzuriyaakob/BimoAgent`.
+
+| Aplikasi | Cara pasang plugin | Status ujian |
+| :--- | :--- | :--- |
+| **Claude desktop app** | Plugins → **Add** → **Add marketplace** → `zamzuriyaakob/BimoAgent` → pasang **bimo** | Ikut dokumentasi Claude; menu app belum diuji |
+| **Claude Code** | `/plugin marketplace add zamzuriyaakob/BimoAgent` kemudian `/plugin install bimo@bz-bimo` | 16 skill dimuatkan dalam sesi sebenar |
+| **Codex / ChatGPT desktop** | `codex plugin marketplace add zamzuriyaakob/BimoAgent` kemudian `codex plugin add bimo@bz-bimo` | Diuji (folder sementara) |
+| **ChatGPT web / mobile** | Hanya melalui admin workspace: Admin Console → Plugins → Add → Import marketplace, URL `https://github.com/zamzuriyaakob/BimoAgent` | Ikut dokumentasi OpenAI; belum diuji |
+
+* **Cara panggil dalam mod plugin:** nama skill diawali nama plugin, contohnya `/bimo:bz-bimo-001-start` di Claude. Pilih daripada menu `/` atau `@`/`$`.
+* **Pilih SATU cara bagi setiap aplikasi: plugin ATAU pemasang.** Jika kedua-duanya dipasang, skill muncul dua kali (contoh Claude Code: `/bz-bimo-001-start` dan `/bimo:bz-bimo-001-start`).
+* **Skrip dalam mod plugin:** setiap skill dalam plugin ada *Nota Mod Plugin* yang memberitahu AI bahawa `skills/<nama>` bermaksud folder adik-beradik skill itu. Dalam ujian dengan workspace kosong (tiada `skills/`), Claude memberi laluan mutlak yang betul ke skrip audit dalam plugin. `outputPRD/` tetap dibuat dalam workspace pengguna.
+* **Untuk penyelenggara:** folder `plugins/bimo/` dan dua fail marketplace (`.claude-plugin/marketplace.json`, `.agents/plugins/marketplace.json`) **dijana** daripada skill. Jangan sunting tangan; selepas sunting skill jalankan `node build-plugin.mjs`, dan `node tests/run-plugin-tests.mjs` mengesahkan ia selari.
+
+---
+
 ## 📋 Lampiran Ringkas: Lokasi Yang Ditulis & Cara Nyahpasang
 
 * **Lokasi 16 Kemahiran (`bz-*`) — mod pintar (lalai):**

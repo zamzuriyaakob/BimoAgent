@@ -19,6 +19,7 @@ Dokumen ini menjadi **satu-satunya rujukan berpusat (*Single Source of Truth*) u
 
 | Perubahan | Di mana | Versi |
 | :--- | :--- | :--- |
+| **Lapisan plugin untuk Claude desktop app dan ChatGPT / Codex.** Plugin `bimo` dijana daripada 16 skill (tiada salinan manual), dengan dua fail marketplace GitHub (`.claude-plugin/marketplace.json` untuk Claude, `.agents/plugins/marketplace.json` untuk Codex / ChatGPT). Setiap skill dalam plugin ada Nota Mod Plugin supaya laluan skrip betul walaupun workspace tiada `skills/`. | `build-plugin.mjs`, `plugins/bimo/`, `tests/run-plugin-tests.mjs` | pakej v3.3.0 |
 | **Pemasang pintar.** Kesan IDE (arahan dalam PATH atau folder), pasang ke folder minimum (`~/.agents/skills` universal + Claude, Antigravity, Hermes), `--list` baca sahaja, `--ide` pilih sendiri, buang salinan BZ-Bimo lama yang berganda. Sokong 10 tool: Claude Code, Cursor, VS Code (Copilot), Antigravity, Gemini CLI, OpenCode, Codex / ChatGPT desktop, MiniMax Code, OpenBot, Hermes. | `install-bz-bimo.mjs`, `tests/run-install-tests.mjs` | pakej v3.3.0 |
 | **Semakan akaun Cloudflare sebelum deploy.** Pra-flight papar akaun `wrangler whoami` semasa dan bandingkan dengan sasaran projek (`outputPRD/<projek>/deploy-target.json`). Pengguna pilih guna akaun semasa atau tukar (`logout` → `login`). Agent boleh bantu pasang Node/Wrangler. | `bz-bimo-006-deploy`, `references/account-switch.md` | 006 v3.2.1 |
 | **Piawaian `guide.md` seragam** untuk builder 004: command PowerShell siap copy-paste, step berlabel ⌨️ TERMINAL / 🖱️ BROWSER, dan Checklist Progress. | `bz-bimo-004-*/references/guide-standard.md` | 004 v3.2.0 |
@@ -26,7 +27,7 @@ Dokumen ini menjadi **satu-satunya rujukan berpusat (*Single Source of Truth*) u
 | **Semakan `guide-format`** (AMARAN, bukan GAGAL) dalam audit: checklist, blok PowerShell, placeholder yang belum diganti. | `bz-bimo-005-audit` | 005 v3.1.1 |
 | `addmodule` kekalkan `[x]` sedia ada dan tambah step baharu di hujung guide. | `bz-bimo-addmodule` | v2.1.1 |
 
-Ujian regresi: `tests/run-install-tests.mjs` 42/42 · `006-deploy/tests/run-tests.mjs` 15/15 · `documenter/tests/run-guide-tests.mjs` 12/12 · `005-audit/tests/run-tests.mjs` 14/14 (perlu `npm install` untuk `@electric-sql/pglite`).
+Ujian regresi: `tests/run-install-tests.mjs` 42/42 · `tests/run-plugin-tests.mjs` 22/22 · `006-deploy/tests/run-tests.mjs` 15/15 · `documenter/tests/run-guide-tests.mjs` 12/12 · `005-audit/tests/run-tests.mjs` 14/14 (perlu `npm install` untuk `@electric-sql/pglite`).
 
 ---
 
@@ -130,6 +131,8 @@ Format skill BZ ikut standard **Agent Skills** (fail `SKILL.md` + YAML frontmatt
 | Hermes | `%LOCALAPPDATA%\hermes\skills\` (Windows) / `~/.hermes/skills/` | `/` | `hermes` |
 
 `~/.agents/skills/` ialah folder universal. Hanya folder untuk IDE yang dikesan dipasang. Mod lama (satu folder setiap IDE) masih ada dengan `--legacy-all`. ChatGPT web/mobile tidak boleh guna skill tempatan.
+
+**Claude desktop app dan ChatGPT:** Claude desktop app tidak membaca folder skill, jadi ia guna **plugin `bimo`** melalui marketplace GitHub repo ini (Plugins → Add → Add marketplace → `zamzuriyaakob/BimoAgent`). ChatGPT desktop / Codex boleh guna pemasang (folder `~/.agents/skills`) atau plugin yang sama. ChatGPT web/mobile hanya melalui import marketplace oleh admin workspace. Langkah penuh dan status ujian: lihat `installbimo.md` bahagian "Claude desktop app & ChatGPT".
 
 **Cara pasang / kemas kini:**
 - **Universal (Windows / macOS / Linux):** `node skills/install-bz-bimo.mjs` *(atau arahkan AI ikut `installbimo.md` di root pakej; opsyen: `--list`, `--ide`, `--legacy-all`, `--verify`, `--uninstall`)*.
@@ -392,6 +395,7 @@ Suite ini ikut format standard **Agent Skills** dan linter `skill-creator/script
    node "$env:USERPROFILE\.minimax\.builtin-skills\skill-creator\scripts\lint-skill.js" skills/<nama-skill>
    ```
 9. **Selepas edit, sync ke 5 tool AI:** `powershell -ExecutionPolicy Bypass -File .\sync-to-all-ai.ps1`, kemudian verify hash padanan.
+10. **Selepas edit skill, jana semula plugin:** `node build-plugin.mjs`, kemudian `node tests/run-plugin-tests.mjs`. Folder `plugins/bimo/` ialah salinan JANAAN untuk Claude desktop app dan ChatGPT / Codex; jangan sunting tangan, dan jangan lupa commit hasilnya bersama perubahan skill.
 
 ## 🤖 Ejen MiniMax Code (Callable Agents)
 

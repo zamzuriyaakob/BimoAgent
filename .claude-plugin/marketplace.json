@@ -1,0 +1,17 @@
+{
+  "name": "bz-bimo",
+  "description": "Marketplace BZ-Bimo: kemahiran untuk bina webapp PKS.",
+  "owner": {
+    "name": "zamzuriyaakob",
+    "url": "https://github.com/zamzuriyaakob"
+  },
+  "plugins": [
+    {
+      "name": "bimo",
+      "source": "./plugins/bimo",
+      "description": "Ekosistem BZ-Bimo: 16 kemahiran untuk bina webapp PKS (Bahasa Melayu) - idea, analisis PRD, pilih hos + DB, builder React (Cloudflare Workers + D1, Firebase, PostgreSQL, Google Apps Script), audit output, deploy Cloudflare, dokumentasi versi.",
+      "version": "3.3.0",
+      "category": "productivity"
+    }
+  ]
+}
