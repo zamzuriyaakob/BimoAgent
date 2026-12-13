@@ -13,7 +13,9 @@
 #   - Claude Code : ~\.claude\skills\
 #   - Cursor      : ~\.cursor\skills\
 #   - Gemini CLI  : ~\.gemini\skills\
+#   - Antigravity : ~\.gemini\config\skills\
 #   - OpenCode    : ~\.config\opencode\skills\
+#   - Hermes      : %LOCALAPPDATA%\hermes\skills\ (atau $env:HERMES_HOME\skills)
 #
 # Guna:  powershell -ExecutionPolicy Bypass -File .\sync-to-all-ai.ps1
 # Jalankan SELEPAS setiap edit pada skill di folder ini.
@@ -42,13 +44,18 @@ $SkillNames = @(
     'bz-postgres-switcher'
 )
 
+# Hermes: ikut HERMES_HOME jika ditetapkan, jika tidak %LOCALAPPDATA%\hermes
+$HermesHome = if ($env:HERMES_HOME) { $env:HERMES_HOME } else { Join-Path $env:LOCALAPPDATA 'hermes' }
+
 # Nama paparan + lokasi skills root setiap tool AI
 $Targets = @(
     @{ Name = 'MiniMax Code'; Path = (Join-Path $Home2 '.minimax\skills') },
     @{ Name = 'Claude Code';  Path = (Join-Path $Home2 '.claude\skills') },
     @{ Name = 'Cursor';       Path = (Join-Path $Home2 '.cursor\skills') },
     @{ Name = 'Gemini CLI';   Path = (Join-Path $Home2 '.gemini\skills') },
-    @{ Name = 'OpenCode';     Path = (Join-Path $Home2 '.config\opencode\skills') }
+    @{ Name = 'Antigravity';  Path = (Join-Path $Home2 '.gemini\config\skills') },
+    @{ Name = 'OpenCode';     Path = (Join-Path $Home2 '.config\opencode\skills') },
+    @{ Name = 'Hermes';       Path = (Join-Path $HermesHome 'skills') }
 )
 
 $failed = $false

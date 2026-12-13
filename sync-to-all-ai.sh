@@ -24,7 +24,9 @@ TARGETS=(
   "Claude Code|$HOME/.claude/skills"
   "Cursor|$HOME/.cursor/skills"
   "Gemini CLI|$HOME/.gemini/skills"
+  "Antigravity|$HOME/.gemini/config/skills"
   "OpenCode|$HOME/.config/opencode/skills"
+  "Hermes|${HERMES_HOME:-$HOME/.hermes}/skills"
 )
 
 is_valid_skill() {

@@ -49,6 +49,8 @@ const allTargets = [
   { name: 'Claude Code', parent: join(HOME, '.claude'), path: join(HOME, '.claude', 'skills') },
   { name: 'Cursor', parent: join(HOME, '.cursor'), path: join(HOME, '.cursor', 'skills') },
   { name: 'Gemini CLI', parent: join(HOME, '.gemini'), path: join(HOME, '.gemini', 'skills') },
+  // Antigravity (App/IDE/CLI): skill global dikongsi di ~/.gemini/config/skills
+  { name: 'Antigravity', parent: join(HOME, '.gemini', 'config'), path: join(HOME, '.gemini', 'config', 'skills') },
   { name: 'OpenCode', parent: join(HOME, '.config', 'opencode'), path: join(HOME, '.config', 'opencode', 'skills') },
   { name: 'Hermes', parent: HERMES_HOME, path: join(HERMES_HOME, 'skills') },
 ];

@@ -8,7 +8,7 @@ Dokumen ini menjadi **satu-satunya rujukan berpusat (*Single Source of Truth*) u
 > 2. **Pasang ke semua tool AI (sekali sahaja):**
 >    * **Cara paling mudah (Sifar Terminal — Disyorkan untuk Bukan IT):** Buka folder ini dalam AI IDE anda dan taip: **`Ikut installbimo.md dan pasangkan semua 16 skill & ejen BZ-Bimo ke komputer saya sekarang.`**
 >    * **Manual 1 baris (Windows / macOS / Linux):** `node skills/install-bz-bimo.mjs` *(atau fallback Windows: `powershell -ExecutionPolicy Bypass -File .\skills\sync-to-all-ai.ps1`; fallback macOS/Linux: `bash ./skills/sync-to-all-ai.sh`)*.
-> 3. **Mulakan di Chat AI:** Buka sesi chat **baharu** (MCode / Claude Code / Cursor / Gemini CLI / OpenCode) dan terus panggil:
+> 3. **Mulakan di Chat AI:** Buka sesi chat **baharu** (MCode / Claude Code / Cursor / Gemini CLI / Antigravity / OpenCode / Hermes) dan terus panggil:
 >    * **Projek baharu:** **`/bz-bimo-001-start`** (atau taip **`@bz-001-start`**)
 >    * **Sambung projek sedia ada (`outputPRD/`):** **`/bz-bimo-continue`** (atau taip **`@bz-continue`**) — imbas projek sedia ada, semak versi `mp_XXX` terkini, serta *uphold* / *pending work*.
 >    * *Tidak perlu hafal langkah seterusnya!* Ejen akan membimbing anda secara automatik dari **Pilih Idea (`001`) ➔ Analisis PRD & Identiti (`002`) ➔ Pilih Hosting & DB (`003`) ➔ Bina Kod (`004`) ➔ Audit (`005`) ➔ Deploy Live (`006` + `mp_001`) ➔ Tambah Modul Baharu (`addmodule` + `mp_002`+ via `documenter`)**. *(Kalau tak pasti apa nak jawab, balas sahaja **`Proceed with recommendation`** untuk pilihan bertanda **`⭐ [RECOMMENDED]`**!)*
@@ -121,7 +121,9 @@ Format skill BZ ikut standard **Agent Skills** (fail `SKILL.md` + YAML frontmatt
 | Claude Code | `~/.claude/skills/` | `sync-to-all-ai.ps1` |
 | Cursor | `~/.cursor/skills/` | `sync-to-all-ai.ps1` |
 | Gemini CLI | `~/.gemini/skills/` | `sync-to-all-ai.ps1` |
+| Antigravity (App / IDE / CLI) | `~/.gemini/config/skills/` | `install-bz-bimo.mjs` / `sync-to-all-ai.ps1` |
 | OpenCode | `~/.config/opencode/skills/` | `sync-to-all-ai.ps1` |
+| Hermes | `%LOCALAPPDATA%\hermes\skills\` (Windows) / `~/.hermes/skills/` | `install-bz-bimo.mjs` / `sync-to-all-ai.ps1` |
 
 **Cara pasang / kemas kini:**
 - **Universal (Windows / macOS / Linux):** `node skills/install-bz-bimo.mjs` *(atau arahkan AI ikut `installbimo.md` di root pakej; opsyen: `--only-detected`, `--verify`, `--uninstall`)*.

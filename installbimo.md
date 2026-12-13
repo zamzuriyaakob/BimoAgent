@@ -2,10 +2,10 @@
 
 **Versi Pakej:** `v3.1.0` | **Tarikh Keluaran:** `2026-11-26`
 
-Selamat datang ke ekosistem **BZ-Bimo** — kit pembinaan aplikasi web perniagaan untuk **5 AI IDE** (**MiniMax Code**, **Claude Code**, **Cursor**, **Gemini CLI**, dan **OpenCode**).
+Selamat datang ke ekosistem **BZ-Bimo** — kit pembinaan aplikasi web perniagaan untuk **7 AI IDE** (**MiniMax Code**, **Claude Code**, **Cursor**, **Gemini CLI**, **Antigravity**, **OpenCode**, dan **Hermes**).
 
 * **16 Kemahiran (`/bz-bimo-*`, `/bz-connect-fb`, `/bz-postgres-switcher`):** Dipasang ke kesemua **5 AI IDE**.
-* **16 Ejen Bebas (`@bz-*`):** Dipasang khusus ke `~/.minimax/agents/` untuk pengguna **MiniMax Code** *(IDE lain seperti Claude Code, Cursor, Gemini CLI, dan OpenCode menggunakan 16 kemahiran `/bz-*` secara terus)*.
+* **16 Ejen Bebas (`@bz-*`):** Dipasang khusus ke `~/.minimax/agents/` untuk pengguna **MiniMax Code** *(IDE lain seperti Claude Code, Cursor, Gemini CLI, Antigravity, OpenCode, dan Hermes menggunakan 16 kemahiran `/bz-*` secara terus)*.
 
 Fail ini direka supaya anda **tidak perlu menaip arahan terminal secara manual** dan **tiada fail `.bat` / skrip berisiko** yang menyebabkan amaran antivirus atau sekatan Gmail.
 
@@ -18,7 +18,7 @@ Fail ini direka supaya anda **tidak perlu menaip arahan terminal secara manual**
 
 ### Langkah 1 — Nyahzip & Buka Folder dalam AI IDE
 1. Pastikan fail `.zip` sudah di-**Extract / Unzip** ke dalam satu folder (contoh: `Documents\BZ-Bimo`). *(Jangan buka terus dari dalam preview `.zip` Windows Explorer.)*
-2. Buka folder tersebut menggunakan AI IDE pilihan anda (**MiniMax Code**, **Claude Code**, **Cursor**, **Gemini CLI**, atau **OpenCode**).
+2. Buka folder tersebut menggunakan AI IDE pilihan anda (**MiniMax Code**, **Claude Code**, **Cursor**, **Gemini CLI**, **Antigravity**, **OpenCode**, atau **Hermes**).
 
 ### Langkah 2 — Minta AI Pasangkan Secara Automatik
 Salin dan tampal ayat di bawah ke dalam ruang chat AI IDE anda:
@@ -80,7 +80,10 @@ Apabila pengguna meminta anda mengikuti `installbimo.md` atau memasang/menyemak/
   * Claude Code: `~/.claude/skills/`
   * Cursor: `~/.cursor/skills/`
   * Gemini CLI: `~/.gemini/skills/`
+  * Antigravity (App / IDE / CLI): `~/.gemini/config/skills/`
   * OpenCode: `~/.config/opencode/skills/`
+  * Hermes: `%LOCALAPPDATA%\hermes\skills\` (Windows) atau `~/.hermes/skills/` (macOS/Linux); boleh ditukar dengan pembolehubah `HERMES_HOME`
+* **Cara Panggil:** taip `/bz-bimo-001-start` (projek baharu) atau `/bz-bimo-continue` (sambung projek). Ada IDE guna `/`, ada yang guna `@` untuk pilih skill. Skill dikesan selepas anda buka sesi chat baharu.
 * **Lokasi 16 Ejen Bebas (`@bz-*`, khusus MiniMax Code):** `~/.minimax/agents/bz-*/agent.md`
 * **Fail Penunjuk Root:** `~/.minimax/bz-bimo-root.txt`
 * **Semak Pemasangan:** `node "<SUITE_ROOT>/skills/install-bz-bimo.mjs" --verify`
