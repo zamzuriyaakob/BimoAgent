@@ -100,6 +100,16 @@ Baca `outputPRD/[nama-projek]/Stack-Choice.md`, `wrangler.toml` atau `wrangler.j
    * **Jika ini deploy pertama projek asal (`v1.0.0`):**
      * Sahkan `SystemFlow.html` asal wujud dan selaras dengan kod akhir dalam `app/` serta `schema.sql`.
 
+### Langkah 2A - Pastikan `DEPLOY-MANUAL.md` Wujud (Untuk Pengguna Yang Deploy Dari Terminal Luar)
+
+Sebahagian pengguna deploy sendiri dari terminal, bukan dari chat. Jana (atau segarkan) fail arahan salin-tampal **sekarang**, tanpa menunggu pengguna minta:
+
+```powershell
+node skills/bz-bimo-documenter/scripts/version-track.mjs deploy-guide outputPRD/[nama-projek]
+```
+
+Serahkan `DEPLOY-MANUAL.md` (pautan `file:///` + `<deliver-assets>`) dan beritahu satu ayat: *"Kalau kau nak deploy sendiri dari terminal, ikut fail ini; kalau mahu aku yang deploy, teruskan di sini."* Selepas deploy sendiri oleh pengguna, jalankan `mark-deployed` (Langkah 8) dengan URL yang pengguna berikan.
+
 ### Langkah 3 - Pilih & Sahkan Akaun Cloudflare
 
 Dijalankan bila `status` ialah `LOGIN_REQUIRED`, `NEEDS_ACCOUNT_CHOICE` atau `ACCOUNT_MISMATCH`. Aliran penuh (termasuk multi-akaun dan token env) ada dalam `references/account-switch.md`.

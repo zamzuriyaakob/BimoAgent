@@ -120,6 +120,8 @@ Setelah semua persoalan bisnes terjawab dan dipersetujui bersama pengguna, agent
 ## 📋 Protokol Penyerahan Akhir (Senarai Fail Boleh Klik)
 
 > [!IMPORTANT]
+> 📄 **Jana `DEPLOY-MANUAL.md` secara automatik (tanpa tunggu pengguna minta deploy):** sebaik sahaja projek siap dibina, jalankan `node skills/bz-bimo-documenter/scripts/deploy-guide.mjs outputPRD/[nama-projek]` dan serahkan `DEPLOY-MANUAL.md` (pautan `file:///` + `<deliver-assets>`) bersama `guide.md`. Fail ini berisi arahan deploy salin-tampal untuk terminal luar chat. Rujuk `bz-bimo-documenter`.
+
 > **Sebaik sahaja semua fail projek selesai dijana atau dikemaskini**, agent **WAJIB** menutup jawapan dengan menyerahkan **SEMUA fail yang berkaitan dengan projek tersebut** dalam **DUA bentuk**: **(a)** pautan boleh klik `file:///` supaya pengguna mudah klik, buka, dan baca terus tanpa perlu mencari di dalam folder; **(b)** blok `<deliver-assets>` dengan <media src="/laluan/absolut/ke/fail" caption="..." /> supaya fail muncul sebagai lampiran sebenar dalam host yang menyokongnya. *(Kalau host tidak menyokong `<deliver-assets>`, bentuk (a) sahaja sudah memadai tanpa mencetak tag XML mentah).*
 
 Senarai akhir mestilah merangkumi:

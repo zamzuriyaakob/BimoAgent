@@ -103,6 +103,8 @@ Simpan semua hasil di bawah folder `outputPRD/[nama-projek]/`:
 > [!IMPORTANT]
 > Setelah semua fail dijana, **WAJIB** menyerahkan setiap fail utama dalam **DUA bentuk** — pautan Markdown `file:///` **dan** blok `<deliver-assets>` dengan <media src="/laluan/absolut/ke/fail" caption="..." /> — bagi (`PRD.md`, `schema.sql`, `app/wrangler.toml`, `app/worker/index.js`, `app/package.json`, `app/.dev.vars.example`, `guide.md`, serta `AppFeatures.md` dan `SystemFlow.html` jika ada). *(Kalau host tidak menyokong `<deliver-assets>`, bentuk pautan Markdown `file:///` sahaja sudah memadai).*
 
+> 📄 **Jana `DEPLOY-MANUAL.md` secara automatik (tanpa tunggu pengguna minta deploy):** sebaik sahaja projek siap dibina, jalankan `node skills/bz-bimo-documenter/scripts/deploy-guide.mjs outputPRD/[nama-projek]` dan serahkan `DEPLOY-MANUAL.md` (pautan `file:///` + `<deliver-assets>`) bersama `guide.md`. Fail ini berisi arahan deploy salin-tampal untuk terminal luar chat. Rujuk `bz-bimo-documenter`.
+
 ---
 
 ## 🪟 Nota Platform Windows (win32)

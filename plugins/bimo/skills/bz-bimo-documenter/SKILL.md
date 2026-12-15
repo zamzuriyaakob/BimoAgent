@@ -77,6 +77,29 @@ node skills/bz-bimo-documenter/scripts/version-track.mjs finalize outputPRD/[nam
 - Mengesahkan `PRD.md` dan `SystemFlow.html` asal **tidak diubah** (`prdUntouched: true`, `origFlowUntouched: true`) serta `SystemFlow_v<versi>_<slug>.html` wujud (`flowFileExists: true`).
 - Menulis seksyen `Rekod Final Modification (Disahkan SHA-256 Tanpa Git)` terus ke dalam `mp_XXX_<slug>.md` (`AUDITED_READY`) dan mengemaskini `currentVersion`.
 
+### 5. Jana `DEPLOY-MANUAL.md` — Arahan Deploy Salin-Tampal (`deploy-guide`)
+```powershell
+node skills/bz-bimo-documenter/scripts/version-track.mjs deploy-guide outputPRD/[nama-projek] [--url <url-live>]
+# atau terus:
+node skills/bz-bimo-documenter/scripts/deploy-guide.mjs outputPRD/[nama-projek]
+```
+- Menulis **`outputPRD/[nama-projek]/DEPLOY-MANUAL.md`**: arahan PowerShell lengkap (alat & akaun, D1/Hyperdrive/Firebase/clasp, skema, secret, build, deploy, verify, rollback) dengan **laluan projek penuh** supaya pengguna boleh salin-tampal dalam **terminal luar** (bukan chat AI) tanpa menunggu AI.
+- Stack dikesan automatik (`cf` D1, `post` PostgreSQL `hyperdrive`/`direct`, `fb` Firebase+Pages, `gas` Apps Script) daripada fail sebenar + `Stack-Choice.md`. Nama Worker, DB dan senarai secret diambil daripada `wrangler.*` dan `.dev.vars.example`. **Tiada nilai rahsia ditulis.**
+- Langkah akhir dalam fail itu ialah `version-track.mjs mark-deployed ... --url <URL>` (laluan penuh) supaya `version.json` dan `mp_XXX` tetap kemas walaupun deploy dibuat di luar chat.
+- Dijana semula **automatik** oleh `finalize` dan `mark-deployed` (versi terkini + URL live). Tidak dikira dalam snapshot SHA-256.
+
+---
+
+## 📄 Protokol Auto-Serah `DEPLOY-MANUAL.md` (WAJIB — Jangan Tunggu Pengguna Minta Deploy)
+
+Ramai pengguna menjalankan deploy dari terminal sendiri, bukan dari chat. Maka AI **mesti** sediakan arahan itu **lebih awal**:
+
+1. **Bila:** sebaik sahaja projek siap dibina (builder `bz-bimo-004-*`), selepas `finalize` setiap `mp_XXX`, selepas `mark-deployed`, dan **setiap kali** skill ini dipanggil terus. Jalankan `deploy-guide` tanpa menunggu pengguna menyebut "deploy".
+2. **Serah:** pautan `file:///` ke `DEPLOY-MANUAL.md` **dan** blok `<deliver-assets>`. Dalam balasan chat, **tampal sekali blok command Langkah 0 hingga deploy** (ringkas) supaya pengguna boleh salin terus tanpa membuka fail.
+3. **Semak sebelum serah:** fail wujud; `Stack` dalam tajuk betul; tiada `<nama-db>` / `<nama-worker>` tertinggal (jika ada, projek belum lengkap — beritahu pengguna apa yang perlu diisi).
+4. **Selepas pengguna deploy sendiri di luar chat:** minta URL live, kemudian jalankan `mark-deployed --url <URL>` sendiri (atau pengguna jalankan command terakhir dalam fail).
+5. **Jangan** deploy sendiri tanpa kelulusan; fail ini hanya menyediakan arahan. Rujuk `bz-bimo-006-deploy` jika pengguna mahu AI yang deploy.
+
 ---
 
 ## 📋 Bila Dipanggil Secara Terus (`/bz-bimo-documenter` / `@bz-documenter`)
@@ -85,7 +108,8 @@ Apabila pengguna memanggil ejen ini secara langsung:
 1. Jalankan `version-track.mjs status outputPRD/[nama-projek]` dan baca `mp_001_initial-deploy.md` serta semua `mp_XXX_*.md` yang wujud.
 2. Paparkan ringkasan status versi (`vX.Y.Z`), senarai *pending items* yang masih terbuka (`- [ ]`), dan status terkini setiap MP.
 3. Jika pengguna mahu menjana/mengemas kini `SystemFlow_v<versi>_<slug>.html` (perbandingan visual *Asal* vs *Baharu*), menutup item pending, atau menyelaraskan `guide.md` dengan kod semasa, laksanakan kemas kini tersebut berpandukan `references/mp-template.md`, kemudian jalankan `version-track.mjs finalize` jika melibatkan fail MP aktif.
-4. **Serahan Fail:** Serahkan fail `mp_XXX_*.md`, `version.json`, atau `SystemFlow_v*.html` yang berkaitan melalui pautan `file:///` **dan** blok `<deliver-assets>` (`<media src="..." caption="..." />`). *(Kalau host tidak menyokong `<deliver-assets>`, pautan `file:///` sahaja sudah memadai).*
+4. **Auto-jana `DEPLOY-MANUAL.md`:** jalankan `version-track.mjs deploy-guide outputPRD/[nama-projek]` dan sertakannya dalam serahan (lihat Protokol Auto-Serah di atas).
+5. **Serahan Fail:** Serahkan fail `mp_XXX_*.md`, `version.json`, `DEPLOY-MANUAL.md`, atau `SystemFlow_v*.html` yang berkaitan melalui pautan `file:///` **dan** blok `<deliver-assets>` (`<media src="..." caption="..." />`). *(Kalau host tidak menyokong `<deliver-assets>`, pautan `file:///` sahaja sudah memadai).*
 
 ---
 
@@ -96,7 +120,9 @@ Apabila pengguna memanggil ejen ini secara langsung:
 | `references/mp-template.md` | Templat penuh `mp_001_initial-deploy.md` & `mp_002_<slug>.md`+ |
 | `scripts/version-track.mjs` | Enjin Zero-Git versi, SHA-256 snapshot & *Final Modification* |
 | `scripts/guide-progress.mjs` | Baca/tanda checklist progress dalam `guide.md` (`status`, `tick`, `untick`; nombor step atau `--key`) |
+| `scripts/deploy-guide.mjs` | Penjana `DEPLOY-MANUAL.md` (arahan deploy salin-tampal ikut stack) |
 | `tests/run-guide-tests.mjs` | Ujian regresi `guide-progress.mjs` |
+| `tests/run-deploy-guide-tests.mjs` | Ujian regresi `deploy-guide.mjs` dan hook `finalize`/`mark-deployed` |
 
 ---
 

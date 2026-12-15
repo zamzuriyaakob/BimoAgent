@@ -22,7 +22,11 @@
  *      - Tulis seksyen "Rekod Final Modification (Disahkan SHA-256)" ke dalam mp_XXX_<slug>.md.
  *      - Tukar status mp_XXX_<slug>.md kepada AUDITED_READY dan naikkan currentVersion dalam version.json.
  *
- *   3) Tandakan Sudah Deploy (Fasa Deploy / bz-bimo-006-deploy):
+ *   3) Jana DEPLOY-MANUAL.md (arahan deploy salin-tampal untuk terminal luar chat):
+ *      node version-track.mjs deploy-guide <folder-projek> [--url <live-url>]
+ *      - Dijana juga SECARA AUTOMATIK oleh finalize dan mark-deployed.
+ *
+ *   4) Tandakan Sudah Deploy (Fasa Deploy / bz-bimo-006-deploy):
  *      node version-track.mjs mark-deployed <folder-projek> [--url <live-url>]
  *      - Kemas kini mp_XXX_<slug>.md terkini dan version.json kepada DEPLOYED_LIVE.
  *
@@ -31,17 +35,19 @@
 import { createHash } from 'node:crypto';
 import { readdirSync, readFileSync, statSync, writeFileSync, existsSync } from 'node:fs';
 import { join, resolve, relative } from 'node:path';
+import { writeDeployManual } from './deploy-guide.mjs';
 
 const args = process.argv.slice(2);
 const cmd = args[0];
 const folderArg = args[1];
 
-if (!cmd || !folderArg || !['init', 'finalize', 'mark-deployed', 'status'].includes(cmd)) {
+if (!cmd || !folderArg || !['init', 'finalize', 'mark-deployed', 'status', 'deploy-guide'].includes(cmd)) {
   console.error('Usage:');
   console.error('  node version-track.mjs init <folder-projek> --type <module|ui> --slug <slug> [--title "<Tajuk>"]');
   console.error('  node version-track.mjs finalize <folder-projek>');
   console.error('  node version-track.mjs mark-deployed <folder-projek> [--url <live-url>]');
   console.error('  node version-track.mjs status <folder-projek>');
+  console.error('  node version-track.mjs deploy-guide <folder-projek> [--url <live-url>]   (jana DEPLOY-MANUAL.md salin-tampal)');
   process.exit(2);
 }
 
@@ -63,6 +69,7 @@ const IGNORE_SNAPSHOT_FILES = (rel) =>
   rel === 'audit-report.md' ||
   rel === 'addmodule-baseline.json' ||
   rel === 'addmodule-spec.json' ||
+  rel === 'DEPLOY-MANUAL.md' ||
   /^mp_\d{3}_.*\.md$/i.test(rel);
 
 function takeSnapshot(rootDir) {
@@ -140,6 +147,10 @@ function sanitizeSlug(raw) {
 }
 
 const verPath = join(ROOT, 'version.json');
+
+function safeDeployManual(url) {
+  try { return writeDeployManual(ROOT, { url }); } catch (e) { return { error: String(e && e.message || e) }; }
+}
 
 function extractAuditPendingItems() {
   const auditJsonPath = join(ROOT, 'audit-report.json');
@@ -267,6 +278,12 @@ if (cmd === 'status') {
     historyCount: (vData.history || []).length,
   }, null, 2));
   process.exit(0);
+}
+
+if (cmd === 'deploy-guide') {
+  const r = safeDeployManual(getOpt('--url', undefined));
+  console.log(JSON.stringify({ ok: !r.error, action: 'DEPLOY_MANUAL', ...r }, null, 2));
+  process.exit(r.error ? 1 : 0);
 }
 
 if (cmd === 'init') {
@@ -475,9 +492,11 @@ if (cmd === 'finalize') {
   });
   vData.activeMp = null;
   writeFileSync(verPath, JSON.stringify(vData, null, 2), 'utf8');
+  const deployManual = safeDeployManual();
 
   console.log(JSON.stringify({
     ok: !prdTouched && !origFlowTouched,
+    deployManual,
     action: 'FINALIZE_MP',
     newVersion: vData.currentVersion,
     mpFile: active.mpFile,
@@ -532,8 +551,10 @@ if (cmd === 'mark-deployed') {
     }
   }
   writeFileSync(verPath, JSON.stringify(vData, null, 2), 'utf8');
+  const deployManual = safeDeployManual(/^https?:/i.test(liveUrl) ? liveUrl : undefined);
   console.log(JSON.stringify({
     ok: true,
+    deployManual,
     action: 'MARK_DEPLOYED',
     currentVersion: vData.currentVersion,
     nextMpSeq: vData.nextMpSeq,
