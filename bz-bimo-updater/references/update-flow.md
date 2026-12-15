@@ -7,7 +7,7 @@ dan membandingkan `version` dengan `SUITE_VERSION` dalam pemasang. Kod keluar: `
 
 Format `version.json`:
 ```json
-{ "version": "v3.4.0", "date": "2026-12-13", "zip": "dist-release/BZ-Bimo-v3.4.0-20261213.zip", "notes": "ringkasan" }
+{ "version": "v3.5.0", "date": "2026-12-15", "zip": "dist-release/BZ-Bimo-v3.5.0-20261215.zip", "notes": "ringkasan" }
 ```
 
 ## Klon Git

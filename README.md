@@ -16,8 +16,8 @@ Dokumen ini menjadi **satu-satunya rujukan berpusat (*Single Source of Truth*) u
 **A1. Muat turun fail zip**
 1. Buka browser biasa (Chrome, Edge atau Safari).
 2. Klik ruang alamat di bahagian atas (tempat orang menaip `google.com`), padam apa yang ada, tampal pautan ini dan tekan **Enter**:
-   `https://github.com/zamzuriyaakob/BimoAgent/raw/main/dist-release/BZ-Bimo-v3.4.0-20261213.zip`
-3. Fail `BZ-Bimo-v3.4.0-20261213.zip` terus turun sendiri (kira-kira 400 KB). Tak perlu klik apa-apa lagi.
+   `https://github.com/zamzuriyaakob/BimoAgent/raw/main/dist-release/BZ-Bimo-v3.5.0-20261215.zip`
+3. Fail `BZ-Bimo-v3.5.0-20261215.zip` terus turun sendiri (kira-kira 400 KB). Tak perlu klik apa-apa lagi.
 4. Fail masuk ke folder **Downloads** (Muat Turun). Di Chrome atau Edge, klik ikon anak panah ke bawah di bahagian atas kanan untuk nampak fail itu.
 
 *Kalau fail tak turun sendiri:* buka `https://github.com/zamzuriyaakob/BimoAgent`, klik folder **dist-release**, klik fail `.zip`, kemudian klik ikon **Download raw file** (anak panah ke bawah) di kanan atas fail.

@@ -10,7 +10,7 @@
       "name": "bimo",
       "source": "./plugins/bimo",
       "description": "Ekosistem BZ-Bimo: 17 kemahiran untuk bina webapp PKS (Bahasa Melayu) - idea, analisis PRD, pilih hos + DB, builder React (Cloudflare Workers + D1, Firebase, PostgreSQL, Google Apps Script), audit output, deploy Cloudflare, dokumentasi versi.",
-      "version": "3.4.0",
+      "version": "3.5.0",
       "category": "productivity"
     }
   ]
