@@ -137,7 +137,7 @@ console.log(`Ujian pemasang BZ-Bimo (${SKILL_COUNT} skill dijangka)\n`);
   check('semua IDE: Antigravity (~/.gemini/config/skills)', countBz(s.p('.gemini', 'config', 'skills')) === SKILL_COUNT);
   check('semua IDE: Hermes', countBz(join(s.hermesHome, 'skills')) === SKILL_COUNT);
   check('semua IDE: tiada folder lama (.cursor/.gemini/skills)', !existsSync(s.p('.cursor', 'skills')) && !existsSync(s.p('.gemini', 'skills')));
-  check('semua IDE: ejen MiniMax dipasang', countBz(s.p('.minimax', 'agents')) === 17);
+  check('semua IDE: ejen MiniMax dipasang', countBz(s.p('.minimax', 'agents')) === SKILL_COUNT);
 }
 
 // 7. Pembersihan salinan lama (tidak sentuh skill lain)

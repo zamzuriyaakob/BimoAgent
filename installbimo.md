@@ -5,7 +5,7 @@
 Selamat datang ke ekosistem **BZ-Bimo** — kit pembinaan aplikasi web perniagaan untuk **AI IDE dan ejen AI di pasaran** (**Claude Code**, **Cursor**, **VS Code (Copilot)**, **Antigravity**, **Gemini CLI**, **OpenCode**, **Codex / ChatGPT desktop**, **MiniMax Code**, **OpenBot**, dan **Hermes**).
 
 * **16 Kemahiran (`/bz-bimo-*`, `/bz-connect-fb`, `/bz-postgres-switcher`):** Dipasang secara **pintar** ke IDE yang dikesan pada komputer anda (lihat Lampiran).
-* **17 Ejen Bebas (`@bz-*`):** Dipasang khusus ke `~/.minimax/agents/` untuk pengguna **MiniMax Code** *(IDE lain menggunakan 16 kemahiran secara terus)*.
+* **18 Ejen Bebas (`@bz-*`):** Dipasang khusus ke `~/.minimax/agents/` untuk pengguna **MiniMax Code** *(IDE lain menggunakan 18 kemahiran secara terus)*.
 
 Fail ini direka supaya anda **tidak perlu menaip arahan terminal secara manual** dan **tiada fail `.bat` / skrip berisiko** yang menyebabkan amaran antivirus atau sekatan Gmail.
 
@@ -37,6 +37,7 @@ Tunggu sehingga AI menjalankan pemasang dan melaporkan **`[BERJAYA] PEMASANGAN B
    * **Mulakan projek baharu:** panggil skill **`bz-bimo-001-start`** — `/` (Claude Code, Cursor, VS Code, Antigravity, MiniMax Code, Hermes), `@` (OpenCode, ChatGPT desktop) atau `$` (Codex). Pemasang memaparkan cara tepat untuk IDE anda di hujung. *(MiniMax Code juga ada ejen **`@bz-001-start`**)*
    * **Sambung projek sedia ada (`outputPRD/`):** panggil skill **`bz-bimo-continue`** dengan awalan yang sama seperti di atas. *(MiniMax Code juga ada ejen **`@bz-continue`**)*
    * **Semak / kemas kini BZ-Bimo:** panggil skill **`bz-bimo-updater`** *(MiniMax Code: ejen **`@bz-updater`**)*, atau terus jalankan `node install-bz-bimo.mjs --check-update`.
+   * **Tanya apa-apa tentang BZ-Bimo:** panggil skill **`bz-bimo-ask`** *(MiniMax Code: ejen **`@bz-ask`**)*, contoh: `$bz-bimo-ask aku nak tahu bz-bimo continue buat apa`.
 
 > 💡 **Tip Pintas (`Proceed with recommendation`):**
 > Setiap kali AI bertanya soalan sepanjang proses pembinaan projek, soalan akan dipaparkan dalam tulisan besar (`## ❓ ...`) bersama pilihan bernombor dan tanda **`⭐ [RECOMMENDED]`** pada cadangan terbaik.
@@ -89,7 +90,7 @@ Pemasang di atas menulis ke folder skill, yang dibaca oleh **Claude Code**, **Ch
 | Aplikasi | Cara pasang plugin | Status ujian |
 | :--- | :--- | :--- |
 | **Claude desktop app** | Plugins → **Add** → **Add marketplace** → `zamzuriyaakob/BimoAgent` → pasang **bimo** | Ikut dokumentasi Claude; menu app belum diuji |
-| **Claude Code** | `/plugin marketplace add zamzuriyaakob/BimoAgent` kemudian `/plugin install bimo@bz-bimo` | 17 skill dimuatkan dalam sesi sebenar |
+| **Claude Code** | `/plugin marketplace add zamzuriyaakob/BimoAgent` kemudian `/plugin install bimo@bz-bimo` | 18 skill dimuatkan dalam sesi sebenar |
 | **Codex / ChatGPT desktop** | `codex plugin marketplace add zamzuriyaakob/BimoAgent` kemudian `codex plugin add bimo@bz-bimo` | Diuji (folder sementara) |
 | **ChatGPT web / mobile** | Hanya melalui admin workspace: Admin Console → Plugins → Add → Import marketplace, URL `https://github.com/zamzuriyaakob/BimoAgent` | Ikut dokumentasi OpenAI; belum diuji |
 
@@ -123,7 +124,7 @@ Pemasang di atas menulis ke folder skill, yang dibaca oleh **Claude Code**, **Ch
 | Gemini CLI | aktif automatik ikut deskripsi; semak dengan `/skills list` | sama |
 
   ChatGPT web dan mobile **tidak** boleh guna skill tempatan (hanya ChatGPT desktop dan Codex). Skill dikesan selepas anda buka sesi chat baharu.
-* **Lokasi 17 Ejen Bebas (`@bz-*`, khusus MiniMax Code):** `~/.minimax/agents/bz-*/agent.md`
+* **Lokasi 18 Ejen Bebas (`@bz-*`, khusus MiniMax Code):** `~/.minimax/agents/bz-*/agent.md`
 * **Fail Penunjuk Root:** `~/.minimax/bz-bimo-root.txt`
 * **Semak Pemasangan:** `node "<INSTALLER_DIR>/install-bz-bimo.mjs" --verify`
 * **Nyahpasang Penuh:** `node "<INSTALLER_DIR>/install-bz-bimo.mjs" --uninstall` *(atau minta AI: `"Ikut installbimo.md dan nyahpasang BZ-Bimo"`)*

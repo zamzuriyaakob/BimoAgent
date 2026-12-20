@@ -1,6 +1,6 @@
 # Direktori Ejen & Kemahiran (`skills/`) — Ekosistem BZ-Bimo
 
-Dokumen ini menjadi **satu-satunya rujukan berpusat (*Single Source of Truth*) untuk semua pengguna, pelajar, pemilik perniagaan, dan AI Agent** bagi mengenal pasti cara mula, peranan, aliran serahan (*handoff*), input, serta output wajib bagi kesemua **17 kemahiran (*skill*) dan ejen** dalam **3 Fasa Utama BZ-Bimo** (Fasa 1: Meta/Pengurus Keluarga `bz-bimo-manage-agent`, Fasa 2: Pelaksanaan `001`–`006` + Sokongan/Evolusi, Fasa 3: Rekod & Versi `bz-bimo-documenter`).
+Dokumen ini menjadi **satu-satunya rujukan berpusat (*Single Source of Truth*) untuk semua pengguna, pelajar, pemilik perniagaan, dan AI Agent** bagi mengenal pasti cara mula, peranan, aliran serahan (*handoff*), input, serta output wajib bagi kesemua **18 kemahiran (*skill*) dan ejen** dalam **3 Fasa Utama BZ-Bimo** (Fasa 1: Meta/Pengurus Keluarga `bz-bimo-manage-agent`, Fasa 2: Pelaksanaan `001`–`006` + Sokongan/Evolusi, Fasa 3: Rekod & Versi `bz-bimo-documenter`).
 
 ## 📥 Belum Ada Pakej? Muat Turun Dahulu (Langkah demi Langkah)
 
@@ -56,7 +56,7 @@ Selepas A4 selesai, skill dipasang secara global, jadi folder `BZ-Bimo` tak perl
 > 0. **Sediakan dahulu (sekali sahaja):** Node.js LTS (`node --version`), akaun Cloudflare (untuk deploy) dan pakej BZ-Bimo. Repo ini **awam**, jadi tiada akaun GitHub diperlukan. Belum pernah muat turun? Ikut bahagian **📥 Belum Ada Pakej?** di atas.
 > 1. **Nyahzip & Buka Folder di AI IDE:** Buka folder yang mengandungi `installbimo.md` (zip: folder `BZ-Bimo`; klon repo: folder hasil klon). Jangan buka terus dari preview zip.
 > 2. **Pasang ke semua tool AI (sekali sahaja):**
->    * **Cara paling mudah (Sifar Terminal — Disyorkan untuk Bukan IT):** Buka folder ini dalam AI IDE anda dan taip: **`Ikut installbimo.md dan pasangkan semua 17 skill & ejen BZ-Bimo ke komputer saya sekarang.`**
+>    * **Cara paling mudah (Sifar Terminal — Disyorkan untuk Bukan IT):** Buka folder ini dalam AI IDE anda dan taip: **`Ikut installbimo.md dan pasangkan semua 18 skill & ejen BZ-Bimo ke komputer saya sekarang.`**
 >    * **Manual 1 baris (Windows / macOS / Linux):** `node skills/install-bz-bimo.mjs` *(dalam klon repo: `node install-bz-bimo.mjs`; semak pelan dahulu dengan `--list`; atau fallback Windows: `powershell -ExecutionPolicy Bypass -File .\skills\sync-to-all-ai.ps1`; fallback macOS/Linux: `bash ./skills/sync-to-all-ai.sh`)*.
 > 3. **Mulakan di Chat AI:** Buat folder projek kosong yang berasingan (contoh `Documents\Projek-Saya`), buka folder itu dalam AI IDE, kemudian buka sesi chat **baharu** (MCode / Claude Code / Cursor / Gemini CLI / Antigravity / OpenCode / Hermes) dan terus panggil:
 >    * **Projek baharu:** **`/bz-bimo-001-start`** (atau taip **`@bz-001-start`**)
@@ -82,7 +82,7 @@ Ujian regresi: `tests/run-install-tests.mjs` 42/42 · `tests/run-plugin-tests.mj
 
 ---
 
-## 🗺️ Gambaran Keseluruhan Aliran Kerja (3 Fasa — 17 Ejen)
+## 🗺️ Gambaran Keseluruhan Aliran Kerja (3 Fasa — 18 Ejen)
 
 ```mermaid
 flowchart LR
@@ -113,7 +113,7 @@ flowchart LR
 
 ---
 
-## 📋 Jadual Ringkas Direktori Kemahiran (17 Kemahiran)
+## 📋 Jadual Ringkas Direktori Kemahiran (18 Kemahiran)
 
 | Skill | Fasa | Peranan Utama Ejen | Stack / Fokus | Output Utama (`outputPRD/[nama-projek]/`) |
 | :--- | :--- | :--- | :--- | :--- |
@@ -133,6 +133,7 @@ flowchart LR
 | **`bz-postgres-switcher`** | Fasa 2 (Helper) | Arkitek Pangkalan Data & Penasihat Switcher DB | Audit setup Postgres sedia ada, reka modul switcher (local ⇄ cloud), spec borang admin, prosedur transfer | `DBSwitcher-Audit.md`, `DBSwitcher-Design.md`, `DBSwitcher-AdminForm.md`, `DBSwitcher-TransferPlan.md` |
 | **`bz-bimo-documenter`** | **Fasa 3 (Dokumen)** | Penjaga Versi Zero-Git & Master Progress Ledger | Sistem versi Tanpa-Git (`version-track.mjs`), `mp_001` & `mp_002+`, *pending items*, SHA-256 *Final Modification*, `SystemFlow_v*`, kemas kini `guide.md` & checklist (`guide-progress.mjs`) | `version.json`, `mp_001_initial-deploy.md`, `mp_002_[slug].md`+, `SystemFlow_v[versi]_[slug].html` |
 | **`bz-bimo-updater`** | Fasa 2 (Sokongan) | Penyemak & Pemandu Kemas Kini BZ-Bimo | Semak versi terbaharu (`--check-update`), bentang apa yang baharu, pandu `git pull`/zip baharu selepas pengguna setuju, jalankan pemasang + `--verify` |
+| **`bz-bimo-ask`** | Fasa 2 (Sokongan) | Meja Pertanyaan Ekosistem BZ-Bimo (Baca Sahaja) | Jawab apa-apa soalan tentang skill BZ-Bimo (buat apa, beza, siapa nak panggil, aliran, versi/MP) dengan membaca terus fail skill yang dipasang (`catalog.mjs`); tiada salinan spesifikasi | Jawapan + rujukan `fail:baris` + cadangan ejen pemilik |
 | **`bz-bimo-manage-agent`** | **Fasa 1 (Meta)** | Pengurus Keluarga, Audit/Tune & Pukal | Lahir ejen baharu, audit/tune ejen sedia ada jaga rantaian `agentbimo.md`, operasi pukal & jejak Tarikh Lahir/Kemaskini (`family-check.mjs`) | Folder skill + `agent.md` + `docs/*/README.md` (`Lifecycle`) + sync 5 platform |
 
 ---
@@ -162,6 +163,7 @@ Fail dokumentasi penuh setiap kemahiran (asal `README.md`) dan rekod induk kelua
 | `bz-bimo-manage-agent` | [docs/bz-bimo-manage-agent/README.md](./docs/bz-bimo-manage-agent/README.md) |
 | `bz-connect-fb` | [docs/bz-connect-fb/README.md](./docs/bz-connect-fb/README.md) |
 | `bz-bimo-updater` | [docs/bz-bimo-updater/README.md](./docs/bz-bimo-updater/README.md) |
+| `bz-bimo-ask` | [docs/bz-bimo-ask/README.md](./docs/bz-bimo-ask/README.md) |
 | `bz-postgres-switcher` | [docs/bz-postgres-switcher/README.md](./docs/bz-postgres-switcher/README.md) |
 
 ---
@@ -190,7 +192,7 @@ Format skill BZ ikut standard **Agent Skills** (fail `SKILL.md` + YAML frontmatt
 **Cara pasang / kemas kini:**
 - **Universal (Windows / macOS / Linux):** `node skills/install-bz-bimo.mjs` *(dalam klon repo: `node install-bz-bimo.mjs`; atau arahkan AI ikut `installbimo.md` di root pakej; opsyen: `--list`, `--ide`, `--legacy-all`, `--verify`, `--uninstall`, `--check-update`)*. Nak tahu ada versi baharu atau tak: `node install-bz-bimo.mjs --check-update` (baca sahaja, tiada apa dipasang).
 - **Skrip khusus OS:** `powershell -ExecutionPolicy Bypass -File .\skills\sync-to-all-ai.ps1` (Windows) atau `bash ./skills/sync-to-all-ai.sh` (macOS/Linux).
-Skrip-skrip ini menyalin semula semua 17 skill ke setiap target (fail lama dibuang dulu supaya tiada drift) dan mempatch `defaultWorkspaceDir` hanya pada salinan `~/.minimax/agents/` — sumber `skills/agents/` kekal bersih tanpa path mesin tempatan.
+Skrip-skrip ini menyalin semula semua 18 skill ke setiap target (fail lama dibuang dulu supaya tiada drift) dan mempatch `defaultWorkspaceDir` hanya pada salinan `~/.minimax/agents/` — sumber `skills/agents/` kekal bersih tanpa path mesin tempatan.
 
 Skill `bz-bimo-*` membaca `outputPRD/[nama-projek]/AppFeatures.md` dan `Branding.md` relatif kepada folder kerja (workspace). Bila guna tool AI lain, buka workspace pada **folder root yang mengandungi `skills/` dan `outputPRD/`** supaya laluan itu resolve dengan betul. Lokasi ini sengaja tidak di-hardcode — suite ini boleh dipindah ke mana-mana folder (lihat bahagian *Pindah ke Folder Baru*).
 
@@ -425,6 +427,14 @@ Setiap skill yang menjana fail sudah ada klausa ini. `bz-bimo-003-dispatch` pun 
   2. Membentangkan apa yang baharu daripada sumber sebenar (`notes`, `git log HEAD..origin/main`).
   3. Selepas pengguna setuju sahaja: `git pull --ff-only` atau panduan zip baharu (sahkan SHA-256), jalankan pemasang, kemudian `--verify`.
 
+### 18. `bz-bimo-ask` (Fasa 2 — Meja Pertanyaan Ekosistem BZ-Bimo)
+* **Fail Rujukan:** [SKILL.md](./bz-bimo-ask/SKILL.md)
+* **Bila Digunakan:** Apabila pengguna bertanya tentang BZ-Bimo itu sendiri, contohnya *"$bz-bimo-ask aku nak tahu bz-bimo continue buat apa"*, beza dua skill, atau siapa perlu dipanggil.
+* **Tanggungjawab AI:**
+  1. Menjalankan `scripts/catalog.mjs show|find|list` (baca sahaja) untuk membaca terus skill yang dipasang.
+  2. Membaca bahagian `SKILL.md` atau skrip sebenar bila soalan teknikal, dan memetik `fail:baris`.
+  3. Menjawab dalam format tetap (ringkasan, bila guna, apa ia buat, hasil, jangan guna untuk, cara panggil, sumber) tanpa mengubah apa-apa fail.
+
 ---
 
 ## 📐 Peraturan Bersama Semua Ejen (Wajib Dipatuhi)
@@ -482,6 +492,7 @@ Setiap kemahiran di atas kini **juga** wujud sebagai ejen MiniMax Code yang bole
 | Helper | `bz-connect-fb` | `bz-connect-fb` | BZ Connect Firebase | `<folder-root>` |
 | Helper | `bz-postgres-switcher` | `bz-switcher` | BZ Postgres Switcher | `<folder-root>` |
 | Sokongan | `bz-bimo-updater` | `bz-updater` | BZ Bimo Updater | `<folder-root>` |
+| Sokongan | `bz-bimo-ask` | `bz-ask` | BZ Bimo Ask | `<folder-root>` |
 | Fasa 3 | `bz-bimo-documenter` | `bz-documenter` | BZ Bimo Documenter | `<folder-root>` |
 
 **Cara guna:**
@@ -500,8 +511,8 @@ Suite ini **tidak terikat pada satu lokasi**. Untuk mula guna dalam folder proje
 
 | Item | Wajib? | Keterangan |
 | :--- | :--- | :--- |
-| `skills/` | **YA** | Satu-satunya item wajib. Mengandungi 17 skill + `docs/` (termasuk `docs/agentbimo.md`) + `agents/` (template ejen) + skrip sync. |
-| `skills/agents/` | **YA** | Template `agent.md` untuk 17 ejen MiniMax Code - **sumber kebenaran** ejen. Sync script pasang ke `~/.minimax/agents/bz-*/agent.md` secara automatik. |
+| `skills/` | **YA** | Satu-satunya item wajib. Mengandungi 18 skill + `docs/` (termasuk `docs/agentbimo.md`) + `agents/` (template ejen) + skrip sync. |
+| `skills/agents/` | **YA** | Template `agent.md` untuk 18 ejen MiniMax Code - **sumber kebenaran** ejen. Sync script pasang ke `~/.minimax/agents/bz-*/agent.md` secara automatik. |
 | `~/.minimax/bz-bimo-root.txt` | Auto | Fail penunjuk yang mengisytiharkan folder root suite. Dihasilkan automatik oleh `sync-to-all-ai.ps1` - tak perlu copy, dijana semula bila sync dijalankan. |
 | `outputPRD/` | Tidak | Boilerplate. Skill akan bina semula bila projek pertama bermula. |
 | `.eval-verdicts/` | Tidak | Rekod verdict audit lama. Berguna sebagai sejarah, bukan untuk fungsi. |
@@ -515,12 +526,12 @@ Suite ini **tidak terikat pada satu lokasi**. Untuk mula guna dalam folder proje
    ```powershell
    powershell -ExecutionPolicy Bypass -File .\skills\sync-to-all-ai.ps1
    ```
-3. **Ejen global** (17 fail `agent.md`) - **sudah portable, jangan edit manual**:
+3. **Ejen global** (18 fail `agent.md`) - **sudah portable, jangan edit manual**:
    - **Sumber kebenaran: `skills/agents/<nama-ejen>/agent.md`** (ikut dalam folder yang di-copy).
    - Setiap `agent.md` guna blok `## PATH RESOLUTION` - `SKILL_DIR` / `SKILLS_ROOT` / `ROOT` / `OUTPUT` di-resolve dari folder kerja sesi, bukan path hardcode.
    - `sync-to-all-ai.ps1` patch automatik 3 benda: (a) fail penunjuk `~/.minimax/bz-bimo-root.txt`, (b) baris `defaultWorkspaceDir` dalam template, (c) salin template ke `~/.minimax/agents/<nama-ejen>/agent.md`.
    - Kesimpulan: **jalankan sync dari folder baharu -> skill + ejen ikut sekali**.
 4. **Buka sesi MCode BARU** — senarai skill di-cache per sesi.
-5. **Semak** dengan `lint-skill.js` (17/17) dan jalankan ujian: `node skills/bz-bimo-005-audit/tests/run-tests.mjs` (14/14, perlu `npm install` untuk pglite), `node skills/bz-bimo-006-deploy/tests/run-tests.mjs` (15/15), `node skills/bz-bimo-documenter/tests/run-guide-tests.mjs` (12/12).
+5. **Semak** dengan `lint-skill.js` (18/18) dan jalankan ujian: `node skills/bz-bimo-005-audit/tests/run-tests.mjs` (14/14, perlu `npm install` untuk pglite), `node skills/bz-bimo-006-deploy/tests/run-tests.mjs` (15/15), `node skills/bz-bimo-documenter/tests/run-guide-tests.mjs` (12/12).
 
 > **Nota:** `skills/README.md` dan `skills/docs/` **tidak** disalin ke platform global — skrip sync hanya menyalin 16 folder skill. Ia tetap perlu ikut di-copy sebagai dokumentasi rujukan.
