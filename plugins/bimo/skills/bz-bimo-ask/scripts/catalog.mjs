@@ -21,6 +21,7 @@
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { basename, dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { homedir } from 'node:os';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const SKILL_NAME = 'bz-bimo-ask';
@@ -31,11 +32,14 @@ const lsFiles = (p) => (isDir(p) ? readdirSync(p, { withFileTypes: true }).filte
 
 /** Cari folder yang mengandungi folder-folder skill bz-* (repo, zip skills/, atau ~/.claude/skills). */
 export function findSkillsRoot(explicit) {
-  const cands = explicit ? [resolve(explicit)] : [resolve(HERE, '..', '..'), resolve(process.cwd(), 'skills'), process.cwd()];
-  for (const c of cands) {
-    if (isDir(c) && readdirSync(c).some((n) => n.startsWith('bz-') && existsSync(join(c, n, 'SKILL.md')))) return c;
-  }
-  return null;
+  const count = (c) => (isDir(c) ? readdirSync(c).filter((n) => n.startsWith('bz-') && existsSync(join(c, n, 'SKILL.md'))).length : 0);
+  if (explicit) return count(resolve(explicit)) ? resolve(explicit) : null;
+  // Pilih folder yang paling lengkap: salinan dalam folder ejen (cth. OpenBot) mungkin hanya ada skill ini sahaja.
+  const cands = [resolve(HERE, '..', '..'), resolve(process.cwd(), 'skills'), process.cwd(),
+    join(homedir(), '.agents', 'skills'), join(homedir(), '.claude', 'skills')];
+  let best = null, bestN = 0;
+  for (const c of cands) { const n = count(c); if (n > bestN) { best = c; bestN = n; } }
+  return best;
 }
 
 /** Hurai frontmatter YAML ringkas (name + description, termasuk blok `>-` / `|`). */
