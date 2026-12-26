@@ -34,8 +34,8 @@ import { basename, delimiter, dirname, join, relative, resolve } from 'node:path
 import { homedir, platform } from 'node:os';
 import { fileURLToPath } from 'node:url';
 
-const SUITE_VERSION = 'v3.5.0';
-const SUITE_DATE = '2026-12-15';
+const SUITE_VERSION = 'v3.6.0';
+const SUITE_DATE = '2026-12-26';
 const HERE = dirname(fileURLToPath(import.meta.url));
 const SKILLS_DIR = resolve(HERE);
 const SUITE_ROOT = dirname(SKILLS_DIR);

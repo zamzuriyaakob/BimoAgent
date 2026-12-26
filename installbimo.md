@@ -1,6 +1,6 @@
 # 🚀 Panduan Mula Pantas & Pemasangan Automatik BZ-Bimo
 
-**Versi Pakej:** `v3.5.0` | **Tarikh Keluaran:** `2026-12-15`
+**Versi Pakej:** `v3.6.0` | **Tarikh Keluaran:** `2026-12-26`
 
 Selamat datang ke ekosistem **BZ-Bimo** — kit pembinaan aplikasi web perniagaan untuk **AI IDE dan ejen AI di pasaran** (**Claude Code**, **Cursor**, **VS Code (Copilot)**, **Antigravity**, **Gemini CLI**, **OpenCode**, **Codex / ChatGPT desktop**, **MiniMax Code**, **OpenBot**, dan **Hermes**).
 
@@ -16,7 +16,7 @@ Fail ini direka supaya anda **tidak perlu menaip arahan terminal secara manual**
 
 ## 👋 Untuk Pengguna Kali Pertama (3 Langkah Sahaja)
 
-> 📥 **Belum ada zip?** Muat turun dari `https://github.com/zamzuriyaakob/BimoAgent/raw/main/dist-release/BZ-Bimo-v3.5.0-20261215.zip` (tampal dalam browser, fail terus turun). Langkah penuh untuk pengguna baharu ada dalam `README.md` (bahagian **📥 Belum Ada Pakej?**), atau guna `git clone https://github.com/zamzuriyaakob/BimoAgent`.
+> 📥 **Belum ada zip?** Muat turun dari `https://github.com/zamzuriyaakob/BimoAgent/raw/main/dist-release/BZ-Bimo-v3.6.0-20261226.zip` (tampal dalam browser, fail terus turun). Langkah penuh untuk pengguna baharu ada dalam `README.md` (bahagian **📥 Belum Ada Pakej?**), atau guna `git clone https://github.com/zamzuriyaakob/BimoAgent`.
 
 ### Langkah 1 — Nyahzip & Buka Folder dalam AI IDE
 1. Pastikan fail `.zip` sudah di-**Extract / Unzip** ke dalam satu folder (contoh: `Documents\BZ-Bimo`). *(Jangan buka terus dari dalam preview `.zip` Windows Explorer.)*
@@ -78,7 +78,7 @@ Apabila pengguna meminta anda mengikuti `installbimo.md` atau memasang/menyemak/
 4. **Sahkan & Laporkan Kepada Pengguna:**
    * Pastikan skrip keluar dengan kod `0` (`[BERJAYA]`).
    * Nyatakan secara ringkas kepada pengguna:
-     * Versi dipasang (**`v3.5.0` — `2026-12-15`**), senarai IDE yang dikesan, pengesahan versi lama `bz-*` telah di-flush, keputusan semakan pasca-pasang (`16 skill` ke folder yang dipilih; `16 ejen` ke `~/.minimax/agents/` jika MiniMax Code dikesan), serta hash SHA-256 ringkasan jika dipaparkan.
+     * Versi dipasang (**`v3.6.0` — `2026-12-26`**), senarai IDE yang dikesan, pengesahan versi lama `bz-*` telah di-flush, keputusan semakan pasca-pasang (`16 skill` ke folder yang dipilih; `16 ejen` ke `~/.minimax/agents/` jika MiniMax Code dikesan), serta hash SHA-256 ringkasan jika dipaparkan.
      * Peringatan wajib untuk membuka **sesi chat baharu (*New Chat*)** dan mula dengan cara panggil yang dipaparkan pemasang untuk IDE pengguna.
 
 ---

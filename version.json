@@ -1,6 +1,6 @@
 {
-  "version": "v3.5.0",
-  "date": "2026-12-15",
-  "zip": "dist-release/BZ-Bimo-v3.5.0-20261215.zip",
-  "notes": "Pemasang boleh semak kemas kini: node install-bz-bimo.mjs --check-update"
+  "version": "v3.6.0",
+  "date": "2026-12-26",
+  "zip": "dist-release/BZ-Bimo-v3.6.0-20261226.zip",
+  "notes": "Tambah bz-bimo-ask (meja pertanyaan) dan 002-analysis tanya lokasi folder projek"
 }
