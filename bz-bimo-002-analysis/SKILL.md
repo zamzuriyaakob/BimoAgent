@@ -81,7 +81,14 @@ Apabila menerima input jenis sistem (daripada `bz-bimo-001-start` atau ditaip se
      * **Saya ada laman web syarikat — ekstrak identiti jenama automatik** — pengguna beri URL; ejen ekstrak nama, tagline, alamat, telefon, e-mel, warna & logo, kemudian sahkan dengan pengguna *(Letak di posisi pertama & tandakan `recommended: true`.)*
      * **Saya ada aset jenama — sediakan form untuk saya isi (logo, warna korporat, maklumat syarikat)** — pengguna muat naik fail logo sendiri.
      * **Tiada aset jenama — AI pilih tema neutral** — pengguna isi maklumat syarikat basic (nama, alamat, telefon) sahaja; logo akan digantikan monogram teks.
-4. Tunggu pengesahan pengguna sebelum melangkah ke Langkah 2.
+4. **Lokasi Folder Projek (satu soalan, gabung dalam giliran yang sama):** beritahu pengguna folder mana akan dicipta menggunakan slug yang dipilih, dan minta persetujuan atau tukar. Jangan hardcode laluan mana-mana komputer; guna folder kerja semasa (`W`) + slug.
+   * **`outputPRD/[slug]/` sudah wujud:** JANGAN tanya. Terus guna (prinsip "Jangan Tanya Semula").
+   * **Keadaan A - folder semasa ialah folder projek** (ada `package.json`, `.git` atau `outputPRD/`, atau folder baru yang kosong): cadangkan `[folder semasa]/outputPRD/[slug]/`.
+   * **Keadaan B - folder semasa bukan folder projek** (folder dalaman agen, folder rumah, atau penuh fail tak berkaitan) **atau tak pasti**: cadangkan folder baharu `[folder semasa]/[slug]/` dengan `outputPRD/[slug]/` di dalamnya. Jangan tulis ke tempat yang bercampur dengan fail lain.
+   * Pilihan (maksimum 3): ⭐ **Guna cadangan** (`recommended: true`) / **Guna folder lain** (pengguna taip laluan, boleh folder yang sudah dicipta) / **Cipta sub-folder di folder semasa**.
+   * Folder yang sudah berisi fail tak berkaitan: jangan timpa; cadangkan sub-folder.
+   * Selepas setuju, cipta folder, tetapkan ia sebagai `ROOT`, dan catat laluan penuh dalam `Stack-Choice.md` (Langkah 4) supaya skill lain baca dari situ. Nama folder ikut slug nama sistem, **bukan** nama branding.
+5. Tunggu pengesahan pengguna sebelum melangkah ke Langkah 2.
 
 ---
 

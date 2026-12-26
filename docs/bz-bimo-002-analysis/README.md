@@ -45,8 +45,8 @@
 
 - **Tarikh Lahir:** 2026-11-17
 - **Status:** DIKEMASKINI
-- **Tarikh Kemaskini Terakhir:** 2026-11-26
-- **Versi Ejen:** v3.1.0
+- **Tarikh Kemaskini Terakhir:** 2026-12-26
+- **Versi Ejen:** v3.2.0
 
 ### Log Perubahan Ejen
 | Tarikh | Versi | Ringkasan Perubahan | Diubah Oleh |
@@ -55,3 +55,4 @@
 | 2026-11-18 | v2.0.0 | Penjenamaan ke `bz-bimo-step1` & handoff wajib ke dispatcher | BZ-Bimo |
 | 2026-11-26 | v3.0.0 | Penstrukturan nama kepada `bz-bimo-002-analysis` (`@bz-002-analysis`) sebagai pemilik dokumen asal v1.0.0 | bz-bimo-manage-agent |
 | 2026-11-26 | v3.1.0 | Operasi pukal #2: Tambah Protokol Soalan Mesra Pengguna (heading besar ## ❓, tanda ⭐ [RECOMMENDED], pintasan Proceed with recommendation) | bz-bimo-manage-agent |
+| 2026-12-26 | v3.2.0 | Langkah 1: soalan lokasi folder projek (Keadaan A folder projek / B bukan folder projek, `outputPRD/[slug]/` sedia ada tak ditanya, tiada laluan hardcode, folder ikut slug bukan nama branding) | bz-bimo-manage-agent |
